@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "20260811-0922",
+  "generatedAt": "2026-08-11T09:23:00+09:00",
+  "asOf": "2026-08-11T09:22:00+09:00",
+  "asOfDisplay": "2026년 8월 11일 09:22 KST",
+  "marketState": "한국 정규장 오전 장중",
+  "sourceLabel": "국내 지수·현물 수급·프로그램·원/달러는 8월 11일 09:22 KST, 미국 주가는 8월 10일 정규장 마감 기준입니다.",
+  "latestArticle": {"title":"2026년 8월 11일 KOSPI 장중 시황: 유가 5% 급등과 반도체 매도","href":"market-2026-08-11.html"},
+  "headline": "유가와 미국 장기금리 상승, 반도체 급락이 KOSPI 6,200선을 시험하고 있습니다.",
+  "summary": "호르무즈 해협 재개 불확실성으로 WTI가 5.03% 뛰고 미국 반도체지수는 2.94% 하락했습니다. 외국인 현물은 821억원 순매수지만 기관과 프로그램 매도가 이어져 6,213.78 방어와 6,300 회복을 나눠 봅니다.",
+  "markets": [
+    {"id":"KOSPI","label":"KOSPI","symbol":"K","value":6226.84,"changePercent":-1.16,"asOf":"2026-08-11T09:21:00+09:00","asOfLabel":"8월 11일 09:21 KST","stateLabel":"정규장 장중","open":6240.06,"high":6275.74,"low":6213.78,"previousClose":6299.66,"flows":[{"label":"외국인","value":821,"unit":"억원"},{"label":"기관","value":-1457,"unit":"억원"},{"label":"개인","value":752,"unit":"억원"}],"breadth":{"advance":503,"flat":45,"decline":349}},
+    {"id":"KOSDAQ","label":"KOSDAQ","symbol":"Q","value":850.76,"changePercent":-0.43,"asOf":"2026-08-11T09:21:00+09:00","asOfLabel":"8월 11일 09:21 KST","stateLabel":"정규장 장중","open":848.59,"high":849.36,"low":840.45,"previousClose":854.47,"flows":[],"breadth":null}
+  ],
+  "stance":{"label":"관망 우세","attack":25,"wait":55,"defense":20,"note":"외국인 현물 매수보다 프로그램 매도 축소와 6,300선 회복을 먼저 확인합니다."},
+  "checkpoints":[
+    {"label":"외국인 현물","value":"+821억원","detail":"순매수와 지수 회복의 동행 여부","tone":"positive"},
+    {"label":"프로그램 전체","value":"-509억원","detail":"차익 +90억원·비차익 -598억원","tone":"warning"},
+    {"label":"KOSPI 기준선","value":"6,213.78 / 6,300","detail":"장중 저점 방어와 전일 종가 회복","tone":"info"},
+    {"label":"달러/원","value":"1,418.00원","detail":"1,420원 안착 여부","tone":"warning"}
+  ],
+  "changes":[
+    {"label":"KOSPI","before":"8월 10일 종가 6,299.66","after":"8월 11일 09:21 6,226.84","meaning":"미국 반도체 급락과 유가·금리 상승을 반영했습니다."},
+    {"label":"미국 반도체","before":"SOX 8월 7일 반등","after":"8월 10일 -2.94%","meaning":"Nvidia·AMD·Micron이 동반 하락했습니다."},
+    {"label":"미국 10년물","before":"8월 7일 4.65%","after":"8월 10일 4.70%","meaning":"유가 상승과 CPI 경계가 할인율을 높였습니다."}
+  ],
+  "factors":[
+    {"label":"수급","metric":"외국인 +821억원","detail":"기관 -1,457억원·프로그램 -509억원과 맞서고 있습니다.","tone":"warning"},
+    {"label":"시장 폭","metric":"상승 503 · 하락 349","detail":"종목 수는 지수보다 양호하지만 대형 반도체가 약합니다.","tone":"info"},
+    {"label":"미국 반도체","metric":"SOX -2.94%","detail":"Nvidia·AMD -2.86%, Micron -1.89%입니다.","tone":"warning"},
+    {"label":"메모리","metric":"DDR5 UDIMM +3.49%","detail":"서버 수요가 공급 제약을 이어가고 있습니다.","tone":"positive"},
+    {"label":"유가·금리","metric":"WTI +5.03% · 10년물 4.70%","detail":"성장주 할인율과 한국 수입물가에 부담입니다.","tone":"warning"},
+    {"label":"오늘 일정","metric":"미국 CPI 8월 12일","detail":"유가 상승 뒤 금리 방향을 결정합니다.","tone":"warning"}
+  ],
+  "flows":{"program":{"arbitrage":90,"nonArbitrage":-598,"total":-509,"unit":"억원"},"kospi200FuturesForeign":null,"futuresUnit":"계약","futuresAsOfLabel":"확인값 없음"},
+  "memory":[{"label":"DDR5 UDIMM 16GB","value":"$222.50","change":"+3.49%"},{"label":"DDR5 RDIMM 32GB","value":"$1,565.00","change":"+1.29%"},{"label":"DDR4 UDIMM 16GB","value":"$158.90","change":"+1.86%"}],
+  "scenarios":[
+    {"id":"base","label":"기본 · 55%","range":"KOSPI 6,200~6,349","summary":"외국인 현물 매수가 하단을 받치지만 프로그램 매도와 미국 반도체 급락이 6,300선 안착을 어렵게 합니다.","conditions":["6,213.78 방어","외국인 현물 순매수","프로그램 매도 축소"],"invalidation":"6,350선 위에서 외국인·프로그램 매수가 함께 확대되면 강세 범위로 이동합니다."},
+    {"id":"bull","label":"강세 · 20%","range":"KOSPI 6,350~6,475","summary":"프로그램 매도가 순매수로 돌아서고 대형 반도체가 시가를 회복하는 경우입니다.","conditions":["KOSPI 6,350 회복","삼성전자·SK하이닉스 시가 회복","프로그램 순매수 전환"],"invalidation":"KOSPI가 6,300선을 회복하지 못하고 프로그램 매도가 이어지면 강세 시나리오는 약해집니다."},
+    {"id":"bear","label":"약세 · 25%","range":"KOSPI 6,100~6,199","summary":"장중 저점을 다시 이탈하고 외국인 현물까지 매도로 돌아서는 경우입니다.","conditions":["KOSPI 6,213.78 이탈","외국인 현물 순매도","대형 반도체 저점 갱신"],"invalidation":"6,213.78을 지키고 프로그램 매도가 줄면 약세 시나리오는 약해집니다."}
+  ],
+  "strategyLevels":[
+    {"asset":"KOSPI","support":"6,213.78 / 6,100","pivot":"6,300","resistance":"6,350 / 6,475"},
+    {"asset":"KODEX 레버리지","support":"88,000원","pivot":"90,770원","resistance":"92,000원"},
+    {"asset":"삼성전자","support":"228,000원","pivot":"230,000원","resistance":"전일 종가"},
+    {"asset":"SK하이닉스","support":"1,380,000원","pivot":"1,420,000원","resistance":"전일 종가"},
+    {"asset":"USD/KRW","support":"1,410원","pivot":"1,418원","resistance":"1,425원"}
+  ],
+  "events":[
+    {"time":"8월 12일 21:30 KST","name":"미국 7월 CPI·실질임금","path":"유가 상승 뒤 금리와 달러 방향 결정"},
+    {"time":"8월 13일 21:30 KST","name":"미국 7월 PPI·신규 실업수당","path":"기업 원가와 고용 둔화 재확인"},
+    {"time":"8월 14일 21:30 KST","name":"미국 7월 소매판매","path":"고용 감소가 소비로 번졌는지 확인"}
+  ],
+  "checklist":[{"id":"kospi-6300","label":"KOSPI가 6,300선을 회복해 유지했다"},{"id":"foreign-price","label":"외국인 현물 순매수와 지수 상승이 동행했다"},{"id":"program","label":"프로그램 전체가 순매수로 전환했다"}],
+  "technical":{"note":"09:22 KST 장중값과 오늘의 고정 기준선을 비교합니다.","instruments":[
+    {"id":"KOSPI","label":"KOSPI","unit":"pt","asOf":"2026-08-11T09:21:00+09:00","asOfLabel":"8월 11일 09:21 KST","points":[{"label":"시가","value":6240.06},{"label":"고가","value":6275.74},{"label":"저가","value":6213.78},{"label":"현재","value":6226.84}],"levels":[{"label":"2차 지지","value":6100},{"label":"1차 지지","value":6213.78},{"label":"반등 기준","value":6300},{"label":"저항","value":6350}],"interpretation":"6,213.78을 지키고 6,300선을 회복해야 하단 방어가 반등으로 바뀝니다."},
+    {"id":"KODEX","label":"KODEX 레버리지","unit":"원","asOf":"2026-08-11T09:21:00+09:00","asOfLabel":"8월 11일 09:21 KST","points":[{"label":"현재","value":88355}],"levels":[{"label":"1차 지지","value":88000},{"label":"반등 기준","value":90770},{"label":"저항","value":92000}],"interpretation":"88,000원 방어와 전일 종가 90,770원 회복을 나눠 봅니다."}
+  ]},
+  "sources":[
+    {"label":"KOSPI","href":"https://m.stock.naver.com/domestic/index/KOSPI/total"},
+    {"label":"KODEX 레버리지","href":"https://finance.naver.com/item/main.naver?code=122630"},
+    {"label":"TrendForce DRAM spot","href":"https://www.trendforce.com/price/dram/module_spot"},
+    {"label":"FRED","href":"https://fred.stlouisfed.org/"}
+  ]
+}
