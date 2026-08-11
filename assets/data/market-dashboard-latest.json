@@ -1,66 +1,67 @@
 {
   "schemaVersion": 1,
-  "snapshotId": "20260811-0922",
-  "generatedAt": "2026-08-11T09:23:00+09:00",
-  "asOf": "2026-08-11T09:22:00+09:00",
-  "asOfDisplay": "2026년 8월 11일 09:22 KST",
-  "marketState": "한국 정규장 오전 장중",
-  "sourceLabel": "국내 지수·현물 수급·프로그램·원/달러는 8월 11일 09:22 KST, 미국 주가는 8월 10일 정규장 마감 기준입니다.",
-  "latestArticle": {"title":"2026년 8월 11일 KOSPI 장중 시황: 유가 5% 급등과 반도체 매도","href":"market-2026-08-11.html"},
-  "headline": "유가와 미국 장기금리 상승, 반도체 급락이 KOSPI 6,200선을 시험하고 있습니다.",
-  "summary": "호르무즈 해협 재개 불확실성으로 WTI가 5.03% 뛰고 미국 반도체지수는 2.94% 하락했습니다. 외국인 현물은 821억원 순매수지만 기관과 프로그램 매도가 이어져 6,213.78 방어와 6,300 회복을 나눠 봅니다.",
+  "snapshotId": "20260812-0816",
+  "generatedAt": "2026-08-12T08:16:00+09:00",
+  "asOf": "2026-08-12T08:14:00+09:00",
+  "asOfDisplay": "2026년 8월 12일 08:14 KST",
+  "marketState": "한국 정규장 개장 전",
+  "sourceLabel": "국내 지수·수급은 8월 11일 정규장 마감, 원/달러는 8월 12일 07:50 KST, 장전 호가는 08:14 KST, 미국 주가는 8월 11일 정규장 마감과 08:05 KST 시간외 기준입니다.",
+  "latestArticle": {"title":"2026년 8월 12일 KOSPI 장전: 반도체는 버텼지만 CPI가 남았다","href":"market-2026-08-12.html"},
+  "headline": "AI 서버·클라우드 실적과 반도체 상대강도가 KOSPI 6,300선 방어를 돕고 있습니다.",
+  "summary": "전일 삼성전자 급등과 외국인·기관 현물 순매수에 이어 Super Micro·CoreWeave·Lumentum이 AI 인프라 수요를 확인했습니다. 브렌트유 89달러 안팎과 오늘 밤 CPI가 상단을 제한해 6,300 방어와 6,405.81 회복을 나눠 봅니다.",
   "markets": [
-    {"id":"KOSPI","label":"KOSPI","symbol":"K","value":6226.84,"changePercent":-1.16,"asOf":"2026-08-11T09:21:00+09:00","asOfLabel":"8월 11일 09:21 KST","stateLabel":"정규장 장중","open":6240.06,"high":6275.74,"low":6213.78,"previousClose":6299.66,"flows":[{"label":"외국인","value":821,"unit":"억원"},{"label":"기관","value":-1457,"unit":"억원"},{"label":"개인","value":752,"unit":"억원"}],"breadth":{"advance":503,"flat":45,"decline":349}},
-    {"id":"KOSDAQ","label":"KOSDAQ","symbol":"Q","value":850.76,"changePercent":-0.43,"asOf":"2026-08-11T09:21:00+09:00","asOfLabel":"8월 11일 09:21 KST","stateLabel":"정규장 장중","open":848.59,"high":850.76,"low":840.45,"previousClose":854.47,"flows":[],"breadth":null}
+    {"id":"KOSPI","label":"KOSPI","symbol":"K","value":6345.53,"changePercent":0.73,"asOf":"2026-08-11T18:59:00+09:00","asOfLabel":"8월 11일 정규장 마감","stateLabel":"직전 정규장","open":6240.06,"high":6405.81,"low":6213.78,"previousClose":6299.66,"flows":[{"label":"외국인","value":535,"unit":"억원"},{"label":"기관","value":212,"unit":"억원"},{"label":"개인","value":-708,"unit":"억원"}],"breadth":{"advance":563,"flat":38,"decline":309}},
+    {"id":"KOSDAQ","label":"KOSDAQ","symbol":"Q","value":857.84,"changePercent":0.39,"asOf":"2026-08-11T18:59:00+09:00","asOfLabel":"8월 11일 정규장 마감","stateLabel":"직전 정규장","open":848.59,"high":875.16,"low":840.45,"previousClose":854.47,"flows":[{"label":"외국인","value":-3562,"unit":"억원"},{"label":"기관","value":-954,"unit":"억원"},{"label":"개인","value":4351,"unit":"억원"}],"breadth":{"advance":1097,"flat":76,"decline":547}}
   ],
-  "stance":{"label":"관망 우세","attack":25,"wait":55,"defense":20,"note":"외국인 현물 매수보다 프로그램 매도 축소와 6,300선 회복을 먼저 확인합니다."},
+  "stance":{"label":"관망 우세","attack":30,"wait":55,"defense":15,"note":"반도체 상대강도보다 6,300선 방어와 외국인·프로그램 동반 매수를 먼저 확인합니다."},
   "checkpoints":[
-    {"label":"외국인 현물","value":"+821억원","detail":"순매수와 지수 회복의 동행 여부","tone":"positive"},
-    {"label":"프로그램 전체","value":"-509억원","detail":"차익 +90억원·비차익 -598억원","tone":"warning"},
-    {"label":"KOSPI 기준선","value":"6,213.78 / 6,300","detail":"장중 저점 방어와 전일 종가 회복","tone":"info"},
-    {"label":"달러/원","value":"1,418.00원","detail":"1,420원 안착 여부","tone":"warning"}
+    {"label":"외국인 현물","value":"전일 +535억원","detail":"장 초반 순매수 유지와 대형 반도체 동행 여부","tone":"positive"},
+    {"label":"프로그램 전체","value":"전일 -97억원","detail":"거의 중립에서 순매수로 전환하는지 확인","tone":"info"},
+    {"label":"KOSPI 기준선","value":"6,300 / 6,405.81","detail":"하단 방어와 전일 고점 회복","tone":"info"},
+    {"label":"달러/원","value":"1,413원대","detail":"1,420원 아래 유지 여부","tone":"positive"}
   ],
   "changes":[
-    {"label":"KOSPI","before":"8월 10일 종가 6,299.66","after":"8월 11일 09:21 6,226.84","meaning":"미국 반도체 급락과 유가·금리 상승을 반영했습니다."},
-    {"label":"미국 반도체","before":"SOX 8월 7일 반등","after":"8월 10일 -2.94%","meaning":"Nvidia·AMD·Micron이 동반 하락했습니다."},
-    {"label":"미국 10년물","before":"8월 7일 4.65%","after":"8월 10일 4.70%","meaning":"유가 상승과 CPI 경계가 할인율을 높였습니다."}
+    {"label":"KOSPI","before":"8월 11일 장중 저점 6,213.78","after":"종가 6,345.53","meaning":"삼성전자와 넓어진 시장 폭이 낙폭을 되돌렸습니다."},
+    {"label":"AI 인프라","before":"미국 정규장 Nasdaq -0.60%","after":"시간외 SMCI +7.36% · CRWV +14.21%","meaning":"서버·AI 클라우드 실적이 정규장 약세 뒤 수요를 확인했습니다."},
+    {"label":"미국 10년물","before":"8월 10일 4.72%","after":"8월 11일 4.70%","meaning":"2bp 내렸지만 절대 수준은 여전히 높습니다."}
   ],
   "factors":[
-    {"label":"수급","metric":"외국인 +821억원","detail":"기관 -1,457억원·프로그램 -509억원과 맞서고 있습니다.","tone":"warning"},
-    {"label":"시장 폭","metric":"상승 503 · 하락 349","detail":"종목 수는 지수보다 양호하지만 대형 반도체가 약합니다.","tone":"info"},
-    {"label":"미국 반도체","metric":"SOX -2.94%","detail":"Nvidia·AMD -2.86%, Micron -1.89%입니다.","tone":"warning"},
-    {"label":"메모리","metric":"DDR5 UDIMM +3.49%","detail":"서버 수요가 공급 제약을 이어가고 있습니다.","tone":"positive"},
-    {"label":"유가·금리","metric":"WTI +5.03% · 10년물 4.70%","detail":"성장주 할인율과 한국 수입물가에 부담입니다.","tone":"warning"},
-    {"label":"오늘 일정","metric":"미국 CPI 8월 12일","detail":"유가 상승 뒤 금리 방향을 결정합니다.","tone":"warning"}
+    {"label":"수급","metric":"외국인 +535억 · 기관 +212억","detail":"전일 현물 동반 순매수가 반등을 받쳤습니다.","tone":"positive"},
+    {"label":"시장 폭","metric":"상승 563 · 하락 309","detail":"반등이 대형 반도체 밖으로도 퍼졌습니다.","tone":"positive"},
+    {"label":"AI 인프라","metric":"SMCI +7.36% · CRWV +14.21%","detail":"장 마감 뒤 서버·AI 클라우드 실적이 수요를 확인했습니다.","tone":"positive"},
+    {"label":"메모리","metric":"DDR5 16Gb +0.71%","detail":"8월 11일 현물 공급 제약이 이어졌습니다.","tone":"positive"},
+    {"label":"유가·금리","metric":"Brent $88.91 · 10년물 4.70%","detail":"CPI 전 성장주 상단을 누르는 조합입니다.","tone":"warning"},
+    {"label":"오늘 일정","metric":"미국 CPI 21:30 KST","detail":"근원 +0.2% MoM이 금리·달러의 기준입니다.","tone":"warning"}
   ],
-  "flows":{"program":{"arbitrage":90,"nonArbitrage":-598,"total":-509,"unit":"억원"},"kospi200FuturesForeign":null,"futuresUnit":"계약","futuresAsOfLabel":"확인값 없음"},
-  "memory":[{"label":"DDR5 UDIMM 16GB","value":"$222.50","change":"+3.49%"},{"label":"DDR5 RDIMM 32GB","value":"$1,565.00","change":"+1.29%"},{"label":"DDR4 UDIMM 16GB","value":"$158.90","change":"+1.86%"}],
+  "flows":{"program":{"arbitrage":37,"nonArbitrage":-134,"total":-97,"unit":"억원"},"kospi200FuturesForeign":null,"futuresUnit":"계약","futuresAsOfLabel":"확인값 없음"},
+  "memory":[{"label":"DDR5 16Gb 4800/5600","value":"$52.133","change":"+0.71%"},{"label":"DDR4 16Gb 3200","value":"$86.866","change":"+0.14%"},{"label":"DDR5 RDIMM 32GB","value":"$1,565.00","change":"+1.29%"}],
   "scenarios":[
-    {"id":"base","label":"기본 · 55%","range":"KOSPI 6,200~6,349","summary":"외국인 현물 매수가 하단을 받치지만 프로그램 매도와 미국 반도체 급락이 6,300선 안착을 어렵게 합니다.","conditions":["6,213.78 방어","외국인 현물 순매수","프로그램 매도 축소"],"invalidation":"6,350선 위에서 외국인·프로그램 매수가 함께 확대되면 강세 범위로 이동합니다."},
-    {"id":"bull","label":"강세 · 20%","range":"KOSPI 6,350~6,475","summary":"프로그램 매도가 순매수로 돌아서고 대형 반도체가 시가를 회복하는 경우입니다.","conditions":["KOSPI 6,350 회복","삼성전자·SK하이닉스 시가 회복","프로그램 순매수 전환"],"invalidation":"KOSPI가 6,300선을 회복하지 못하고 프로그램 매도가 이어지면 강세 시나리오는 약해집니다."},
-    {"id":"bear","label":"약세 · 25%","range":"KOSPI 6,100~6,199","summary":"장중 저점을 다시 이탈하고 외국인 현물까지 매도로 돌아서는 경우입니다.","conditions":["KOSPI 6,213.78 이탈","외국인 현물 순매도","대형 반도체 저점 갱신"],"invalidation":"6,213.78을 지키고 프로그램 매도가 줄면 약세 시나리오는 약해집니다."}
+    {"id":"base","label":"기본 · 55%","range":"KOSPI 6,300~6,449","summary":"반도체 상대강도와 전일 국내 수급이 6,300선을 받치지만 미국 지수 약세와 CPI 경계가 6,450선 안착을 막습니다.","conditions":["6,300 방어","외국인 현물 순매수","프로그램 매도 제한"],"invalidation":"6,450선 위에서 외국인·프로그램 매수가 함께 확대되면 강세 범위로 이동합니다."},
+    {"id":"bull","label":"강세 · 20%","range":"KOSPI 6,450~6,550","summary":"삼성전자·SK하이닉스가 전일 종가를 지키고 외국인과 프로그램이 함께 순매수하는 경우입니다.","conditions":["KOSPI 6,450 회복","대형 반도체 전일 종가 유지","외국인·프로그램 동반 순매수"],"invalidation":"KOSPI가 6,405.81 아래로 밀리고 프로그램이 순매도면 강세 시나리오는 약해집니다."},
+    {"id":"bear","label":"약세 · 25%","range":"KOSPI 6,180~6,299","summary":"6,300선을 이탈하고 외국인·프로그램이 동반 매도로 돌아서는 경우입니다.","conditions":["KOSPI 6,300 이탈","외국인 현물 순매도","프로그램 순매도 확대"],"invalidation":"6,300선을 지키고 프로그램이 순매수로 돌아서면 약세 시나리오는 약해집니다."}
   ],
   "strategyLevels":[
-    {"asset":"KOSPI","support":"6,213.78 / 6,100","pivot":"6,300","resistance":"6,350 / 6,475"},
-    {"asset":"KODEX 레버리지","support":"88,000원","pivot":"90,770원","resistance":"92,000원"},
-    {"asset":"삼성전자","support":"228,000원","pivot":"230,000원","resistance":"전일 종가"},
-    {"asset":"SK하이닉스","support":"1,380,000원","pivot":"1,420,000원","resistance":"전일 종가"},
-    {"asset":"USD/KRW","support":"1,410원","pivot":"1,418원","resistance":"1,425원"}
+    {"asset":"KOSPI","support":"6,300 / 6,213.78","pivot":"6,405.81","resistance":"6,450 / 6,550"},
+    {"asset":"KODEX 레버리지","support":"90,770원","pivot":"92,580원","resistance":"95,000원"},
+    {"asset":"삼성전자","support":"235,000원","pivot":"239,500원","resistance":"245,000원"},
+    {"asset":"SK하이닉스","support":"1,400,000원","pivot":"1,425,000원","resistance":"1,450,000원"},
+    {"asset":"USD/KRW","support":"1,405원","pivot":"1,413원","resistance":"1,420원"}
   ],
   "events":[
-    {"time":"8월 12일 21:30 KST","name":"미국 7월 CPI·실질임금","path":"유가 상승 뒤 금리와 달러 방향 결정"},
+    {"time":"8월 12일 21:30 KST","name":"미국 7월 CPI","path":"근원 +0.2% 이하일 때 금리·달러 부담 완화"},
     {"time":"8월 13일 21:30 KST","name":"미국 7월 PPI·신규 실업수당","path":"기업 원가와 고용 둔화 재확인"},
-    {"time":"8월 14일 21:30 KST","name":"미국 7월 소매판매","path":"고용 감소가 소비로 번졌는지 확인"}
+    {"time":"8월 14일 21:30 KST","name":"미국 7월 소매판매","path":"물가 둔화와 소비 강도의 조합 확인"}
   ],
-  "checklist":[{"id":"kospi-6300","label":"KOSPI가 6,300선을 회복해 유지했다"},{"id":"foreign-price","label":"외국인 현물 순매수와 지수 상승이 동행했다"},{"id":"program","label":"프로그램 전체가 순매수로 전환했다"}],
-  "technical":{"note":"09:22 KST 장중값과 오늘의 고정 기준선을 비교합니다.","instruments":[
-    {"id":"KOSPI","label":"KOSPI","unit":"pt","asOf":"2026-08-11T09:21:00+09:00","asOfLabel":"8월 11일 09:21 KST","points":[{"label":"시가","value":6240.06},{"label":"고가","value":6275.74},{"label":"저가","value":6213.78},{"label":"현재","value":6226.84}],"levels":[{"label":"2차 지지","value":6100},{"label":"1차 지지","value":6213.78},{"label":"반등 기준","value":6300},{"label":"저항","value":6350}],"interpretation":"6,213.78을 지키고 6,300선을 회복해야 하단 방어가 반등으로 바뀝니다."},
-    {"id":"KODEX","label":"KODEX 레버리지","unit":"원","asOf":"2026-08-11T09:21:00+09:00","asOfLabel":"8월 11일 09:21 KST","points":[{"label":"현재","value":88355}],"levels":[{"label":"1차 지지","value":88000},{"label":"반등 기준","value":90770},{"label":"저항","value":92000}],"interpretation":"88,000원 방어와 전일 종가 90,770원 회복을 나눠 봅니다."}
+  "checklist":[{"id":"kospi-6300","label":"KOSPI가 6,300선을 지켰다"},{"id":"foreign-program","label":"외국인 현물과 프로그램이 함께 순매수했다"},{"id":"chip-leaders","label":"삼성전자·SK하이닉스가 전일 종가를 지켰다"}],
+  "technical":{"note":"8월 11일 정규장 확정값과 8월 12일 고정 기준선을 비교합니다.","instruments":[
+    {"id":"KOSPI","label":"KOSPI","unit":"pt","asOf":"2026-08-11T18:59:00+09:00","asOfLabel":"8월 11일 정규장 마감","points":[{"label":"시가","value":6240.06},{"label":"고가","value":6405.81},{"label":"저가","value":6213.78},{"label":"종가","value":6345.53}],"levels":[{"label":"2차 지지","value":6213.78},{"label":"1차 지지","value":6300},{"label":"반등 기준","value":6405.81},{"label":"저항","value":6450}],"interpretation":"6,300선을 지키고 6,405.81을 회복해야 전일 반등이 이어집니다."},
+    {"id":"KODEX","label":"KODEX 레버리지","unit":"원","asOf":"2026-08-11T16:10:20+09:00","asOfLabel":"8월 11일 정규장 마감","points":[{"label":"종가","value":92580}],"levels":[{"label":"1차 지지","value":90770},{"label":"반등 기준","value":92580},{"label":"저항","value":95000}],"interpretation":"90,770원 방어와 92,580원 유지, 95,000원 돌파를 차례로 봅니다."}
   ]},
   "sources":[
     {"label":"KOSPI","href":"https://m.stock.naver.com/domestic/index/KOSPI/total"},
     {"label":"KODEX 레버리지","href":"https://finance.naver.com/item/main.naver?code=122630"},
     {"label":"TrendForce DRAM spot","href":"https://www.trendforce.com/price/dram/module_spot"},
-    {"label":"FRED","href":"https://fred.stlouisfed.org/"}
+    {"label":"미국 CPI","href":"https://www.bls.gov/cpi/"},
+    {"label":"미 재무부","href":"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_yield_curve"}
   ]
 }
