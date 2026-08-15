@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "20260815-0855",
+  "generatedAt": "2026-08-15T09:03:00+09:00",
+  "asOf": "2026-08-15T08:55:00+09:00",
+  "asOfDisplay": "2026년 8월 15일 08:55 KST",
+  "marketState": "한국·미국 정규장 주간 마감",
+  "sourceLabel": "국내 지수·수급은 8월 14일 정규장, 미국 주가·원자재는 8월 14일 정규장, 원/달러는 8월 15일 05:44 KST 기준입니다.",
+  "latestArticle": {"title":"KOSPI 11.5% 급등 뒤, 다음 주 7,000선 수급 시험","href":"market-2026-08-15-weekly-outlook.html"},
+  "headline": "외국인 3조원 순매수로 7,000선을 시험한 뒤, 다음 주에는 6,848 방어와 FOMC 의사록을 봅니다.",
+  "summary": "KOSPI는 주간 11.49%, KODEX 레버리지는 25.18% 올랐습니다. 메모리 가격과 외국인 수급은 강하지만 미국 소비 둔화, 유가 상승, 10년물 4.6%대가 추격을 제한합니다.",
+  "markets": [
+    {"id":"KOSPI","label":"KOSPI","symbol":"K","value":6977.94,"changePercent":2.42,"asOf":"2026-08-14T15:30:00+09:00","asOfLabel":"8월 14일 정규장 마감","stateLabel":"정규장 마감","open":6995.67,"high":7010.86,"low":6848.43,"previousClose":6813.34,"flows":[{"label":"외국인","value":30387,"unit":"억원"},{"label":"기관","value":-10298,"unit":"억원"},{"label":"개인","value":-19820,"unit":"억원"}]},
+    {"id":"KOSDAQ","label":"KOSDAQ","symbol":"Q","value":null,"changePercent":null,"asOf":"2026-08-14T15:30:00+09:00","asOfLabel":"8월 14일 정규장 마감","stateLabel":"정규장 마감","flows":[]}
+  ],
+  "stance":{"label":"관망 우세","attack":25,"wait":55,"defense":20,"note":"7,000선보다 6,848 방어와 외국인 현물 순매수의 지속성을 우선합니다."},
+  "checkpoints":[
+    {"label":"외국인 현물","value":"금요일 +3조387억원","detail":"첫 거래일 장 초반 매수 속도","tone":"positive"},
+    {"label":"메모리 현물","value":"DDR5 +0.06% · DDR4 +0.56%","detail":"8월 14일 최신 공개치","tone":"positive"},
+    {"label":"KOSPI 기준선","value":"6,848 / 7,011","detail":"금요일 저가 방어와 고점 돌파","tone":"info"},
+    {"label":"달러/원","value":"1,418.50원","detail":"1,430원 상승 여부","tone":"warning"}
+  ],
+  "changes":[
+    {"label":"KOSPI","before":"8월 7일 6,258.77","after":"8월 14일 6,977.94","meaning":"주간 11.49% 올랐습니다."},
+    {"label":"KODEX 레버리지","before":"8월 7일 90,690원","after":"8월 14일 113,525원","meaning":"주간 25.18% 올랐습니다."},
+    {"label":"미국 메모리","before":"8월 7일 MU 877.57달러","after":"8월 14일 971.66달러","meaning":"주간 10.72% 상승했습니다."}
+  ],
+  "factors":[
+    {"label":"수급","metric":"외국인 +3조387억","detail":"금요일 KOSPI 현물 상승의 핵심 동력이었습니다.","tone":"positive"},
+    {"label":"시장 폭","metric":"상승 677 · 하락 204","detail":"반도체 밖으로 상승이 번졌습니다.","tone":"positive"},
+    {"label":"메모리","metric":"DDR5 $52.733 · DDR4 $88.207","detail":"8월 14일에도 현물 가격이 올랐습니다.","tone":"positive"},
+    {"label":"미국 소비","metric":"소매판매 -0.6% MoM","detail":"경기민감주의 이익 기대에는 부담입니다.","tone":"warning"},
+    {"label":"유가·금리","metric":"Brent $88.59 · 10년물 4.6%대","detail":"성장주 밸류에이션 상단을 누릅니다.","tone":"warning"},
+    {"label":"다음 일정","metric":"8월 20일 03:00 FOMC 의사록","detail":"물가·고용에 대한 위원들의 시각을 봅니다.","tone":"warning"}
+  ],
+  "flows":{"program":{"arbitrage":-1135,"nonArbitrage":1604,"total":469,"unit":"억원"},"kospi200FuturesForeign":null,"futuresUnit":"계약","futuresAsOfLabel":"주간 결산에서 별도 확인하지 않음"},
+  "memory":[{"label":"DDR5 16Gb 4800/5600","value":"$52.733","change":"+0.06%"},{"label":"DDR4 16Gb 3200","value":"$88.207","change":"+0.56%"},{"label":"DDR4 8Gb 3200","value":"$42.717","change":"+0.25%"}],
+  "scenarios":[
+    {"id":"base","label":"기본 · 45%","range":"KOSPI 6,750~7,100","summary":"7,000선 안착을 시도하면서 급등분을 소화합니다.","conditions":["6,848 방어","외국인 현물 순매수","메모리 리더십 유지"],"invalidation":"6,749 아래에서 반등하지 못하면 약세 범위로 이동합니다."},
+    {"id":"bull","label":"강세 · 30%","range":"KOSPI 7,101~7,300","summary":"외국인 매수와 미국 메모리 강세가 이어지고 금리가 낮아지는 경우입니다.","conditions":["KOSPI 7,011 돌파","외국인 현물 순매수","미국 10년물 4.6% 하회"],"invalidation":"7,011 아래로 밀리고 외국인이 순매도하면 강세 시나리오는 약해집니다."},
+    {"id":"bear","label":"약세 · 25%","range":"KOSPI 6,500~6,749","summary":"유가·달러 상승과 외국인 순매도가 겹치는 경우입니다.","conditions":["KOSPI 6,748 이탈","외국인 현물 순매도","원/달러 1,430원 상회"],"invalidation":"6,750을 회복하고 외국인이 순매수하면 약세 시나리오는 약해집니다."}
+  ],
+  "strategyLevels":[
+    {"asset":"KOSPI","support":"6,848 / 6,748","pivot":"6,978~7,000","resistance":"7,011 / 7,100"},
+    {"asset":"KODEX 레버리지","support":"109,740 / 106,415원","pivot":"113,525원","resistance":"115,020 / 120,000원"},
+    {"asset":"USD/KRW","support":"1,400원","pivot":"1,418.50원","resistance":"1,430원"}
+  ],
+  "events":[
+    {"time":"8월 17일","name":"광복절 대체공휴일","path":"국내 증시 휴장"},
+    {"time":"8월 18일 21:30 KST","name":"미국 수출입물가","path":"유가·관세의 물가 전가"},
+    {"time":"8월 18일 22:15 KST","name":"미국 산업생산","path":"제조업·설비투자 강도"},
+    {"time":"8월 20일 03:00 KST","name":"7월 FOMC 의사록","path":"물가·고용에 대한 위원들의 시각"}
+  ],
+  "checklist":[{"id":"kospi-6848","label":"KOSPI가 6,848을 지켰다"},{"id":"foreign-cash","label":"외국인 현물 순매수가 이어졌다"},{"id":"kospi-7011","label":"KOSPI가 7,011을 넘고 지켰다"}],
+  "technical":{"note":"8월 14일 정규장 확정값과 다음 주 고정 기준선을 비교합니다.","instruments":[
+    {"id":"KOSPI","label":"KOSPI","unit":"pt","asOf":"2026-08-14T15:30:00+09:00","asOfLabel":"8월 14일 정규장 마감","points":[{"label":"시가","value":6995.67},{"label":"고가","value":7010.86},{"label":"저가","value":6848.43},{"label":"종가","value":6977.94}],"levels":[{"label":"2차 지지","value":6748.13},{"label":"1차 지지","value":6848.43},{"label":"돌파 기준","value":7010.86},{"label":"저항","value":7100}],"interpretation":"6,848을 지키고 7,011을 넘어야 7,000선이 지지로 바뀝니다."},
+    {"id":"KODEX","label":"KODEX 레버리지","unit":"원","asOf":"2026-08-14T15:30:00+09:00","asOfLabel":"8월 14일 정규장 마감","points":[{"label":"시가","value":113990},{"label":"고가","value":115020},{"label":"저가","value":109740},{"label":"종가","value":113525}],"levels":[{"label":"1차 지지","value":109740},{"label":"반등 기준","value":113525},{"label":"저항","value":115020},{"label":"강세 확장","value":120000}],"interpretation":"109,740원 방어와 115,020원 돌파를 차례로 봅니다."}
+  ]},
+  "sources":[
+    {"label":"KOSPI","href":"https://m.stock.naver.com/domestic/index/KOSPI/total"},
+    {"label":"KODEX 레버리지","href":"https://finance.naver.com/item/main.naver?code=122630"},
+    {"label":"TrendForce DRAM spot","href":"https://www.trendforce.com/price/dram/dram_spot"},
+    {"label":"미국 소매판매","href":"https://www.census.gov/retail/sales.html"},
+    {"label":"연준 일정","href":"https://www.federalreserve.gov/newsevents/2026-august.htm"}
+  ]
+}
