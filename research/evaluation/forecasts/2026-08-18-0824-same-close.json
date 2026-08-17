@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "forecastId": "2026-08-18-0824-same-close",
-  "visibility": "public",
+  "visibility": "internal",
   "reportPath": "reports/2026-08-18.md",
-  "reportSha256": "e129ce55a9e3eae12c23973e15b9beb83fcff6b6cebee6c877b9fddb70c23973",
+  "reportSha256": "000934566cc9c4382197ceccb0846f610692b0d0c336f3f4cdb8ab3326053d94",
   "issuedAt": "2026-08-18T08:24:09+09:00",
   "dataCutoffAt": "2026-08-18T08:21:33+09:00",
   "marketState": "preopen",
@@ -31,5 +31,5 @@
   "hypothesisTrials": [{"hypothesisId":"us-chip-signal-overweight","regime":"event_shock","candidatePrediction":7100,"baselineId":"reference_carry","predictorVersion":"us-chip-signal-overweight-v1"}],
   "posture": {"attack":30,"wait":50,"defense":20},
   "supersedes": null,
-  "contentHash": "ab08565d5f9acf9ffd5a5bfbcab93859f725bc364a5d7e0bc6c0ad1f8d3a387c"
+  "contentHash": "508cf86cca81a77516ecf858cc5148d6416adbc0200d6b52a3c35bd098348716"
 }
