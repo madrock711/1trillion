@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "20260826-0827",
+  "generatedAt": "2026-08-26T08:27:28+09:00",
+  "asOf": "2026-08-26T08:27:23+09:00",
+  "asOfDisplay": "2026년 8월 26일 08:27:23 KST",
+  "marketState": "한국 정규장 개장 전",
+  "sourceLabel": "국내 지수·수급은 8월 25일 정규장 마감, NXT·원/달러·미국 선물은 2026년 8월 26일 08:27:23 KST에 마지막으로 확인했고 미국 주가는 8월 25일 정규장 기준입니다.",
+  "latestArticle": {"title":"유가와 금리가 내리자 반도체가 반등했다, 오늘 KOSPI 6,900은 수급이 결정한다","href":"market-2026-08-26.html"},
+  "headline": "유가와 금리가 내리고 미국 반도체가 반등했습니다. KOSPI 6,900은 외국인·비차익 수급이 결정합니다.",
+  "summary": "전날 KOSPI는 장중 저점에서 333.92포인트 반등했습니다. 오늘은 반도체 반등의 지속성과 국내 수급 회복을 함께 봅니다.",
+  "markets": [
+    {"id":"KOSPI","label":"KOSPI","symbol":"K","value":6742.74,"changePercent":0.68,"asOf":"2026-08-25T15:30:00+09:00","asOfLabel":"8월 25일 정규장 마감","stateLabel":"직전 정규장","open":6535.93,"high":6747.16,"low":6408.82,"previousClose":6696.96,"flows":[{"label":"외국인","value":-38140,"unit":"억원"},{"label":"기관","value":11711,"unit":"억원"},{"label":"개인","value":10509,"unit":"억원"}]},
+    {"id":"KOSDAQ","label":"KOSDAQ","symbol":"Q","value":null,"changePercent":null,"asOf":"2026-08-25T15:30:00+09:00","asOfLabel":"8월 25일 정규장 마감","stateLabel":"직전 정규장","flows":[]}
+  ],
+  "stance": {"label":"확인 우선","attack":25,"wait":55,"defense":20,"note":"반도체 반등은 우호적이지만 6,900 위에서는 외국인·비차익 매도 축소를 먼저 확인합니다."},
+  "checkpoints": [
+    {"label":"미국 반도체","value":"SOXX +1.56% · Micron +2.48%","detail":"8월 25일 미국 정규장","tone":"positive"},
+    {"label":"KOSPI 기준선","value":"6,600 / 6,900","detail":"지지와 상단 확인선","tone":"info"},
+    {"label":"외국인·비차익","value":"-3조8,140억 · -2조7,337억원","detail":"8월 25일 순매매","tone":"warning"},
+    {"label":"반도체 NXT","value":"삼성 +0.97% · 하이닉스 +1.19%","detail":"08:27:23 KST 장전 가격","tone":"positive"}
+  ],
+  "changes": [
+    {"label":"KOSPI","before":"8월 24일 6,696.96","after":"8월 25일 6,742.74","meaning":"장중 저점에서 회복해 0.68% 올랐습니다."},
+    {"label":"미국 10년물","before":"8월 24일 4.70%","after":"8월 25일 4.64%","meaning":"장기금리 부담이 낮아졌습니다."},
+    {"label":"DDR5 16Gb","before":"8월 24일 $54.167","after":"8월 25일 $54.167","meaning":"보합을 유지했습니다."}
+  ],
+  "factors": [
+    {"label":"미국 반도체","metric":"SOXX +1.56% · Nvidia +2.19%","detail":"전날 하락 뒤 업종이 반등했습니다.","tone":"positive"},
+    {"label":"금리·유가","metric":"10년물 4.64% · Brent $87.27","detail":"할인율과 교역조건 부담이 함께 줄었습니다.","tone":"positive"},
+    {"label":"국내 수급","metric":"외국인 -3조8,140억 · 비차익 -2조7,337억","detail":"가격 회복과 달리 수급은 아직 약합니다.","tone":"warning"},
+    {"label":"장전 가격","metric":"삼성 +0.97% · 하이닉스 +1.19%","detail":"두 메모리 대형주의 상승 지속성을 봅니다.","tone":"positive"},
+    {"label":"메모리 현물","metric":"DDR5 보합 · DDR4 16Gb -0.83%","detail":"품목별 방향이 갈렸습니다.","tone":"info"},
+    {"label":"이벤트","metric":"미 GDP·PCE 21:30 · Nvidia 27일 05:20","detail":"결과보다 발표 전 포지션 조정이 국내장에 영향을 줍니다.","tone":"warning"}
+  ],
+  "flows": {"program":{"arbitrage":1025,"nonArbitrage":-27337,"total":-26312,"unit":"억원"},"kospi200FuturesForeign":null,"futuresUnit":"계약","futuresAsOfLabel":"장전 확인값 없음"},
+  "memory": [
+    {"label":"DDR5 16Gb 4800/5600","value":"$54.167","change":"0.00%"},
+    {"label":"DDR4 16Gb 3200","value":"$90.561","change":"-0.83%"},
+    {"label":"DDR4 8Gb 3200","value":"$43.377","change":"+0.21%"}
+  ],
+  "scenarios": [
+    {"id":"base","label":"기본 · 50%","range":"KOSPI 6,600~6,900","summary":"반도체와 금리·유가가 하단을 받치지만 대형 이벤트 전 추격은 제한됩니다.","conditions":["6,600 방어","NXT 상승 유지","외국인·비차익 매도 축소"],"invalidation":"6,600을 회복하지 못하면 약세 범위로 이동합니다."},
+    {"id":"bull","label":"강세 · 25%","range":"KOSPI 6,900~7,150","summary":"외국인과 비차익 매도가 함께 줄고 두 메모리 대형주가 장전 상승폭을 지킵니다.","conditions":["6,900 회복","외국인·비차익 매도 축소","삼성전자·SK하이닉스 상승"],"invalidation":"6,900 아래로 밀리면 강세 범위는 약해집니다."},
+    {"id":"bear","label":"약세 · 25%","range":"KOSPI 6,300~6,600","summary":"NXT 상승이 사라지고 외국인·프로그램 매도가 다시 커집니다.","conditions":["6,600 미만","프로그램 매도 확대","NXT 상승 소멸"],"invalidation":"6,600을 회복하고 수급이 개선되면 약세 시나리오는 약해집니다."}
+  ],
+  "strategyLevels": [
+    {"asset":"KOSPI","support":"6,600 / 6,300","pivot":"6,743~6,900","resistance":"7,150"},
+    {"asset":"KODEX 레버리지","support":"101,000 / 94,430원","pivot":"105,550원","resistance":"110,000원"},
+    {"asset":"삼성전자","support":"257,000원","pivot":"259,500원","resistance":"265,000원"},
+    {"asset":"SK하이닉스","support":"1,678,000원","pivot":"1,698,000원","resistance":"1,750,000원"},
+    {"asset":"USD/KRW","support":"1,370원","pivot":"1,383.00원","resistance":"1,400원"}
+  ],
+  "events": [
+    {"time":"8월 26일 21:30 KST","name":"미국 GDP 2차·7월 PCE·내구재","path":"성장과 물가의 동시 확인"},
+    {"time":"8월 27일 05:20 KST","name":"Nvidia 2분기 실적","path":"AI 투자와 메모리 수요 전망"},
+    {"time":"8월 27일 06:00 KST","name":"Nvidia 컨퍼런스콜","path":"공급·수요와 투자 지속성"}
+  ],
+  "checklist": [
+    {"id":"kospi-6600","label":"KOSPI가 6,600을 지켰다"},
+    {"id":"kospi-6900","label":"KOSPI가 6,900을 회복했다"},
+    {"id":"foreign-program-slow","label":"외국인·비차익 매도가 함께 줄었다"}
+  ],
+  "technical": {"note":"8월 25일 정규장 확정값과 8월 26일 고정 기준선을 비교합니다.","instruments":[
+    {"id":"KOSPI","label":"KOSPI","unit":"pt","asOf":"2026-08-25T15:30:00+09:00","asOfLabel":"8월 25일 정규장 마감","points":[{"label":"시가","value":6535.93},{"label":"고가","value":6747.16},{"label":"저가","value":6408.82},{"label":"종가","value":6742.74}],"levels":[{"label":"2차 지지","value":6300},{"label":"1차 지지","value":6600},{"label":"회복 기준","value":6742.74},{"label":"저항","value":6900}],"interpretation":"6,600을 지키고 6,900을 넘어야 반등이 한 단계 이어집니다."},
+    {"id":"KODEX","label":"KODEX 레버리지","unit":"원","asOf":"2026-08-25T15:30:00+09:00","asOfLabel":"8월 25일 정규장 마감","points":[{"label":"시가","value":98280},{"label":"고가","value":105550},{"label":"저가","value":94430},{"label":"종가","value":105550}],"levels":[{"label":"2차 지지","value":94430},{"label":"1차 지지","value":101000},{"label":"반등 기준","value":105550},{"label":"저항","value":110000}],"interpretation":"101,000원을 지키고 105,550원 위에서 거래가 이어지는지 봅니다."}
+  ]},
+  "sources": [
+    {"label":"KOSPI","href":"https://m.stock.naver.com/domestic/index/KOSPI/total"},
+    {"label":"KODEX 레버리지","href":"https://finance.naver.com/item/main.naver?code=122630"},
+    {"label":"AP 미국장 마감","href":"https://apnews.com/article/f17fc8cfc61f40114eb7246701b4695d"},
+    {"label":"Nvidia 실적 일정","href":"https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Sets-Conference-Call-for-Second-Quarter-Financial-Results/default.aspx"},
+    {"label":"TrendForce DRAM spot","href":"https://www.trendforce.com/price/dram/dram_spot"},
+    {"label":"미 재무부","href":"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_yield_curve"}
+  ]
+}
