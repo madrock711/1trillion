@@ -1,78 +1,78 @@
 {
   "schemaVersion": 1,
-  "snapshotId": "20260827-0936",
-  "generatedAt": "2026-08-27T09:36:30+09:00",
-  "asOf": "2026-08-27T09:36:23+09:00",
-  "asOfDisplay": "2026년 8월 27일 09:36:23 KST",
-  "marketState": "한국 정규장 개장 직후",
-  "sourceLabel": "국내 지수·수급은 8월 26일 정규장 마감, NXT·원/달러·미국 선물은 2026년 8월 27일 09:36:23 KST 개장 직후에 마지막으로 확인했고 미국 정규장 주가는 8월 26일 기준입니다.",
-  "latestArticle": {"title":"엔비디아 실적이 HBM 수요를 확인했다, KOSPI 7,100은 수급에 달렸다","href":"market-2026-08-27.html"},
-  "headline": "엔비디아가 AI와 HBM 수요를 다시 확인했습니다. KOSPI 7,100은 국내 수급이 함께 열어야 합니다.",
-  "summary": "시간외 반도체와 국내 NXT는 올랐습니다. 높은 금리·환율과 전날 고점 매물을 넘어서는지 봅니다.",
+  "snapshotId": "20260828-0819",
+  "generatedAt": "2026-08-28T08:19:10+09:00",
+  "asOf": "2026-08-28T08:18:56+09:00",
+  "asOfDisplay": "2026-08-28 08:18:56 KST",
+  "marketState": "한국 정규장 개장 전",
+  "sourceLabel": "국내 지수·수급은 8월 27일 정규장 마감, NXT·원/달러·미국 선물은 2026-08-28 08:18:56 KST에 마지막으로 확인했고 미국 정규장 주가는 8월 27일 기준입니다.",
+  "latestArticle": {"title":"엔비디아는 올랐지만 메모리주는 갈렸다, KOSPI 7,050의 조건","href":"market-2026-08-28.html"},
+  "headline": "미국 AI 반도체는 강했지만 메모리주와 국내 NXT는 엇갈렸습니다. KOSPI 7,050은 국내 수급이 열어야 합니다.",
+  "summary": "엔비디아와 두 반도체 ETF는 올랐습니다. Micron·Marvell·국내 NXT의 약세와 잭슨홀 전 수급을 함께 봅니다.",
   "markets": [
-    {"id":"KOSPI","label":"KOSPI","symbol":"K","value":6939.72,"changePercent":1.93,"asOf":"2026-08-27T09:36:22+09:00","asOfLabel":"8월 27일 09:36:22 KST","stateLabel":"정규장 개장 직후","open":6996.12,"high":6996.12,"low":6925.37,"previousClose":6808.21,"flows":[]},
-    {"id":"KOSDAQ","label":"KOSDAQ","symbol":"Q","value":null,"changePercent":null,"asOf":"2026-08-26T15:30:00+09:00","asOfLabel":"8월 26일 정규장 마감","stateLabel":"직전 정규장","flows":[]}
+    {"id":"KOSPI","label":"KOSPI","symbol":"K","value":6912.37,"changePercent":1.53,"asOf":"2026-08-27T15:30:00+09:00","asOfLabel":"8월 27일 정규장 마감","stateLabel":"직전 정규장","open":6996.12,"high":6996.12,"low":6841.88,"previousClose":6808.21,"flows":[{"label":"외국인","value":895,"unit":"억원"},{"label":"기관","value":1487,"unit":"억원"},{"label":"개인","value":-18319,"unit":"억원"}]},
+    {"id":"KOSDAQ","label":"KOSDAQ","symbol":"Q","value":null,"changePercent":null,"asOf":"2026-08-27T15:30:00+09:00","asOfLabel":"8월 27일 정규장 마감","stateLabel":"직전 정규장","flows":[]}
   ],
-  "stance": {"label":"조건부 공격","attack":35,"wait":50,"defense":15,"note":"AI 수요는 확인됐지만 7,100 위에서는 외국인·비차익 동반 순매수를 확인합니다."},
+  "stance": {"label":"관망 우세","attack":20,"wait":50,"defense":30,"note":"AI 반도체 강세와 메모리주의 약세가 엇갈립니다. 7,050 위에서는 외국인·비차익 동반 순매수를 확인합니다."},
   "checkpoints": [
-    {"label":"Nvidia 실적","value":"매출 $96.2B · 데이터센터 $89.0B","detail":"2분기, 전년 대비 +106% · +117%","tone":"positive"},
-    {"label":"미국 반도체 시간외","value":"SOXX +2.50% · SMH +2.59%","detail":"실적 발표 뒤","tone":"positive"},
-    {"label":"금리·환율","value":"10년물 4.66% · 달러/원 1,380.10원","detail":"상단을 제한하는 변수","tone":"warning"},
-    {"label":"반도체 NXT","value":"삼성 +2.10% · 하이닉스 +3.61%","detail":"09:36:23 KST 개장 직후 가격","tone":"positive"}
+    {"label":"미국 AI 반도체","value":"Nvidia +8.74% · Broadcom +4.49%","detail":"8월 27일 정규장","tone":"positive"},
+    {"label":"메모리·Marvell","value":"Micron -0.32% · Marvell 시간외 약 -7%","detail":"높아진 기대와 종목 분화","tone":"warning"},
+    {"label":"금리·환율","value":"10년물 4.67% · 달러/원 1,381.21원","detail":"잭슨홀 전 상단 제약","tone":"warning"},
+    {"label":"반도체 NXT","value":"삼성 -0.94% · 하이닉스 -1.45%","detail":"08:18 KST 장전 가격","tone":"warning"}
   ],
   "changes": [
-    {"label":"KOSPI","before":"8월 25일 6,742.74","after":"8월 26일 6,808.21","meaning":"자사주 추정 매수와 기관 수급으로 0.97% 올랐습니다."},
-    {"label":"Nvidia","before":"정규장 -1.59%","after":"시간외 +4.71%","meaning":"실적과 다음 분기 가이던스에 반응했습니다."},
-    {"label":"DDR4 16Gb","before":"8월 25일 $90.561","after":"8월 26일 $90.805","meaning":"0.27% 올랐습니다."}
+    {"label":"KOSPI","before":"8월 26일 6,808.21","after":"8월 27일 6,912.37","meaning":"외국인과 프로그램 순매수로 1.53% 올랐습니다."},
+    {"label":"미국 반도체","before":"Nvidia +8.74%","after":"Micron -0.32%","meaning":"AI 가속기와 메모리주의 가격 반응이 갈렸습니다."},
+    {"label":"DDR5 16Gb","before":"8월 26일 $54.167","after":"8월 27일 $53.933","meaning":"0.12% 내렸습니다."}
   ],
   "factors": [
-    {"label":"AI 수요","metric":"Nvidia 매출 $96.2B · 가이던스 $108B","detail":"데이터센터 성장과 다음 분기 수요가 예상을 웃돌았습니다.","tone":"positive"},
-    {"label":"시간외 반도체","metric":"Nvidia +4.71% · Micron +3.79%","detail":"실적 발표 뒤 업종이 함께 올랐습니다.","tone":"positive"},
-    {"label":"국내 수급","metric":"외국인 +131억 · 비차익 -1조1,921억","detail":"전날 외국인은 잠시 돌아섰지만 프로그램 매도는 남았습니다.","tone":"warning"},
-    {"label":"개장 직후 가격","metric":"삼성 +2.10% · 하이닉스 +3.61%","detail":"두 메모리 대형주의 상승 지속성을 봅니다.","tone":"positive"},
-    {"label":"메모리 현물","metric":"DDR5 보합 · DDR4 16Gb +0.27%","detail":"HBM 기대와 범용 현물 흐름을 구분합니다.","tone":"info"},
-    {"label":"금리·환율","metric":"10년물 4.66% · 달러/원 1,380.10원","detail":"성장과 물가 상향 뒤 할인율 부담이 남았습니다.","tone":"warning"}
+    {"label":"AI 수요","metric":"Nvidia +8.74% · Nasdaq100 +1.43%","detail":"실적 발표 다음 날 정규장에서 강세가 확인됐습니다.","tone":"positive"},
+    {"label":"미국 반도체","metric":"SOXX +1.95% · SMH +3.10%","detail":"업종 ETF는 강했지만 종목별 차이는 컸습니다.","tone":"positive"},
+    {"label":"메모리 분화","metric":"Micron -0.32% · 시간외 -1.43%","detail":"국내 메모리 장전 가격도 약세입니다.","tone":"warning"},
+    {"label":"국내 수급","metric":"외국인 +895억 · 비차익 +902억","detail":"전날 순매수가 오늘도 이어지는지 봅니다.","tone":"info"},
+    {"label":"메모리 현물","metric":"DDR5 -0.12% · DDR4 16Gb 보합","detail":"제품별 가격이 같은 방향으로 움직이지 않았습니다.","tone":"info"},
+    {"label":"금리·환율","metric":"10년물 4.67% · 달러/원 1,381.21원","detail":"잭슨홀 연설 전 할인율 부담이 남았습니다.","tone":"warning"}
   ],
-  "flows": {"program":{"arbitrage":221,"nonArbitrage":-11921,"total":-11700,"unit":"억원"},"kospi200FuturesForeign":null,"futuresUnit":"계약","futuresAsOfLabel":"개장 직후 확인값 없음"},
+  "flows": {"program":{"arbitrage":559,"nonArbitrage":902,"total":1461,"unit":"억원"},"kospi200FuturesForeign":null,"futuresUnit":"계약","futuresAsOfLabel":"장전 확인값 없음"},
   "memory": [
-    {"label":"DDR5 16Gb 4800/5600","value":"$54.167","change":"0.00%"},
-    {"label":"DDR4 16Gb 3200","value":"$90.805","change":"+0.27%"},
-    {"label":"DDR4 8Gb 3200","value":"$43.637","change":"+0.53%"}
+    {"label":"DDR5 16Gb 4800/5600","value":"$53.933","change":"-0.12%"},
+    {"label":"DDR4 16Gb 3200","value":"$91.049","change":"0.00%"},
+    {"label":"DDR4 8Gb 3200","value":"$44.011","change":"+0.86%"}
   ],
   "scenarios": [
-    {"id":"base","label":"기본 · 50%","range":"KOSPI 6,800~7,100","summary":"Nvidia 실적과 NXT 상승이 하단을 받치지만 금리·환율과 전날 고점 매물이 상단을 제한합니다.","conditions":["6,800 방어","NXT 상승 유지","외국인·비차익 개선"],"invalidation":"6,800을 회복하지 못하면 약세 범위로 이동합니다."},
-    {"id":"bull","label":"강세 · 30%","range":"KOSPI 7,100~7,350","summary":"두 메모리 대형주가 09시 36분 상승폭을 지키고 외국인과 비차익이 함께 순매수로 전환합니다.","conditions":["7,100 안착","삼성·하이닉스 강세 유지","외국인·비차익 동반 순매수"],"invalidation":"7,100 아래로 되밀리면 기본 범위로 돌아갑니다."},
-    {"id":"bear","label":"약세 · 20%","range":"KOSPI 6,500~6,800","summary":"NXT 상승이 사라지고 환율 상승과 프로그램 매도가 겹칩니다.","conditions":["6,800 회복 실패","NXT 상승 소멸","프로그램 매도 확대"],"invalidation":"6,800을 회복하고 외국인 수급이 개선되면 기본 범위로 돌아갑니다."}
+    {"id":"base","label":"기본 · 45%","range":"KOSPI 6,800~7,050","summary":"미국 AI 강세가 하단을 받치지만 국내 NXT와 Micron의 약세, 잭슨홀 대기가 상단을 제한합니다.","conditions":["6,800 방어","NXT 낙폭 축소","외국인·비차익 순매수 유지"],"invalidation":"6,800을 회복하지 못하면 약세 범위로 이동합니다."},
+    {"id":"bull","label":"강세 · 25%","range":"KOSPI 7,050~7,250","summary":"두 메모리 대형주가 장전 낙폭을 되돌리고 외국인과 비차익이 함께 순매수합니다.","conditions":["7,050 안착","삼성·하이닉스 낙폭 회복","외국인·비차익 동반 순매수"],"invalidation":"7,050 아래로 되밀리면 기본 범위로 돌아갑니다."},
+    {"id":"bear","label":"약세 · 30%","range":"KOSPI 6,550~6,800","summary":"NXT 약세가 확대되고 외국인·프로그램 매도가 겹칩니다.","conditions":["6,800 회복 실패","NXT 약세 확대","프로그램 순매도"],"invalidation":"6,800을 회복하고 외국인 수급이 개선되면 기본 범위로 돌아갑니다."}
   ],
   "strategyLevels": [
-    {"asset":"KOSPI","support":"6,800 / 6,500","pivot":"6,887~7,100","resistance":"7,350"},
-    {"asset":"KODEX 레버리지","support":"105,000 / 103,700원","pivot":"110,190원","resistance":"114,000원"},
-    {"asset":"삼성전자","support":"261,500원","pivot":"267,000원","resistance":"275,000원"},
-    {"asset":"SK하이닉스","support":"1,688,000원","pivot":"1,749,000원","resistance":"1,800,000원"},
-    {"asset":"USD/KRW","support":"1,370원","pivot":"1,380.10원","resistance":"1,400원"}
+    {"asset":"KOSPI","support":"6,800 / 6,550","pivot":"6,996~7,050","resistance":"7,250"},
+    {"asset":"KODEX 레버리지","support":"107,500 / 105,000원","pivot":"111,000원","resistance":"114,000원"},
+    {"asset":"삼성전자","support":"260,000원","pivot":"263,500원","resistance":"270,000원"},
+    {"asset":"SK하이닉스","support":"1,680,000원","pivot":"1,705,000원","resistance":"1,750,000원"},
+    {"asset":"USD/KRW","support":"1,370원","pivot":"1,381.21원","resistance":"1,400원"}
   ],
   "events": [
-    {"time":"8월 27일 21:30 KST","name":"미국 주간 신규 실업수당 청구","path":"노동시장과 금리 반응"},
-    {"time":"8월 28일 05:45 KST","name":"Marvell 2분기 실적 컨퍼런스콜","path":"AI 데이터 인프라 수요"},
-    {"time":"8월 28일 23:00 KST","name":"Warsh 연준 의장 잭슨홀 연설","path":"금리 경로와 물가 판단"}
+    {"time":"8월 28일 23:00 KST","name":"Warsh 연준 의장 잭슨홀 연설","path":"금리 경로와 물가 판단"},
+    {"time":"9월 1일 23:00 KST","name":"미국 ISM 제조업지수","path":"제조업 경기와 물가 압력"},
+    {"time":"9월 4일 21:30 KST","name":"미국 8월 고용보고서","path":"고용과 연준 금리 경로"}
   ],
   "checklist": [
     {"id":"kospi-6800","label":"KOSPI가 6,800을 지켰다"},
-    {"id":"kospi-7100","label":"KOSPI가 7,100에 안착했다"},
+    {"id":"kospi-7050","label":"KOSPI가 7,050에 안착했다"},
     {"id":"foreign-program-buy","label":"외국인·비차익이 함께 순매수다"}
   ],
   "technical": {
-    "note":"8월 26일 정규장 확정값과 8월 27일 고정 기준선을 비교합니다.",
+    "note":"8월 27일 정규장 확정값과 8월 28일 고정 기준선을 비교합니다.",
     "instruments":[
-      {"id":"KOSPI","label":"KOSPI","unit":"pt","asOf":"2026-08-26T15:30:00+09:00","asOfLabel":"8월 26일 정규장 마감","points":[{"label":"시가","value":6727.25},{"label":"고가","value":6887.18},{"label":"저가","value":6704.10},{"label":"종가","value":6808.21}],"levels":[{"label":"2차 지지","value":6500},{"label":"1차 지지","value":6800},{"label":"회복 기준","value":6887.18},{"label":"저항","value":7100}],"interpretation":"6,800을 지키고 7,100 위에 안착해야 상승이 한 단계 이어집니다."},
-      {"id":"KODEX","label":"KODEX 레버리지","unit":"원","asOf":"2026-08-26T15:30:00+09:00","asOfLabel":"8월 26일 정규장 마감","points":[{"label":"시가","value":105005},{"label":"고가","value":110190},{"label":"저가","value":103700},{"label":"종가","value":107495}],"levels":[{"label":"2차 지지","value":103700},{"label":"1차 지지","value":105000},{"label":"반등 기준","value":110190},{"label":"저항","value":114000}],"interpretation":"105,000원을 지키고 110,190원을 회복하는지 봅니다."}
+      {"id":"KOSPI","label":"KOSPI","unit":"pt","asOf":"2026-08-27T15:30:00+09:00","asOfLabel":"8월 27일 정규장 마감","points":[{"label":"시가","value":6996.12},{"label":"고가","value":6996.12},{"label":"저가","value":6841.88},{"label":"종가","value":6912.37}],"levels":[{"label":"2차 지지","value":6550},{"label":"1차 지지","value":6800},{"label":"회복 기준","value":6996.12},{"label":"저항","value":7050}],"interpretation":"6,800을 지키고 7,050 위에 안착해야 상승이 한 단계 이어집니다."},
+      {"id":"KODEX","label":"KODEX 레버리지","unit":"원","asOf":"2026-08-27T15:30:00+09:00","asOfLabel":"8월 27일 정규장 마감","points":[{"label":"시가","value":113665},{"label":"고가","value":113900},{"label":"저가","value":108380},{"label":"종가","value":110390}],"levels":[{"label":"2차 지지","value":105000},{"label":"1차 지지","value":107500},{"label":"반등 기준","value":111000},{"label":"저항","value":114000}],"interpretation":"107,500원을 지키고 111,000원을 회복하는지 봅니다."}
     ]
   },
   "sources": [
     {"label":"KOSPI","href":"https://m.stock.naver.com/domestic/index/KOSPI/total"},
     {"label":"KODEX 레버리지","href":"https://finance.naver.com/item/main.naver?code=122630"},
     {"label":"Nvidia 2분기 실적","href":"https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027"},
-    {"label":"BEA 2분기 GDP","href":"https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-2nd-quarter-2026"},
+    {"label":"Marvell 2분기 실적","href":"https://investor.marvell.com/news-events/press-releases/detail/1031/marvell-technology-inc-reports-second-quarter-of-fiscal-year-2027-financial-results"},
     {"label":"TrendForce DRAM spot","href":"https://www.trendforce.com/price/dram/dram_spot"},
     {"label":"미 재무부","href":"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_yield_curve"}
   ]
