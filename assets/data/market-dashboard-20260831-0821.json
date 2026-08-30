@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "20260831-0821",
+  "generatedAt": "2026-08-31T08:22:10+09:00",
+  "asOf": "2026-08-31T08:21:49+09:00",
+  "asOfDisplay": "2026-08-31 08:21:49 KST",
+  "marketState": "한국 정규장 개장 전",
+  "sourceLabel": "국내 지수·수급은 8월 28일 정규장 마감, NXT·원/달러·미국 선물·브렌트유는 2026-08-31 08:21:49 KST에 마지막으로 확인했고 미국 정규장 주가는 8월 28일 기준입니다.",
+  "latestArticle": {"title":"호르무즈 충돌과 반도체 약세, KOSPI 6,600이 첫 시험대","href":"market-2026-08-31.html"},
+  "headline": "호르무즈 긴장이 유가를 밀어 올린 가운데 미국 반도체와 국내 NXT가 약합니다. KOSPI 6,600 방어가 먼저입니다.",
+  "summary": "유가·장기금리·반도체가 같은 방향으로 부담을 키웠습니다. 외국인 매도 축소와 메모리 대형주의 낙폭 회복을 봅니다.",
+  "markets": [
+    {"id":"KOSPI","label":"KOSPI","symbol":"K","value":6788.88,"changePercent":-1.79,"asOf":"2026-08-28T15:30:00+09:00","asOfLabel":"8월 28일 정규장 마감","stateLabel":"직전 정규장","open":6846.54,"high":6901.78,"low":6780.13,"previousClose":6912.37,"flows":[{"label":"외국인","value":-16573,"unit":"억원"},{"label":"기관","value":-2228,"unit":"억원"},{"label":"개인","value":2640,"unit":"억원"}]},
+    {"id":"KOSDAQ","label":"KOSDAQ","symbol":"Q","value":null,"changePercent":null,"asOf":"2026-08-28T15:30:00+09:00","asOfLabel":"8월 28일 정규장 마감","stateLabel":"직전 정규장","flows":[]}
+  ],
+  "stance": {"label":"방어 우세","attack":10,"wait":45,"defense":45,"note":"유가·금리·반도체가 동시에 부담입니다. 6,800 위에서는 외국인 순매수와 브렌트유 89달러 하회를 함께 확인합니다."},
+  "checkpoints": [
+    {"label":"호르무즈·유가","value":"브렌트 $89.76 · +1.88%","detail":"주말 군사 충돌 뒤 월요일 개장","tone":"warning"},
+    {"label":"미국 반도체","value":"SOXX -3.20% · Nvidia -4.58%","detail":"8월 28일 정규장","tone":"warning"},
+    {"label":"금리·환율","value":"10년물 4.73% · 달러/원 1,381.00원","detail":"Warsh 물가 우선 발언","tone":"warning"},
+    {"label":"반도체 NXT","value":"삼성 -2.53% · 하이닉스 -2.48%","detail":"08:21 KST 장전 가격","tone":"warning"}
+  ],
+  "changes": [
+    {"label":"KOSPI","before":"8월 27일 6,912.37","after":"8월 28일 6,788.88","meaning":"외국인과 프로그램 매도로 1.79% 내렸습니다."},
+    {"label":"브렌트유","before":"금요일 종가","after":"월요일 $89.76","meaning":"호르무즈 긴장 재개로 +1.88% 올랐습니다."},
+    {"label":"DDR4 16Gb","before":"8월 27일 $91.049","after":"8월 28일 $91.293","meaning":"0.27% 올랐습니다."}
+  ],
+  "factors": [
+    {"label":"호르무즈 충돌","metric":"브렌트 $89.76 · +1.88%","detail":"원유 운송 차질과 물가 경로의 위험이 다시 커졌습니다.","tone":"warning"},
+    {"label":"미국 반도체","metric":"SOXX -3.20% · SMH -3.47%","detail":"금요일 업종 전반이 약세였습니다.","tone":"warning"},
+    {"label":"Nvidia·Marvell","metric":"-4.58% · -10.28%","detail":"높은 기대와 할인율 부담이 겹쳤습니다.","tone":"warning"},
+    {"label":"국내 수급","metric":"외국인 -1조6,573억 · 비차익 -1조5,398억","detail":"8월 28일 강한 매도가 오늘 줄어드는지 봅니다.","tone":"warning"},
+    {"label":"메모리 현물","metric":"DDR5 보합 · DDR4 16Gb +0.27%","detail":"실적 하단을 받치지만 구매자 관망은 이어집니다.","tone":"info"},
+    {"label":"금리·환율","metric":"10년물 4.73% · 달러/원 1,381.00원","detail":"물가 우선 연준과 유가 상승이 할인율 부담을 키웁니다.","tone":"warning"}
+  ],
+  "flows": {"program":{"arbitrage":449,"nonArbitrage":-15398,"total":-14950,"unit":"억원"},"kospi200FuturesForeign":null,"futuresUnit":"계약","futuresAsOfLabel":"장전 확인값 없음"},
+  "memory": [
+    {"label":"DDR5 16Gb 4800/5600","value":"$53.933","change":"0.00%"},
+    {"label":"DDR4 16Gb 3200","value":"$91.293","change":"+0.27%"},
+    {"label":"DDR4 8Gb 3200","value":"$44.189","change":"+0.40%"}
+  ],
+  "scenarios": [
+    {"id":"base","label":"기본 · 45%","range":"KOSPI 6,600~6,800","summary":"급락 뒤 매수와 6,800 회복 시도가 맞서지만 유가·금리·반도체가 상단을 막습니다.","conditions":["6,600 방어","NXT 낙폭 축소","외국인 매도 완화"],"invalidation":"6,600을 회복하지 못하면 약세 범위로 이동합니다."},
+    {"id":"bear","label":"약세 · 40%","range":"KOSPI 6,300~6,600","summary":"유가가 90달러 위에 머물고 외국인·프로그램 매도가 이어집니다.","conditions":["6,600 회복 실패","NXT 약세 확대","프로그램 순매도"],"invalidation":"6,600을 회복하고 유가가 안정되면 기본 범위로 돌아갑니다."},
+    {"id":"bull","label":"강세 · 15%","range":"KOSPI 6,800~7,000","summary":"브렌트유가 89달러 아래로 밀리고 메모리 대형주와 외국인 수급이 반전합니다.","conditions":["6,800 안착","브렌트 89달러 하회","외국인 현물 순매수"],"invalidation":"6,800 아래로 되밀리면 기본 범위로 돌아갑니다."}
+  ],
+  "strategyLevels": [
+    {"asset":"KOSPI","support":"6,600 / 6,300","pivot":"6,788.88~6,800","resistance":"7,000"},
+    {"asset":"KODEX 레버리지","support":"102,000 / 99,000원","pivot":"106,000원","resistance":"110,500원"},
+    {"asset":"삼성전자","support":"245,000원","pivot":"252,000원","resistance":"257,000원"},
+    {"asset":"SK하이닉스","support":"1,550,000원","pivot":"1,620,000원","resistance":"1,653,000원"},
+    {"asset":"USD/KRW","support":"1,370원","pivot":"1,381.00원","resistance":"1,400원"}
+  ],
+  "events": [
+    {"time":"9월 1일 23:00 KST","name":"미국 ISM 제조업지수","path":"제조업 경기와 물가 압력"},
+    {"time":"9월 1일 23:00 KST","name":"미국 7월 JOLTS","path":"노동 수요와 연준 금리 경로"},
+    {"time":"9월 4일 21:30 KST","name":"미국 8월 고용보고서","path":"고용과 연준 금리 경로"}
+  ],
+  "checklist": [
+    {"id":"kospi-6600","label":"KOSPI가 6,600을 지켰다"},
+    {"id":"kospi-6800","label":"KOSPI가 6,800에 안착했다"},
+    {"id":"foreign-program-improve","label":"외국인·비차익 매도가 줄었다"}
+  ],
+  "technical": {
+    "note":"8월 28일 정규장 확정값과 8월 31일 고정 기준선을 비교합니다.",
+    "instruments":[
+      {"id":"KOSPI","label":"KOSPI","unit":"pt","asOf":"2026-08-28T15:30:00+09:00","asOfLabel":"8월 28일 정규장 마감","points":[{"label":"시가","value":6846.54},{"label":"고가","value":6901.78},{"label":"저가","value":6780.13},{"label":"종가","value":6788.88}],"levels":[{"label":"2차 지지","value":6300},{"label":"1차 지지","value":6600},{"label":"회복 기준","value":6800},{"label":"저항","value":7000}],"interpretation":"6,600을 지키고 6,800을 회복해야 낙폭을 줄일 수 있습니다."},
+      {"id":"KODEX","label":"KODEX 레버리지","unit":"원","asOf":"2026-08-28T15:30:00+09:00","asOfLabel":"8월 28일 정규장 마감","points":[{"label":"시가","value":108010},{"label":"고가","value":110490},{"label":"저가","value":106010},{"label":"종가","value":106370}],"levels":[{"label":"2차 지지","value":99000},{"label":"1차 지지","value":102000},{"label":"반등 기준","value":106000},{"label":"저항","value":110500}],"interpretation":"102,000원을 지키고 106,000원을 회복하는지 봅니다."}
+    ]
+  },
+  "sources": [
+    {"label":"KOSPI","href":"https://m.stock.naver.com/domestic/index/KOSPI/total"},
+    {"label":"KODEX 레버리지","href":"https://finance.naver.com/item/main.naver?code=122630"},
+    {"label":"AP 호르무즈 충돌","href":"https://apnews.com/article/iran-strait-hormuz-strike-united-states-6b098da673ac3161a266ee459d5eff44"},
+    {"label":"Federal Reserve Warsh 연설","href":"https://www.federalreserve.gov/newsevents/speech/warsh20260828a.htm"},
+    {"label":"TrendForce DRAM spot","href":"https://www.trendforce.com/price/dram/dram_spot"},
+    {"label":"미 재무부","href":"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_yield_curve"}
+  ]
+}
