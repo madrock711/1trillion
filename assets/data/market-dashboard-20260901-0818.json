@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "20260901-0818",
+  "generatedAt": "2026-09-01T08:23:30+09:00",
+  "asOf": "2026-09-01T08:18:55+09:00",
+  "asOfDisplay": "2026-09-01 08:18:55 KST",
+  "marketState": "한국 정규장 개장 전",
+  "sourceLabel": "국내 지수·수급은 8월 31일 정규장 마감, NXT·원/달러·미국 선물은 2026-09-01 08:18:55 KST에 마지막으로 확인했고 미국 정규장 주가와 국제유가는 8월 31일 기준입니다.",
+  "latestArticle": {"title":"유가 90달러와 반도체 반등 사이, KOSPI 6,950이 분기점","href":"market-2026-09-01.html"},
+  "headline": "유가·장기금리가 상단을 누르지만 미국 반도체와 원화가 하단을 받칩니다. KOSPI 6,950은 수급이 열어야 합니다.",
+  "summary": "전날 급반등을 오늘의 새 호재로 다시 세지 않습니다. 09:00 수출과 외국인·프로그램 수급을 확인합니다.",
+  "markets": [
+    {"id":"KOSPI","label":"KOSPI","symbol":"K","value":6820.02,"changePercent":4.07,"asOf":"2026-08-31T15:30:00+09:00","asOfLabel":"8월 31일 정규장 마감","stateLabel":"직전 정규장","open":6613.58,"high":6820.10,"low":6547.76,"previousClose":6553.23,"flows":[{"label":"외국인","value":-10172,"unit":"억원"},{"label":"기관","value":-5127,"unit":"억원"},{"label":"개인","value":-509,"unit":"억원"}]},
+    {"id":"KOSDAQ","label":"KOSDAQ","symbol":"Q","value":null,"changePercent":null,"asOf":"2026-08-31T15:30:00+09:00","asOfLabel":"8월 31일 정규장 마감","stateLabel":"직전 정규장","flows":[]}
+  ],
+  "stance": {"label":"관망 우세","attack":25,"wait":55,"defense":20,"note":"6,750은 반도체·원화가 받치지만 6,950 위는 외국인·프로그램 동반 개선이 필요합니다."},
+  "checkpoints": [
+    {"label":"유가·금리","value":"브렌트 $90.49 · 10년물 4.75%","detail":"8월 31일 미국장","tone":"warning"},
+    {"label":"미국 반도체","value":"SOXX +0.48% · Micron +2.77%","detail":"시장 대비 상대 강세","tone":"positive"},
+    {"label":"원/달러","value":"1,369.50원 · -0.83%","detail":"06:50 KST 고시","tone":"positive"},
+    {"label":"반도체 NXT","value":"삼성 -0.19% · 하이닉스 -0.24%","detail":"08:18 KST 장전 가격","tone":"warning"}
+  ],
+  "changes": [
+    {"label":"KOSPI","before":"8월 31일 저점 6,547.76","after":"종가 6,820.02","meaning":"장중 저점 대비 272.26포인트 회복했습니다."},
+    {"label":"미국 반도체","before":"8월 28일 SOXX -3.20%","after":"8월 31일 +0.48%","meaning":"시장 약세 속 반도체가 반등했습니다."},
+    {"label":"달러/원","before":"1,381.00원","after":"1,369.50원","meaning":"원화 강세가 국내 대형주의 하단을 받칩니다."}
+  ],
+  "factors": [
+    {"label":"국제유가","metric":"브렌트 $90.49 · +2.71%","detail":"수입물가와 기업 비용의 상단 위험입니다.","tone":"warning"},
+    {"label":"미국 장기금리","metric":"10년물 4.75%","detail":"성장주 할인율 부담이 이어집니다.","tone":"warning"},
+    {"label":"미국 반도체","metric":"SOXX +0.48% · SMH +0.64%","detail":"시장보다 강해 국내 메모리 하단을 받칩니다.","tone":"positive"},
+    {"label":"국내 수급","metric":"외국인 -1조172억 · 프로그램 -3,630억","detail":"전날 반등에도 누적 순매도는 남았습니다.","tone":"warning"},
+    {"label":"메모리 현물","metric":"DDR5 -0.03% · DDR4 16Gb +0.53%","detail":"DDR4 강세와 DDR5 숨 고르기가 엇갈립니다.","tone":"info"},
+    {"label":"09:00 수출","metric":"8월 수출입 발표","detail":"예상치가 아니라 실제 수치와 시장 반응을 봅니다.","tone":"info"}
+  ],
+  "flows": {"program":{"arbitrage":-976,"nonArbitrage":-2654,"total":-3630,"unit":"억원"},"kospi200FuturesForeign":null,"futuresUnit":"계약","futuresAsOfLabel":"장전 확인값 없음"},
+  "memory": [
+    {"label":"DDR5 16Gb 4800/5600","value":"$53.917","change":"-0.03%"},
+    {"label":"DDR4 16Gb 3200","value":"$91.780","change":"+0.53%"},
+    {"label":"DDR4 8Gb 3200","value":"$44.367","change":"+0.40%"}
+  ],
+  "scenarios": [
+    {"id":"base","label":"기본 · 55%","range":"KOSPI 6,750~6,950","summary":"반도체와 원화가 하단을 받치지만 유가·장기금리가 상단을 막습니다.","conditions":["6,750 방어","NXT 낙폭 축소","외국인 매도 완화"],"invalidation":"6,750을 회복하지 못하면 약세 범위로 이동합니다."},
+    {"id":"bull","label":"강세 · 25%","range":"KOSPI 6,950~7,150","summary":"수출이 기대를 웃돌고 메모리 대형주와 외국인·프로그램 수급이 함께 반전합니다.","conditions":["6,950 안착","수출 호조","외국인·프로그램 동반 순매수"],"invalidation":"6,950 아래로 되밀리면 기본 범위로 돌아갑니다."},
+    {"id":"bear","label":"약세 · 20%","range":"KOSPI 6,500~6,750","summary":"NXT 약세가 커지고 수급이 악화돼 전날 반등의 일부를 되돌립니다.","conditions":["6,750 회복 실패","NXT 약세 확대","프로그램 순매도"],"invalidation":"6,750을 회복하고 수급이 개선되면 기본 범위로 돌아갑니다."}
+  ],
+  "strategyLevels": [
+    {"asset":"KOSPI","support":"6,750 / 6,500","pivot":"6,820~6,900","resistance":"7,150"},
+    {"asset":"KODEX 레버리지","support":"103,000 / 98,000원","pivot":"107,100원","resistance":"112,000원"},
+    {"asset":"삼성전자","support":"255,000원","pivot":"260,000원","resistance":"266,000원"},
+    {"asset":"SK하이닉스","support":"1,620,000원","pivot":"1,674,000원","resistance":"1,720,000원"},
+    {"asset":"USD/KRW","support":"1,360원","pivot":"1,369.50원","resistance":"1,381원"}
+  ],
+  "events": [
+    {"time":"9월 1일 09:00 KST","name":"한국 8월 수출입","path":"반도체 수출과 무역수지"},
+    {"time":"9월 1일 23:00 KST","name":"미국 ISM 제조업지수","path":"제조업 경기와 물가 압력"},
+    {"time":"9월 1일 23:00 KST","name":"미국 7월 JOLTS","path":"노동 수요와 연준 금리 경로"},
+    {"time":"9월 4일 21:30 KST","name":"미국 8월 고용보고서","path":"고용과 연준 금리 경로"}
+  ],
+  "checklist": [
+    {"id":"kospi-6750","label":"KOSPI가 6,750을 지켰다"},
+    {"id":"kospi-6950","label":"KOSPI가 6,950에 안착했다"},
+    {"id":"foreign-program-improve","label":"외국인·프로그램 수급이 함께 개선됐다"}
+  ],
+  "technical": {
+    "note":"8월 31일 정규장 확정값과 9월 1일 고정 기준선을 비교합니다.",
+    "instruments":[
+      {"id":"KOSPI","label":"KOSPI","unit":"pt","asOf":"2026-08-31T15:30:00+09:00","asOfLabel":"8월 31일 정규장 마감","points":[{"label":"시가","value":6613.58},{"label":"고가","value":6820.10},{"label":"저가","value":6547.76},{"label":"종가","value":6820.02}],"levels":[{"label":"2차 지지","value":6500},{"label":"1차 지지","value":6750},{"label":"회복 기준","value":6950},{"label":"저항","value":7150}],"interpretation":"6,750을 지키고 6,950에 안착해야 전날 반등이 이어집니다."},
+      {"id":"KODEX","label":"KODEX 레버리지","unit":"원","asOf":"2026-08-31T15:30:00+09:00","asOfLabel":"8월 31일 정규장 마감","points":[{"label":"시가","value":100610},{"label":"고가","value":107080},{"label":"저가","value":98015},{"label":"종가","value":107080}],"levels":[{"label":"2차 지지","value":98000},{"label":"1차 지지","value":103000},{"label":"반등 기준","value":107100},{"label":"저항","value":112000}],"interpretation":"103,000원을 지키고 107,100원을 회복하는지 봅니다."}
+    ]
+  },
+  "sources": [
+    {"label":"KOSPI","href":"https://m.stock.naver.com/domestic/index/KOSPI/total"},
+    {"label":"KODEX 레버리지","href":"https://finance.naver.com/item/main.naver?code=122630"},
+    {"label":"Associated Press 미국 증시","href":"https://apnews.com/article/stocks-markets-ipo-oil-rates-fed-future-00f872327d65e5330598054a234dc25a"},
+    {"label":"Reuters 국제유가","href":"https://au.investing.com/news/commodities-news/oil-jumps-more-than-2-after-us-attack-on-irans-larak-island-4622201"},
+    {"label":"TrendForce DRAM spot","href":"https://www.trendforce.com/price/dram/dram_spot"},
+    {"label":"미 재무부","href":"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202608&type=daily_treasury_yield_curve"}
+  ]
+}
