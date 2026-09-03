@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "20260904-0818",
+  "generatedAt": "2026-09-04T08:18:19+09:00",
+  "asOf": "2026-09-04T08:18:19+09:00",
+  "asOfDisplay": "2026-09-04 08:18:19 KST",
+  "marketState": "한국 정규장 개장 전",
+  "sourceLabel": "국내 9월 3일 정규장·미국 9월 3일 정규장. 장전 가격은 항목별 시각입니다.",
+  "latestArticle": {
+    "title": "Nvidia 인수와 금리 진정, KOSPI 반등은 국내 매수에 달렸다",
+    "href": "market-2026-09-04.html"
+  },
+  "headline": "미국 기술주 반등이 국내 반도체 매수로 이어지는지가 관건입니다.",
+  "summary": "미국 기술주가 올랐지만 반도체는 엇갈렸습니다. KOSPI 6,500 지지와 6,750 돌파, 오늘 밤 미국 고용보고서를 봅니다.",
+  "markets": [
+    {
+      "id": "KOSPI",
+      "label": "KOSPI",
+      "symbol": "K",
+      "value": 6579.48,
+      "changePercent": 0.26,
+      "asOf": "2026-09-03T15:30:00+09:00",
+      "asOfLabel": "9월 3일 정규장 마감",
+      "stateLabel": "직전 정규장",
+      "open": 6650.33,
+      "high": 6682.97,
+      "low": 6439.49,
+      "previousClose": 6562.719999999999,
+      "flows": []
+    },
+    {
+      "id": "KOSDAQ",
+      "label": "KOSDAQ",
+      "symbol": "Q",
+      "value": 790.21,
+      "changePercent": -1.71,
+      "asOf": "2026-09-03T15:30:00+09:00",
+      "asOfLabel": "9월 3일 정규장 마감",
+      "stateLabel": "직전 정규장",
+      "flows": [],
+      "open": 814.31,
+      "high": 815.79,
+      "low": 782.87,
+      "previousClose": 803.98
+    }
+  ],
+  "stance": {
+    "label": "관망 우세",
+    "attack": 25,
+    "wait": 55,
+    "defense": 20,
+    "note": "6,500 지지와 6,750 돌파를 외국인·프로그램 동반 매수로 확인합니다."
+  },
+  "checkpoints": [
+    {
+      "label": "미국 기술주",
+      "value": "QQQ +1.19% · SOXX +0.15%",
+      "detail": "9월 3일 정규장",
+      "tone": "positive"
+    },
+    {
+      "label": "Nvidia / Broadcom",
+      "value": "+1.80% / -2.74%",
+      "detail": "9월 3일 정규장, 업종 내부 분화",
+      "tone": "warning"
+    },
+    {
+      "label": "원/달러",
+      "value": "1,358.50원",
+      "detail": "07:58:16 KST 고시",
+      "tone": "info"
+    },
+    {
+      "label": "메모리 NXT",
+      "value": "삼성 1.00% · 하이닉스 0.81%",
+      "detail": "08:18:19 KST 조회",
+      "tone": "positive"
+    }
+  ],
+  "changes": [
+    {
+      "label": "미 국채10년",
+      "before": "4.79%",
+      "after": "4.77%",
+      "meaning": "9월 3일 금리 부담이 소폭 줄었습니다."
+    },
+    {
+      "label": "KOSPI",
+      "before": "6,562.72",
+      "after": "6,579.48",
+      "meaning": "종가 반등에도 장중 변동폭은 243.48포인트였습니다."
+    },
+    {
+      "label": "DDR5 16Gb",
+      "before": "$54.250",
+      "after": "$54.000",
+      "meaning": "9월 3일 현물 -0.46%, DDR4와 분화했습니다."
+    }
+  ],
+  "factors": [
+    {
+      "label": "미국 기술주",
+      "metric": "QQQ +1.19%",
+      "detail": "반도체 ETF는 상승 폭이 작았습니다.",
+      "tone": "positive"
+    },
+    {
+      "label": "Nvidia",
+      "metric": "Hugging Face 인수 합의",
+      "detail": "플랫폼 확대가 국내 메모리 확정 주문을 뜻하지는 않습니다.",
+      "tone": "info"
+    },
+    {
+      "label": "미국 금리",
+      "metric": "10Y 4.77% · 2Y 4.34%",
+      "detail": "9월 3일 재무부 곡선.",
+      "tone": "positive"
+    },
+    {
+      "label": "서비스 물가",
+      "metric": "ISM 가격 72.6",
+      "detail": "고용지수는 47.8로 위축 구간입니다.",
+      "tone": "warning"
+    },
+    {
+      "label": "오늘 밤",
+      "metric": "21:30 미국 고용",
+      "detail": "실업률·임금과 취업자 수를 함께 봅니다.",
+      "tone": "warning"
+    }
+  ],
+  "flows": {
+    "program": {
+      "arbitrage": null,
+      "nonArbitrage": null,
+      "total": null,
+      "unit": "억원"
+    },
+    "kospi200FuturesForeign": null,
+    "futuresUnit": "계약",
+    "futuresAsOfLabel": "9월 3일 정규장 최종 수급 미확인"
+  },
+  "memory": [
+    {
+      "label": "DDR5 16Gb 4800/5600",
+      "value": "$54.000",
+      "change": "-0.46%"
+    },
+    {
+      "label": "DDR4 16Gb 3200",
+      "value": "$92.912",
+      "change": "+0.28%"
+    },
+    {
+      "label": "DDR4 8Gb 3200",
+      "value": "$44.571",
+      "change": "0.00%"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "base",
+      "label": "기본 · 50%",
+      "range": "KOSPI 6,500~6,750",
+      "summary": "기술주 반등과 국내 수급 부담이 맞섭니다.",
+      "conditions": [
+        "6,500 이상",
+        "6,750 이하",
+        "반도체 장전 회복 유지"
+      ],
+      "invalidation": "6,500 이탈 또는 6,750 돌파 시 다시 판단합니다."
+    },
+    {
+      "id": "bull",
+      "label": "강세 · 25%",
+      "range": "KOSPI 6,750 초과~6,950",
+      "summary": "국내 매수가 미국 기술주 반등을 잇습니다.",
+      "conditions": [
+        "6,750 초과",
+        "외국인 현물 순매수",
+        "프로그램 순매수"
+      ],
+      "invalidation": "6,750 이하 또는 수급 매도 전환 시 무효입니다."
+    },
+    {
+      "id": "bear",
+      "label": "약세 · 25%",
+      "range": "KOSPI 6,250~6,500 미만",
+      "summary": "장전 반등이 꺾입니다.",
+      "conditions": [
+        "6,500 미만",
+        "외국인 현물 순매도",
+        "프로그램 순매도"
+      ],
+      "invalidation": "6,500 회복 또는 수급 개선 시 다시 판단합니다."
+    }
+  ],
+  "strategyLevels": [
+    {
+      "asset": "KOSPI",
+      "support": "6,500 / 6,250",
+      "pivot": "6,750",
+      "resistance": "6,950"
+    },
+    {
+      "asset": "KODEX 레버리지",
+      "support": "95,000원",
+      "pivot": "102,700원",
+      "resistance": "106,000원"
+    },
+    {
+      "asset": "삼성전자",
+      "support": "243,000원",
+      "pivot": "255,000원",
+      "resistance": "261,000원"
+    },
+    {
+      "asset": "SK하이닉스",
+      "support": "1,558,000원",
+      "pivot": "1,649,000원",
+      "resistance": "1,693,000원"
+    },
+    {
+      "asset": "USD/KRW",
+      "support": "1,350원",
+      "pivot": "1,360원",
+      "resistance": "1,375원"
+    }
+  ],
+  "events": [
+    {
+      "time": "9월 4일 21:30 KST",
+      "name": "미국 8월 고용보고서",
+      "path": "금리 기대와 임금"
+    },
+    {
+      "time": "9월 7일",
+      "name": "미국 노동절 휴장",
+      "path": "미국 현물 거래 공백"
+    },
+    {
+      "time": "9월 10일·11일 21:30 KST",
+      "name": "미국 PPI·CPI",
+      "path": "물가와 연준 정책"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "kospi-6500",
+      "label": "KOSPI가 6,500을 지켰다"
+    },
+    {
+      "id": "kospi-6750",
+      "label": "KOSPI가 6,750을 넘었다"
+    },
+    {
+      "id": "foreign-program",
+      "label": "외국인 현물·프로그램이 함께 순매수다"
+    }
+  ],
+  "technical": {
+    "note": "9월 3일 확정 일봉과 9월 4일 분석 기준선입니다.",
+    "instruments": [
+      {
+        "id": "KOSPI",
+        "label": "KOSPI",
+        "unit": "pt",
+        "asOf": "2026-09-03T15:30:00+09:00",
+        "asOfLabel": "9월 3일 정규장 마감",
+        "points": [
+          {
+            "label": "시가",
+            "value": 6650.33
+          },
+          {
+            "label": "고가",
+            "value": 6682.97
+          },
+          {
+            "label": "저가",
+            "value": 6439.49
+          },
+          {
+            "label": "종가",
+            "value": 6579.48
+          }
+        ],
+        "levels": [
+          {
+            "label": "2차 지지",
+            "value": 6250
+          },
+          {
+            "label": "1차 지지",
+            "value": 6500
+          },
+          {
+            "label": "회복 기준",
+            "value": 6750
+          },
+          {
+            "label": "저항",
+            "value": 6950
+          }
+        ],
+        "interpretation": "6,500 지지와 6,750 돌파가 기준입니다."
+      },
+      {
+        "id": "KODEX",
+        "label": "KODEX 레버리지",
+        "unit": "원",
+        "asOf": "2026-09-03T15:30:00+09:00",
+        "asOfLabel": "9월 3일 정규장 마감",
+        "points": [
+          {
+            "label": "시가",
+            "value": 101540.0
+          },
+          {
+            "label": "고가",
+            "value": 102735.0
+          },
+          {
+            "label": "저가",
+            "value": 94590.0
+          },
+          {
+            "label": "종가",
+            "value": 99100.0
+          }
+        ],
+        "levels": [
+          {
+            "label": "1차 지지",
+            "value": 95000
+          },
+          {
+            "label": "반등 기준",
+            "value": 102700
+          },
+          {
+            "label": "저항",
+            "value": 106000
+          }
+        ],
+        "interpretation": "95,000 지지와 102,700 회복이 기준입니다."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "연준 연설 원문",
+      "href": "https://www.federalreserve.gov/newsevents/speech/waller20260903a.htm"
+    },
+    {
+      "label": "Nvidia 발표",
+      "href": "https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/"
+    },
+    {
+      "label": "KOSPI 일봉",
+      "href": "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=10&page=1"
+    },
+    {
+      "label": "KODEX 일봉",
+      "href": "https://m.stock.naver.com/api/stock/122630/price?pageSize=10&page=1"
+    },
+    {
+      "label": "전날 수급 보도",
+      "href": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04323046645576512"
+    },
+    {
+      "label": "NXT 가격",
+      "href": "https://stock.naver.com/api/polling/domestic/NXT/stock?itemCodes=005930,000660"
+    },
+    {
+      "label": "환율",
+      "href": "https://stock.naver.com/marketindex/exchange/FX_USDKRW/price"
+    },
+    {
+      "label": "Nasdaq100 선물",
+      "href": "https://finance.yahoo.com/quote/NQ=F/"
+    },
+    {
+      "label": "Yahoo Finance 일봉",
+      "href": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?range=5d&interval=1d&includePrePost=true"
+    },
+    {
+      "label": "시간외 분봉",
+      "href": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=1d&interval=1m&includePrePost=true"
+    },
+    {
+      "label": "ISM 서비스업 보고서",
+      "href": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/august/"
+    },
+    {
+      "label": "DRAM 현물 가격",
+      "href": "https://www.trendforce.com/price/dram/dram_spot"
+    }
+  ]
+}
