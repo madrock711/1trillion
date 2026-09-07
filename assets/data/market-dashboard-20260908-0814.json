@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "20260908-0814",
+  "generatedAt": "2026-09-08T08:14:33+09:00",
+  "asOf": "2026-09-08T08:14:33+09:00",
+  "asOfDisplay": "2026-09-08T08:14:33+09:00",
+  "marketState": "한국 개장 전",
+  "sourceLabel": "국내 9월 7일 정규장 종가 · 미국 9월 4일 정규장 · 장전 가격은 각 출처 시각",
+  "latestArticle": {
+    "title": "7,000선 앞의 KOSPI, 유가 부담 속 국내 매수가 관건",
+    "href": "market-2026-09-08.html"
+  },
+  "headline": "KOSPI 7,000선 앞에서 국내 매수와 유가의 방향이 맞섭니다.",
+  "summary": "KOSPI가 7,000선에 다가섰지만 유가가 다시 올랐습니다. 반도체 현물가격과 국내 매수의 지속 여부가 추가 상승을 가릅니다.",
+  "markets": [
+    {
+      "id": "KOSPI",
+      "label": "KOSPI",
+      "symbol": "K",
+      "value": 6995.39,
+      "changePercent": 4.61,
+      "asOf": "2026-09-07T15:30:00+09:00",
+      "asOfLabel": "9월 7일 정규장 종가",
+      "stateLabel": "전일 종가",
+      "open": 6910.78,
+      "high": 6995.4,
+      "low": 6867.91,
+      "previousClose": 6687.21,
+      "flows": [
+        {
+          "label": "개인",
+          "value": -68374,
+          "unit": "억원"
+        },
+        {
+          "label": "외국인",
+          "value": 25532,
+          "unit": "억원"
+        },
+        {
+          "label": "기관",
+          "value": 26491,
+          "unit": "억원"
+        }
+      ]
+    },
+    {
+      "id": "KOSDAQ",
+      "label": "KOSDAQ",
+      "symbol": "Q",
+      "value": 822.19,
+      "changePercent": 1.07,
+      "asOf": "2026-09-07T15:30:00+09:00",
+      "asOfLabel": "9월 7일 정규장 종가",
+      "stateLabel": "전일 종가",
+      "flows": [],
+      "open": 822.91,
+      "high": 828.85,
+      "low": 819.78,
+      "previousClose": 813.5
+    }
+  ],
+  "stance": {
+    "label": "관망 우세",
+    "attack": 25,
+    "wait": 55,
+    "defense": 20,
+    "note": "6,900 지지와 7,100 돌파를 외국인·프로그램 수급과 함께 봅니다."
+  },
+  "checkpoints": [
+    {
+      "label": "미국 현물",
+      "value": "9월 7일 노동절 휴장",
+      "detail": "최신 정규장·시간외는 9월 4일",
+      "tone": "info"
+    },
+    {
+      "label": "원/달러",
+      "value": "1,347.00원",
+      "detail": "2026-09-08T07:52:58+09:00 고시",
+      "tone": "info"
+    },
+    {
+      "label": "메모리 NXT",
+      "value": "삼성 -0.37% · 하이닉스 0.06%",
+      "detail": "08:14:32 KST 조회",
+      "tone": "info"
+    },
+    {
+      "label": "브렌트 선물",
+      "value": "97.21달러",
+      "detail": "지연 시세 · 개별 시각은 기사 표",
+      "tone": "warning"
+    }
+  ],
+  "changes": [
+    {
+      "label": "KOSPI",
+      "before": "6,687.21",
+      "after": "6,995.39",
+      "meaning": "9월 7일 4.61% 상승했습니다."
+    },
+    {
+      "label": "DDR5 16Gb 현물",
+      "before": "54.067달러",
+      "after": "54.300달러",
+      "meaning": "9월 7일 세션 평균이 0.43% 올랐습니다."
+    }
+  ],
+  "factors": [
+    {
+      "label": "유가 부담",
+      "metric": "브렌트 97달러대",
+      "detail": "수입 비용과 물가에 부담을 줍니다.",
+      "tone": "warning"
+    },
+    {
+      "label": "메모리 현물",
+      "metric": "DDR5 +0.43%",
+      "detail": "9월 7일 현물 세션 · DDR4 16Gb는 -0.27%",
+      "tone": "positive"
+    },
+    {
+      "label": "국내 급등",
+      "metric": "KOSPI +4.61%",
+      "detail": "9월 7일 정규장 · 추가 상승에는 새 매수가 필요합니다.",
+      "tone": "info"
+    }
+  ],
+  "flows": {
+    "program": {
+      "arbitrage": null,
+      "nonArbitrage": null,
+      "total": null,
+      "unit": "억원"
+    },
+    "kospi200FuturesForeign": null,
+    "futuresUnit": "계약",
+    "futuresAsOfLabel": "개장 전"
+  },
+  "memory": [
+    {
+      "label": "DDR5 16Gb 4800/5600 · 9/7",
+      "value": "$54.300",
+      "change": "+0.43%"
+    },
+    {
+      "label": "DDR4 16Gb 3200 · 9/7",
+      "value": "$93.250",
+      "change": "-0.27%"
+    },
+    {
+      "label": "DDR4 8Gb 3200 · 9/7",
+      "value": "$45.357",
+      "change": "+0.79%"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "base",
+      "label": "기본 · 50%",
+      "range": "KOSPI 6,900~7,100",
+      "summary": "급등 뒤 소화 과정을 거칩니다.",
+      "conditions": [
+        "6,900 이상",
+        "7,100 이하",
+        "외국인 현물 순매매 0 이상"
+      ],
+      "invalidation": "범위 이탈 또는 외국인 순매도"
+    },
+    {
+      "id": "bull",
+      "label": "강세 · 25%",
+      "range": "KOSPI 7,100 초과~7,300",
+      "summary": "국내 매수가 추가 상승을 이끕니다.",
+      "conditions": [
+        "7,100 초과",
+        "외국인 현물 순매수",
+        "프로그램 순매수"
+      ],
+      "invalidation": "7,100 이하 또는 어느 한 수급이 순매수 중단"
+    },
+    {
+      "id": "bear",
+      "label": "약세 · 25%",
+      "range": "KOSPI 6,650~6,900 미만",
+      "summary": "반도체와 국내 수급이 함께 밀립니다.",
+      "conditions": [
+        "6,900 미만",
+        "외국인 현물 순매도",
+        "프로그램 순매도"
+      ],
+      "invalidation": "6,900 회복 또는 어느 한 수급이 순매도 중단"
+    }
+  ],
+  "strategyLevels": [
+    {
+      "asset": "KOSPI",
+      "support": "6,900 / 6,650",
+      "pivot": "7,100",
+      "resistance": "7,300"
+    },
+    {
+      "asset": "KODEX 레버리지",
+      "support": "109,000원",
+      "pivot": "113,100원",
+      "resistance": "116,000원"
+    }
+  ],
+  "events": [
+    {
+      "time": "9월 8일 22:30 KST",
+      "name": "미국 정규장 재개",
+      "path": "휴장 뒤 반도체 가격 반응"
+    },
+    {
+      "time": "9월 10일·11일 21:30 KST",
+      "name": "미국 PPI·CPI",
+      "path": "금리 기대와 물가"
+    },
+    {
+      "time": "9월 15~16일 ET",
+      "name": "FOMC·경제전망",
+      "path": "정책금리와 전망"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "support",
+      "label": "KOSPI 6,900을 지켰다"
+    },
+    {
+      "id": "breakout",
+      "label": "KOSPI 7,100을 넘었다"
+    },
+    {
+      "id": "flow",
+      "label": "외국인 현물·프로그램이 함께 순매수다"
+    }
+  ],
+  "technical": {
+    "note": "9월 7일 확정 일봉과 9월 8일 분석 기준선입니다.",
+    "instruments": [
+      {
+        "id": "KOSPI",
+        "label": "KOSPI",
+        "unit": "pt",
+        "asOf": "2026-09-07T15:30:00+09:00",
+        "asOfLabel": "9월 7일 정규장 종가",
+        "points": [
+          {
+            "label": "시가",
+            "value": 6910.78
+          },
+          {
+            "label": "고가",
+            "value": 6995.4
+          },
+          {
+            "label": "저가",
+            "value": 6867.91
+          },
+          {
+            "label": "종가",
+            "value": 6995.39
+          }
+        ],
+        "levels": [
+          {
+            "label": "1차 지지",
+            "value": 6900
+          },
+          {
+            "label": "반등 기준",
+            "value": 7100
+          },
+          {
+            "label": "저항",
+            "value": 7300
+          }
+        ],
+        "interpretation": "1차 지지 6,900 · 반등 기준 7,100 · 저항 7,300"
+      },
+      {
+        "id": "KODEX",
+        "label": "KODEX 레버리지",
+        "unit": "원",
+        "asOf": "2026-09-07T15:30:00+09:00",
+        "asOfLabel": "9월 7일 정규장 종가",
+        "points": [
+          {
+            "label": "시가",
+            "value": 110125.0
+          },
+          {
+            "label": "고가",
+            "value": 113100.0
+          },
+          {
+            "label": "저가",
+            "value": 109070.0
+          },
+          {
+            "label": "종가",
+            "value": 113045.0
+          }
+        ],
+        "levels": [
+          {
+            "label": "1차 지지",
+            "value": 109000
+          },
+          {
+            "label": "반등 기준",
+            "value": 113100
+          },
+          {
+            "label": "저항",
+            "value": 116000
+          }
+        ],
+        "interpretation": "1차 지지 109,000 · 반등 기준 113,100 · 저항 116,000"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "DRAMeXchange",
+      "href": "https://www.dramexchange.com/"
+    },
+    {
+      "label": "NYSE",
+      "href": "https://www.nyse.com/trade/hours-calendars"
+    },
+    {
+      "label": "BLS",
+      "href": "https://www.bls.gov/schedule/2026/"
+    },
+    {
+      "label": "KOSPI",
+      "href": "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=10&page=1"
+    },
+    {
+      "label": "NXT",
+      "href": "https://stock.naver.com/api/polling/domestic/NXT/stock?itemCodes=005930,000660"
+    },
+    {
+      "label": "환율",
+      "href": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW"
+    }
+  ]
+}
