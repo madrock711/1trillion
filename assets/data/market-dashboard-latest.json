@@ -1,99 +1,78 @@
 {
   "schemaVersion": 1,
-  "snapshotId": "20260909-0816",
-  "generatedAt": "2026-09-09T08:16:56+09:00",
-  "asOf": "2026-09-09T08:16:55+09:00",
-  "asOfDisplay": "2026-09-09T08:16:55+09:00",
+  "snapshotId": "20260910-0828",
+  "generatedAt": "2026-09-10T08:28:11+09:00",
+  "asOf": "2026-09-10T08:24:41+09:00",
+  "asOfDisplay": "2026-09-10T08:24:41+09:00",
   "marketState": "한국 개장 전",
-  "sourceLabel": "국내 9월 8일 정규장 종가 · 미국 9월 8일 정규장 · 장전 가격은 각 출처 시각",
+  "sourceLabel": "국내 9월 9일 정규장 종가 · 미국 9월 9일 정규장 · 장전 가격은 각 출처 시각",
   "latestArticle": {
-    "title": "미국 반도체 ETF는 올랐지만 Micron은 하락, KOSPI 반등의 조건",
-    "href": "market-2026-09-09.html"
+    "title": "유가 100달러의 압력 속, KOSPI 7,000선의 변수는 SK하이닉스",
+    "href": "market-2026-09-10.html"
   },
-  "headline": "미국 반도체 강세가 메모리주 전반으로 번지는지 살필 때입니다.",
-  "summary": "미국 반도체 ETF는 올랐지만 Nvidia와 Micron은 하락했습니다. 유가 부담 속에서 국내 메모리주 반등이 지수 전반으로 이어지는지가 관건입니다.",
+  "headline": "유가·금리 부담 속 SK하이닉스 장전 강세가 7,000선 하단으로 번지는지 봅니다.",
+  "summary": "유가와 장기금리가 지수 상단을 누르는 가운데, 장전 NXT에서는 SK하이닉스만 강세를 유지해 반도체 내부의 온도차가 더 선명해졌습니다.",
   "markets": [
     {
       "id": "KOSPI",
       "label": "KOSPI",
       "symbol": "K",
-      "value": 6954.52,
-      "changePercent": -0.58,
-      "asOf": "2026-09-08T15:30:00+09:00",
-      "asOfLabel": "9월 8일 종가 · 수급 18:59",
+      "value": 7051.64,
+      "changePercent": 1.4,
+      "asOf": "2026-09-09T15:30:00+09:00",
+      "asOfLabel": "9월 9일 정규장 종가",
       "stateLabel": "전일 종가",
-      "open": 7045.79,
-      "high": 7171.52,
-      "low": 6951.78,
-      "previousClose": 6995.39,
-      "flows": [
-        {
-          "label": "개인",
-          "value": -30329,
-          "unit": "억원"
-        },
-        {
-          "label": "외국인",
-          "value": 6316,
-          "unit": "억원"
-        },
-        {
-          "label": "기관",
-          "value": 6427,
-          "unit": "억원"
-        }
-      ],
-      "breadth": {
-        "advance": 231,
-        "flat": 45,
-        "decline": 634
-      }
+      "open": 6972.87,
+      "high": 7112.48,
+      "low": 6968.06,
+      "previousClose": 6954.52,
+      "flows": []
     },
     {
       "id": "KOSDAQ",
       "label": "KOSDAQ",
       "symbol": "Q",
-      "value": 811.88,
-      "changePercent": -1.25,
-      "asOf": "2026-09-08T15:30:00+09:00",
-      "asOfLabel": "9월 8일 정규장 종가",
+      "value": 830.37,
+      "changePercent": 2.28,
+      "asOf": "2026-09-09T15:30:00+09:00",
+      "asOfLabel": "9월 9일 정규장 종가",
       "stateLabel": "전일 종가",
       "flows": [],
-      "open": 825.03,
-      "high": 830.21,
-      "low": 811.88,
-      "previousClose": 822.1899999999999
+      "open": 815.06,
+      "high": 830.87,
+      "low": 814.79,
+      "previousClose": 811.88
     }
   ],
   "stance": {
     "label": "관망 우세",
-    "attack": 30,
-    "wait": 50,
+    "attack": 25,
+    "wait": 55,
     "defense": 20,
-    "note": "6,900 지지와 7,100 돌파를 외국인·프로그램 수급과 함께 봅니다."
+    "note": "유가·금리 부담과 삼성·하이닉스 장전 엇갈림이 충돌하는 구간입니다."
   },
   "checkpoints": [
     {
       "label": "미국 반도체",
-      "value": "SOXX +1.64% · Micron -1.61%",
-      "detail": "9월 8일 정규장 종가",
+      "value": "SOXX +0.68% · Micron +2.75%",
+      "detail": "9월 9일 미국 정규장 종가",
       "tone": "info"
     },
     {
       "label": "원/달러",
-      "value": "1,341.50원",
-      "detail": "2026-09-09T07:27:08+09:00 고시",
+      "value": "1,341.00원",
+      "detail": "2026-09-10T07:22:45+09:00 고시",
       "tone": "info"
     },
     {
       "label": "메모리 NXT",
-      "value": "삼성 0.93% · 하이닉스 1.84%",
-      "detail": "08:16:56 KST 조회",
+      "value": "삼성 -0.37% · 하이닉스 1.45%",
+      "detail": "08:24:41 KST 조회",
       "tone": "info"
     },
     {
       "label": "브렌트 선물",
-      "value": "99.4달러",
+      "value": "102.07달러",
       "detail": "지연 시세 · 개별 시각은 기사 표",
       "tone": "warning"
     }
@@ -101,127 +80,122 @@
   "changes": [
     {
       "label": "KOSPI",
-      "before": "6,995.39",
-      "after": "6,954.52",
-      "meaning": "9월 8일 장중 7,171.52에서 상승분을 반납했습니다."
+      "before": "6,954.52",
+      "after": "7,051.64",
+      "meaning": "9월 9일 7,000선을 회복했습니다."
     },
     {
-      "label": "반도체 주가",
-      "before": "미국 9월 7일 휴장",
-      "after": "SOXX +1.64% · Micron -1.61%",
-      "meaning": "9월 8일 ETF와 메모리 종목의 방향이 갈렸습니다."
+      "label": "메모리 대형주",
+      "before": "삼성 0.00% · 하이닉스 +3.51%",
+      "after": "NXT 삼성 -0.37% · 하이닉스 1.45%",
+      "meaning": "장전에도 SK하이닉스가 상대강세를 유지했습니다."
     }
   ],
   "factors": [
     {
-      "label": "유가 부담",
-      "metric": "브렌트 99달러대",
-      "detail": "장전 지연 시세 · 수입 비용과 물가에 부담을 줍니다.",
+      "label": "유가·금리",
+      "metric": "브렌트 100달러대 · 미 10년물 4.84%",
+      "detail": "9월 9일 미국장 · 물가와 장기금리 부담이 상단을 누릅니다.",
       "tone": "warning"
     },
     {
-      "label": "미국 반도체 분화",
-      "metric": "AMD +5.90% · Micron -1.61%",
-      "detail": "9월 8일 정규장 · AI 수요 기대가 모든 종목으로 번지지는 않았습니다.",
+      "label": "미국 반도체",
+      "metric": "SOXX +0.68% · Micron +2.75%",
+      "detail": "9월 9일 미국 정규장 · Nvidia와 Broadcom은 하락했습니다.",
       "tone": "info"
     },
     {
-      "label": "국내 시장 폭",
-      "metric": "상승 231 · 하락 634",
-      "detail": "9월 8일 마감 자료 · 지수 반등의 확산이 필요합니다.",
-      "tone": "warning"
+      "label": "메모리 현물",
+      "metric": "DDR4 1Gx8 주간 +1.78%",
+      "detail": "TrendForce 9월 9일 · DDR5 조달과 NAND는 약합니다.",
+      "tone": "info"
     }
   ],
   "flows": {
-    "program": {
-      "arbitrage": -444,
-      "nonArbitrage": 1252,
-      "total": 808,
-      "unit": "억원"
-    },
+    "program": null,
     "kospi200FuturesForeign": null,
     "futuresUnit": "계약",
-    "futuresAsOfLabel": "9월 8일 마감 후 자료"
+    "futuresAsOfLabel": "9월 9일 확정 수급 미확인"
   },
   "memory": [
     {
-      "label": "DDR5 16Gb · 9/8 19:10 KST",
-      "value": "$54.333",
-      "change": "+0.06%"
+      "label": "DDR4 1Gx8 3200 · 9/8",
+      "value": "$45.36",
+      "change": "+1.78% 주간"
     },
     {
-      "label": "DDR4 16Gb · 9/8 19:10 KST",
-      "value": "$91.750",
-      "change": "-1.61%"
+      "label": "DDR5 현물 · 9/9",
+      "value": "조달 제한",
+      "change": "수요 약함"
     },
     {
-      "label": "DDR4 8Gb · 9/8 19:10 KST",
-      "value": "$45.364",
-      "change": "+0.02%"
+      "label": "TLC 웨이퍼 · 9/9",
+      "value": "현물",
+      "change": "-2.71% 주간"
     }
   ],
   "scenarios": [
     {
       "id": "base",
       "label": "기본 · 50%",
-      "range": "KOSPI 6,900~7,100",
-      "summary": "급등 뒤 소화 과정을 거칩니다.",
+      "range": "KOSPI 7,000~7,150",
+      "summary": "유가 부담을 소화하며 SK하이닉스의 상대강세가 하단으로 번지는지 봅니다.",
       "conditions": [
-        "6,900 이상",
-        "7,100 이하",
-        "외국인 현물 순매매 0 이상"
+        "7,000 이상",
+        "7,150 이하",
+        "SK하이닉스 상대강세"
       ],
-      "invalidation": "범위 이탈 또는 외국인 순매도"
+      "invalidation": "7,000 이탈과 반도체 동반 약세"
     },
     {
       "id": "bull",
-      "label": "강세 · 30%",
-      "range": "KOSPI 7,100 초과~7,300",
-      "summary": "국내 매수가 추가 상승을 이끕니다.",
+      "label": "강세 · 25%",
+      "range": "KOSPI 7,150 초과~7,350",
+      "summary": "SK하이닉스 장전 강세에 삼성전자 반등이 합류합니다.",
       "conditions": [
-        "7,100 초과",
-        "외국인 현물 순매수",
-        "프로그램 순매수"
+        "7,150 초과",
+        "삼성전자·SK하이닉스 동반 강세",
+        "원/달러 안정"
       ],
-      "invalidation": "7,100 이하 또는 어느 한 수급이 순매수 중단"
+      "invalidation": "7,150 아래 재진입"
     },
     {
       "id": "bear",
-      "label": "약세 · 20%",
-      "range": "KOSPI 6,650~6,900 미만",
-      "summary": "반도체와 국내 수급이 함께 밀립니다.",
+      "label": "약세 · 25%",
+      "range": "KOSPI 6,800~7,000 미만",
+      "summary": "유가와 금리 부담이 반도체 매도로 번집니다.",
       "conditions": [
-        "6,900 미만",
-        "외국인 현물 순매도",
-        "프로그램 순매도"
+        "7,000 미만",
+        "반도체 동반 약세",
+        "원/달러 상승"
       ],
-      "invalidation": "6,900 회복 또는 어느 한 수급이 순매도 중단"
+      "invalidation": "7,000 회복"
     }
   ],
   "strategyLevels": [
     {
       "asset": "KOSPI",
-      "support": "6,900 / 6,650",
-      "pivot": "7,100",
-      "resistance": "7,300"
+      "support": "7,000 / 6,800",
+      "pivot": "7,150",
+      "resistance": "7,350"
     },
     {
       "asset": "KODEX 레버리지",
-      "support": "112,000원",
+      "support": "112,500원",
       "pivot": "115,000원",
-      "resistance": "120,000원"
+      "resistance": "117,925원"
     }
   ],
   "events": [
     {
-      "time": "9월 9일 10:30 KST",
-      "name": "중국 CPI·PPI",
-      "path": "중국 수요와 생산자 물가"
+      "time": "9월 10일 21:30 KST",
+      "name": "미국 8월 PPI",
+      "path": "유가·금리 기대"
     },
     {
-      "time": "9월 10일·11일 21:30 KST",
-      "name": "미국 PPI·CPI",
-      "path": "금리 기대와 물가"
+      "time": "9월 11일 21:30 KST",
+      "name": "미국 8월 CPI",
+      "path": "금리 기대와 밸류에이션"
     },
     {
       "time": "9월 17일 03:00 KST",
@@ -232,88 +206,88 @@
   "checklist": [
     {
       "id": "support",
-      "label": "KOSPI 6,900을 지켰다"
+      "label": "KOSPI 7,000을 지켰다"
     },
     {
       "id": "breakout",
-      "label": "KOSPI 7,100을 넘었다"
+      "label": "KOSPI 7,150을 넘었다"
     },
     {
-      "id": "flow",
-      "label": "외국인 현물·프로그램이 함께 순매수다"
+      "id": "memory",
+      "label": "삼성전자도 SK하이닉스 장전 강세에 합류한다"
     }
   ],
   "technical": {
-    "note": "9월 8일 확정 일봉과 9월 9일 분석 기준선입니다.",
+    "note": "9월 9일 확정 일봉과 9월 10일 분석 기준선입니다.",
     "instruments": [
       {
         "id": "KOSPI",
         "label": "KOSPI",
         "unit": "pt",
-        "asOf": "2026-09-08T15:30:00+09:00",
-        "asOfLabel": "9월 8일 정규장 종가",
+        "asOf": "2026-09-09T15:30:00+09:00",
+        "asOfLabel": "9월 9일 정규장 종가",
         "points": [
           {
             "label": "시가",
-            "value": 7045.79
+            "value": 6972.87
           },
           {
             "label": "고가",
-            "value": 7171.52
+            "value": 7112.48
           },
           {
             "label": "저가",
-            "value": 6951.78
+            "value": 6968.06
           },
           {
             "label": "종가",
-            "value": 6954.52
+            "value": 7051.64
           }
         ],
         "levels": [
           {
             "label": "1차 지지",
-            "value": 6900
+            "value": 7000
           },
           {
             "label": "반등 기준",
-            "value": 7100
+            "value": 7150
           },
           {
             "label": "저항",
-            "value": 7300
+            "value": 7350
           }
         ],
-        "interpretation": "1차 지지 6,900 · 반등 기준 7,100 · 저항 7,300"
+        "interpretation": "1차 지지 7,000 · 반등 기준 7,150 · 저항 7,350"
       },
       {
         "id": "KODEX",
         "label": "KODEX 레버리지",
         "unit": "원",
-        "asOf": "2026-09-08T15:30:00+09:00",
-        "asOfLabel": "9월 8일 정규장 종가",
+        "asOf": "2026-09-09T15:30:00+09:00",
+        "asOfLabel": "9월 9일 정규장 종가",
         "points": [
           {
             "label": "시가",
-            "value": 115250.0
+            "value": 112680.0
           },
           {
             "label": "고가",
-            "value": 120015.0
+            "value": 117925.0
           },
           {
             "label": "저가",
-            "value": 112065.0
+            "value": 112430.0
           },
           {
             "label": "종가",
-            "value": 112150.0
+            "value": 115580.0
           }
         ],
         "levels": [
           {
             "label": "1차 지지",
-            "value": 112000
+            "value": 112500
           },
           {
             "label": "반등 기준",
@@ -321,25 +295,21 @@
           },
           {
             "label": "저항",
-            "value": 120000
+            "value": 117925
           }
         ],
-        "interpretation": "1차 지지 112,000 · 반등 기준 115,000 · 저항 120,000"
+        "interpretation": "1차 지지 112,500 · 반등 기준 115,000 · 저항 117,925"
       }
     ]
   },
   "sources": [
     {
       "label": "TrendForce",
-      "href": "https://www.trendforce.com/price/dram/lpddr_spot"
-    },
-    {
-      "label": "NYSE",
-      "href": "https://www.nyse.com/trade/hours-calendars"
+      "href": "https://www.trendforce.com/news/2026/09/09/insights-memory-spot-price-update-ddr4-mainstream-prices-rise-1-78-on-2gx8-orders-ddr5-demand-remains-limited/"
     },
     {
       "label": "BLS",
-      "href": "https://www.bls.gov/schedule/2026/"
+      "href": "https://www.bls.gov/schedule/news_release/ppi.htm"
     },
     {
       "label": "KOSPI",
