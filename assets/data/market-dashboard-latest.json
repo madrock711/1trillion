@@ -1,47 +1,65 @@
 {
   "schemaVersion": 1,
-  "snapshotId": "20260915-0817",
-  "generatedAt": "2026-09-15T08:17:32+09:00",
-  "asOf": "2026-09-15T08:17:09+09:00",
-  "asOfDisplay": "2026-09-15T08:17:09+09:00",
-  "marketState": "한국 개장 전",
-  "sourceLabel": "국내·미국 9월 14일 정규장 · 장전 가격은 각 출처 시각",
+  "snapshotId": "20260916-0911",
+  "generatedAt": "2026-09-16T09:11:24+09:00",
+  "asOf": "2026-09-16T09:11:24+09:00",
+  "asOfDisplay": "2026-09-16T09:11:24+09:00",
+  "marketState": "한국 개장 직후",
+  "sourceLabel": "미국 9월 15일 정규장 · 국내 9월 16일 개장 직후",
   "latestArticle": {
-    "title": "미국 반도체 급락, KOSPI는 전일 저점을 지킬까",
-    "href": "market-2026-09-15.html"
+    "title": "유가와 5% 금리의 압력, 반도체 반등은 약했다",
+    "href": "market-2026-09-16.html"
   },
-  "headline": "미국 반도체 급락, KOSPI는 전일 저점을 지킬까",
-  "summary": "미국 반도체 ETF가 5% 안팎 급락한 뒤 국내 메모리주는 장전부터 등락을 거듭하고 있습니다. KOSPI 6,650선 방어와 외국인 매도 완화가 반등의 지속성을 가릅니다.",
+  "headline": "유가와 5% 금리의 압력, 반도체 반등은 약했다",
+  "summary": "유가 급등과 미 10년물 5% 돌파가 지수 상단을 누릅니다. 반도체의 제한적 반등보다 KOSPI 6,500선과 외국인 수급을 확인할 때입니다.",
   "markets": [
     {
       "id": "KOSPI",
       "label": "KOSPI",
       "symbol": "K",
-      "value": 6684.37,
-      "changePercent": -3.26,
-      "asOf": "2026-09-14T15:30:00+09:00",
-      "asOfLabel": "9월 14일 정규장 종가",
-      "stateLabel": "전일 종가",
-      "open": 6692.61,
-      "high": 6773.97,
-      "low": 6654.82,
-      "previousClose": 6909.91,
-      "flows": []
+      "value": 6619.74,
+      "changePercent": -0.11,
+      "asOf": "2026-09-16T09:10:00+09:00",
+      "asOfLabel": "9월 16일 개장 직후",
+      "stateLabel": "장중",
+      "open": 6611.24,
+      "high": 6647.14,
+      "low": 6598.87,
+      "previousClose": 6627.26,
+      "flows": [
+        {
+          "label": "개인",
+          "value": 2316.0
+        },
+        {
+          "label": "외국인",
+          "value": -2346.0
+        },
+        {
+          "label": "기관",
+          "value": -472.0
+        }
+      ],
+      "breadth": {
+        "rise": 234,
+        "steady": 55,
+        "fall": 594
+      }
     },
     {
       "id": "KOSDAQ",
       "label": "KOSDAQ",
       "symbol": "Q",
-      "value": 806.79,
-      "changePercent": -1.69,
-      "asOf": "2026-09-14T15:30:00+09:00",
-      "asOfLabel": "9월 14일 정규장 종가",
-      "stateLabel": "전일 종가",
+      "value": 804.33,
+      "changePercent": -0.99,
+      "asOf": "2026-09-16T09:10:00+09:00",
+      "asOfLabel": "9월 16일 개장 직후",
+      "stateLabel": "장중",
       "flows": [],
-      "open": 806.27,
-      "high": 815.3,
-      "low": 799.77,
-      "previousClose": 820.64
+      "open": 808.37,
+      "high": 808.38,
+      "low": 802.08,
+      "previousClose": 812.41
     }
   ],
   "stance": {
@@ -49,146 +67,146 @@
     "attack": 15,
     "wait": 40,
     "defense": 45,
-    "note": "미국 반도체 급락 뒤 국내 전일 저점 방어와 매도 완화를 기다립니다."
+    "note": "유가·금리 부담 속 6,500선과 외국인 매도 완화를 확인합니다."
   },
   "checkpoints": [
     {
       "label": "브렌트 선물",
-      "value": "106.36 · +0.64%",
-      "detail": "2026-09-15T08:03:41+09:00 · 지연",
+      "value": "108.39 · -0.33%",
+      "detail": "2026-09-16T09:01:06+09:00 · 지연",
       "tone": "warning"
     },
     {
       "label": "Nasdaq100 선물",
-      "value": "29,454.00 · +0.01%",
-      "detail": "2026-09-15T08:06:56+09:00 · 지연",
+      "value": "29,272.50 · +0.09%",
+      "detail": "2026-09-16T09:01:23+09:00 · 지연",
       "tone": "warning"
     },
     {
       "label": "원/달러",
-      "value": "1,348.50원",
-      "detail": "2026-09-15T07:57:13+09:00 고시",
+      "value": "1,365.20원",
+      "detail": "2026-09-16T09:09:53+09:00 고시",
       "tone": "info"
     },
     {
       "label": "메모리 NXT",
-      "value": "삼성 -0.20% · 하이닉스 -0.53%",
-      "detail": "2026-09-15T08:17:09.379542+09:00",
+      "value": "삼성 0.00% · 하이닉스 0.59%",
+      "detail": "2026-09-16T09:11:24.573993+09:00",
       "tone": "warning"
     }
   ],
   "changes": [
     {
       "label": "KOSPI",
-      "before": "6,909.91",
-      "after": "6,684.37",
-      "meaning": "9월 14일 3.26% 하락했습니다."
+      "before": "6,684.37",
+      "after": "6,627.26",
+      "meaning": "9월 15일 0.85% 하락했습니다."
     },
     {
       "label": "미국 반도체",
-      "before": "한국장 급락",
-      "after": "SOXX -5.63%",
-      "meaning": "미국 시장에서도 AI 성장 기대를 둘러싼 매도가 이어졌습니다."
+      "before": "전일 급락",
+      "after": "SOXX +0.29%",
+      "meaning": "소폭 반등했지만 전날 낙폭을 되돌리지 못했습니다."
     }
   ],
   "factors": [
     {
-      "label": "반도체",
-      "metric": "SOXX -5.63% · SMH -4.75%",
-      "detail": "9월 14일 미국 정규장",
+      "label": "유가·금리",
+      "metric": "WTI +4.4% · 10년물 5% 돌파",
+      "detail": "9월 15일 미국 정규장",
       "tone": "warning"
     },
     {
-      "label": "물가·금리",
-      "metric": "FOMC 앞둔 금리 부담",
-      "detail": "높은 유가와 장기금리가 기술주 반등을 제약합니다.",
-      "tone": "warning"
+      "label": "반도체",
+      "metric": "SOXX +0.29% · SMH +0.11%",
+      "detail": "급락 뒤 제한적 반등",
+      "tone": "info"
     },
     {
       "label": "금리차",
-      "metric": "10년-2년 +0.32%p",
-      "detail": "FRED 9월 14일 · 10년-3개월 +0.86%p",
+      "metric": "10년-2년 +0.33%p",
+      "detail": "FRED 9월 15일 · 10년-3개월 +0.89%p",
       "tone": "info"
     }
   ],
   "flows": {
     "program": {
-      "arbitrage": null,
-      "nonArbitrage": null,
-      "total": null,
+      "arbitrage": -108.0,
+      "nonArbitrage": -1498.0,
+      "total": -1606.0,
       "unit": "억원"
     },
     "kospi200FuturesForeign": null,
     "futuresUnit": "계약",
-    "futuresAsOfLabel": "전일 확정 수급은 별도 출처 시각 기준"
+    "futuresAsOfLabel": "2026-09-16T09:10:00+09:00"
   },
   "memory": [
     {
-      "label": "DDR5 16Gb · 9/14 19:10 KST",
-      "value": "$54.333",
-      "change": "보합 일간"
+      "label": "DDR5 16Gb · 9/15 19:10 KST",
+      "value": "$54.400",
+      "change": "+0.12% 일간"
     },
     {
-      "label": "DDR4 16Gb · 9/14 19:10 KST",
-      "value": "$89.250",
-      "change": "-0.56% 일간"
+      "label": "DDR4 16Gb · 9/15 19:10 KST",
+      "value": "$89.125",
+      "change": "-0.14% 일간"
     },
     {
-      "label": "DDR4 8Gb · 9/14 19:10 KST",
-      "value": "$45.571",
-      "change": "+0.79% 일간"
+      "label": "DDR4 8Gb · 9/15 19:10 KST",
+      "value": "$45.536",
+      "change": "-0.08% 일간"
     }
   ],
   "scenarios": [
     {
       "id": "base",
       "label": "기본 · 45%",
-      "range": "KOSPI 6,650~6,800",
-      "summary": "전일 저점 부근에서 매도를 소화하며 반등을 시도합니다.",
+      "range": "KOSPI 6,500~6,650",
+      "summary": "6,500선을 지키며 유가·금리 부담을 소화합니다.",
       "conditions": [
-        "6,650 이상",
-        "6,800 이하",
+        "6,500 이상",
+        "6,650 이하",
         "외국인 순매도 1조원 이내"
       ],
-      "invalidation": "6,650 이탈·6,800 돌파 또는 외국인 순매도 1조원 초과"
+      "invalidation": "6,500 이탈 또는 6,650 돌파"
     },
     {
       "id": "bull",
       "label": "강세 · 20%",
-      "range": "KOSPI 6,800 초과~6,950",
-      "summary": "메모리주 반등과 외국인 매수로 6,800선을 회복합니다.",
+      "range": "KOSPI 6,650 초과~6,800",
+      "summary": "메모리주 반등과 외국인 매수로 6,650선을 회복합니다.",
       "conditions": [
-        "6,800 초과",
+        "6,650 초과",
         "외국인 현물 순매수",
         "프로그램 전체 순매수"
       ],
-      "invalidation": "6,800 아래 재진입"
+      "invalidation": "6,650 아래 재진입"
     },
     {
       "id": "bear",
       "label": "약세 · 35%",
-      "range": "KOSPI 6,400~6,650 미만",
-      "summary": "반도체 매도가 이어지며 전일 저점 아래로 밀립니다.",
+      "range": "KOSPI 6,300~6,500 미만",
+      "summary": "유가·금리 부담과 매도가 겹치며 6,500 아래로 밀립니다.",
       "conditions": [
-        "6,650 미만",
+        "6,500 미만",
         "외국인 현물 순매도",
         "프로그램 전체 순매도"
       ],
-      "invalidation": "6,650 회복"
+      "invalidation": "6,500 회복"
     }
   ],
   "strategyLevels": [
     {
       "asset": "KOSPI",
-      "support": "6,650 / 6,400",
-      "pivot": "6,800",
-      "resistance": "6,950"
+      "support": "6,500 / 6,300",
+      "pivot": "6,650",
+      "resistance": "6,800"
     },
     {
       "asset": "KODEX 레버리지",
-      "support": "100,885원",
-      "pivot": "102,500원",
-      "resistance": "105,215원"
+      "support": "98,695원",
+      "pivot": "99,690원",
+      "resistance": "103,230원"
     }
   ],
   "events": [
@@ -206,11 +224,11 @@
   "checklist": [
     {
       "id": "support",
-      "label": "KOSPI 6,650 방어"
+      "label": "KOSPI 6,500 방어"
     },
     {
       "id": "rebound",
-      "label": "6,800 회복과 메모리 동반 반등"
+      "label": "6,650 회복과 메모리 동반 반등"
     },
     {
       "id": "flows",
@@ -218,98 +236,98 @@
     }
   ],
   "technical": {
-    "note": "9월 14일 확정 일봉과 9월 15일 분석 기준선입니다.",
+    "note": "9월 15일 확정 일봉과 9월 16일 분석 기준선입니다.",
     "instruments": [
       {
         "id": "KOSPI",
         "label": "KOSPI",
         "unit": "pt",
-        "asOf": "2026-09-14T15:30:00+09:00",
-        "asOfLabel": "9월 14일 정규장 종가",
+        "asOf": "2026-09-15T15:30:00+09:00",
+        "asOfLabel": "9월 15일 정규장 종가",
         "points": [
           {
             "label": "시가",
-            "value": 6692.61
+            "value": 6659.25
           },
           {
             "label": "고가",
-            "value": 6773.97
+            "value": 6715.46
           },
           {
             "label": "저가",
-            "value": 6654.82
+            "value": 6582.2
           },
           {
             "label": "종가",
-            "value": 6684.37
+            "value": 6627.26
           }
         ],
         "levels": [
           {
             "label": "1차 지지",
-            "value": 6650
+            "value": 6500
           },
           {
             "label": "반등 기준",
-            "value": 6800
+            "value": 6650
           },
           {
             "label": "저항",
-            "value": 6950
+            "value": 6800
           }
         ],
-        "interpretation": "1차 지지 6,650 · 반등 기준 6,800 · 저항 6,950"
+        "interpretation": "1차 지지 6,500 · 반등 기준 6,650 · 저항 6,800"
       },
       {
         "id": "KODEX",
         "label": "KODEX 레버리지",
         "unit": "원",
-        "asOf": "2026-09-14T15:30:00+09:00",
-        "asOfLabel": "9월 14일 정규장 종가",
+        "asOf": "2026-09-15T15:30:00+09:00",
+        "asOfLabel": "9월 15일 정규장 종가",
         "points": [
           {
             "label": "시가",
-            "value": 102500.0
+            "value": 100990.0
           },
           {
             "label": "고가",
-            "value": 105215.0
+            "value": 103230.0
           },
           {
             "label": "저가",
-            "value": 100885.0
+            "value": 98695.0
           },
           {
             "label": "종가",
-            "value": 102095.0
+            "value": 99690.0
           }
         ],
         "levels": [
           {
             "label": "1차 지지",
-            "value": 100885
+            "value": 98695
           },
           {
             "label": "반등 기준",
-            "value": 102500
+            "value": 99690
           },
           {
             "label": "저항",
-            "value": 105215
+            "value": 103230
           }
         ],
-        "interpretation": "1차 지지 100,885 · 반등 기준 102,500 · 저항 105,215"
+        "interpretation": "1차 지지 98,695 · 반등 기준 99,690 · 저항 103,230"
       }
     ]
   },
   "sources": [
     {
-      "label": "KOSPI 일봉",
-      "href": "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=11&page=1&cacheBust=202609150811"
+      "label": "KOSPI 장중",
+      "href": "https://m.stock.naver.com/api/index/KOSPI/basic"
     },
     {
-      "label": "NXT",
-      "href": "https://stock.naver.com/api/polling/domestic/NXT/stock?itemCodes=005930,000660"
+      "label": "Reuters 미국장",
+      "href": "https://www.reuters.com/business/wall-st-futures-slip-rising-oil-treasury-yields-compound-ai-anxiety-2026-09-15/"
     },
     {
       "label": "연준 FOMC",
