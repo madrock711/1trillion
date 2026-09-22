@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "20260922-0808",
+  "generatedAt": "2026-09-22T08:08:48+09:00",
+  "asOf": "2026-09-22T08:03:52+09:00",
+  "asOfDisplay": "2026-09-22T08:03:52+09:00",
+  "marketState": "한국 장전",
+  "sourceLabel": "미국 9월 21일 정규장 · 국내 9월 21일 종가 · 9월 22일 장전",
+  "latestArticle": {
+    "title": "AI 반도체 급등과 원화 강세, KOSPI 7,000선은 지킬까",
+    "href": "market-2026-09-22.html"
+  },
+  "headline": "AI 반도체 급등과 원화 강세, KOSPI 7,000선은 지킬까",
+  "summary": "AI 반도체 급등과 원화 강세가 장전 기대를 높였습니다. KOSPI 7,000선 위 수급의 지속성이 관건입니다.",
+  "markets": [
+    {
+      "id": "KOSPI",
+      "label": "KOSPI",
+      "symbol": "K",
+      "value": 7007.72,
+      "changePercent": 1.65,
+      "asOf": "2026-09-21T15:30:00+09:00",
+      "asOfLabel": "9월 21일 종가",
+      "stateLabel": "정규장 종가",
+      "open": 6938.34,
+      "high": 7027.58,
+      "low": 6938.34,
+      "previousClose": 6894.23,
+      "flows": []
+    },
+    {
+      "id": "KOSDAQ",
+      "label": "KOSDAQ",
+      "symbol": "Q",
+      "value": 822.18,
+      "changePercent": 0.76,
+      "asOf": "2026-09-17T15:30:00+09:00",
+      "asOfLabel": "9월 17일 종가",
+      "stateLabel": "정규장 종가",
+      "flows": [],
+      "open": 820.16,
+      "high": 826.22,
+      "low": 814.98,
+      "previousClose": 815.98
+    }
+  ],
+  "stance": {
+    "label": "수급 확인 속 관망",
+    "attack": 35,
+    "wait": 50,
+    "defense": 15,
+    "note": "AI 반도체 강세가 외국인·프로그램 순매수로 이어지는지 봅니다."
+  },
+  "checkpoints": [
+    {
+      "label": "Nasdaq100 선물",
+      "value": "30,826.50 · +0.14%",
+      "detail": "2026-09-22T07:53:51+09:00 · 지연",
+      "tone": "info"
+    },
+    {
+      "label": "원/달러",
+      "value": "1,375.00원",
+      "detail": "2026-09-22T07:05:11+09:00 고시",
+      "tone": "warning"
+    },
+    {
+      "label": "삼성전자 NXT",
+      "value": "280,500원",
+      "detail": "2026-09-22T08:03:52.054906+09:00",
+      "tone": "info"
+    },
+    {
+      "label": "SK하이닉스 NXT",
+      "value": "1,898,000원",
+      "detail": "2026-09-22T08:03:52.054916+09:00",
+      "tone": "info"
+    }
+  ],
+  "changes": [
+    {
+      "label": "KOSPI",
+      "before": "6,894.23",
+      "after": "7,007.72",
+      "meaning": "9월 21일 7,000선을 회복해 마감했습니다."
+    },
+    {
+      "label": "미국 10년물",
+      "before": "5.01%",
+      "after": "4.94%",
+      "meaning": "유가 하락과 함께 7bp 내려 반도체주 부담이 줄었습니다."
+    }
+  ],
+  "factors": [
+    {
+      "label": "미국 반도체",
+      "metric": "SOXX +3.39% · MU +5.50%",
+      "detail": "9월 17일 미국 정규장",
+      "tone": "positive"
+    },
+    {
+      "label": "국내 수급",
+      "metric": "외국인 약 2.46조원 순매도",
+      "detail": "9월 17일 KRX+NXT 누적 보도",
+      "tone": "warning"
+    },
+    {
+      "label": "금리차",
+      "metric": "10년-2년 +0.27%p",
+      "detail": "FRED 9월 17일 · 10년-3개월 +0.82%p",
+      "tone": "info"
+    }
+  ],
+  "flows": {
+    "program": null,
+    "kospi200FuturesForeign": null,
+    "futuresUnit": "계약",
+    "futuresAsOfLabel": "장전 미개시"
+  },
+  "memory": [
+    {
+      "label": "DDR5 16Gb · 9/17 19:10 KST",
+      "value": "$55.233",
+      "change": "+0.73% 일간"
+    },
+    {
+      "label": "DDR4 16Gb · 9/17 19:10 KST",
+      "value": "$86.000",
+      "change": "-1.85% 일간"
+    },
+    {
+      "label": "DDR4 8Gb · 9/17 19:10 KST",
+      "value": "$46.143",
+      "change": "+0.78% 일간"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "base",
+      "label": "기본 · 50%",
+      "range": "KOSPI 7,000~7,200",
+      "summary": "반도체 반등을 받아들이되 외국인 매수 확인 전 상단이 제한됩니다.",
+      "conditions": [
+        "7,000 이상",
+        "7,200 이하",
+        "외국인 매도 확대 없음"
+      ],
+      "invalidation": "7,000 이탈 또는 7,200 돌파"
+    },
+    {
+      "id": "bull",
+      "label": "강세 · 30%",
+      "range": "KOSPI 7,200 초과~7,350",
+      "summary": "메모리주 상승과 외국인·프로그램 순매수가 함께 이어집니다.",
+      "conditions": [
+        "7,200 초과",
+        "외국인 현물 순매수",
+        "프로그램 전체 순매수"
+      ],
+      "invalidation": "7,200 아래 재진입"
+    },
+    {
+      "id": "bear",
+      "label": "약세 · 20%",
+      "range": "KOSPI 6,800~7,000 미만",
+      "summary": "환율과 외국인 매도가 미국 반도체 반등을 압도합니다.",
+      "conditions": [
+        "7,000 미만",
+        "외국인 현물 순매도",
+        "프로그램 전체 순매도"
+      ],
+      "invalidation": "7,000 회복"
+    }
+  ],
+  "strategyLevels": [
+    {
+      "asset": "KOSPI",
+      "support": "7,000 / 6,800",
+      "pivot": "7,200",
+      "resistance": "7,350"
+    },
+    {
+      "asset": "KODEX 레버리지",
+      "support": "110,635원",
+      "pivot": "114,060원",
+      "resistance": "114,925원"
+    }
+  ],
+  "events": [
+    {
+      "time": "9월 22일 09:00 KST",
+      "name": "한국 정규장 개장",
+      "path": "반도체와 외국인 수급"
+    },
+    {
+      "time": "9월 24일 21:30 KST",
+      "name": "미국 신규 실업수당 청구",
+      "path": "미 국채금리와 달러"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "support",
+      "label": "KOSPI 7,000 방어"
+    },
+    {
+      "id": "rebound",
+      "label": "7,200 돌파와 메모리 동반 강세"
+    },
+    {
+      "id": "flows",
+      "label": "외국인·프로그램 수급 동행 여부"
+    }
+  ],
+  "technical": {
+    "note": "9월 21일 확정 일봉과 9월 22일 분석 기준선입니다.",
+    "instruments": [
+      {
+        "id": "KOSPI",
+        "label": "KOSPI",
+        "unit": "pt",
+        "asOf": "2026-09-21T15:30:00+09:00",
+        "asOfLabel": "9월 21일 정규장 종가",
+        "points": [
+          {
+            "label": "시가",
+            "value": 6938.34
+          },
+          {
+            "label": "고가",
+            "value": 7027.58
+          },
+          {
+            "label": "저가",
+            "value": 6938.34
+          },
+          {
+            "label": "종가",
+            "value": 7007.72
+          }
+        ],
+        "levels": [
+          {
+            "label": "1차 지지",
+            "value": 7000
+          },
+          {
+            "label": "반등 기준",
+            "value": 7200
+          },
+          {
+            "label": "저항",
+            "value": 7350
+          }
+        ],
+        "interpretation": "1차 지지 7,000 · 반등 기준 7,200 · 저항 7,350"
+      },
+      {
+        "id": "KODEX",
+        "label": "KODEX 레버리지",
+        "unit": "원",
+        "asOf": "2026-09-17T15:30:00+09:00",
+        "asOfLabel": "9월 17일 정규장 종가",
+        "points": [
+          {
+            "label": "시가",
+            "value": 105785
+          },
+          {
+            "label": "고가",
+            "value": 106520
+          },
+          {
+            "label": "저가",
+            "value": 102825
+          },
+          {
+            "label": "종가",
+            "value": 114060
+          }
+        ],
+        "levels": [
+          {
+            "label": "1차 지지",
+            "value": 102825
+          },
+          {
+            "label": "반등 기준",
+            "value": 114060
+          },
+          {
+            "label": "저항",
+            "value": 106520
+          }
+        ],
+        "interpretation": "1차 지지 102,825 · 반등 기준 114,060 · 저항 106,520"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "미 재무부 금리",
+      "href": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202609"
+    },
+    {
+      "label": "미국 정규장 SOXX",
+      "href": "https://finance.yahoo.com/quote/SOXX/"
+    },
+    {
+      "label": "KOSPI 종가",
+      "href": "https://www.newspim.com/news/view/20260917000942"
+    },
+    {
+      "label": "FRED",
+      "href": "https://fred.stlouisfed.org/series/T10Y2Y"
+    },
+    {
+      "label": "TrendForce 현물",
+      "href": "https://www.trendforce.com/price/dram/dram_spot"
+    }
+  ]
+}
