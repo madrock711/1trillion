@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "20261002-0811",
+  "generatedAt": "2026-10-02T08:11:21+09:00",
+  "asOf": "2026-10-02T08:11:20+09:00",
+  "asOfDisplay": "2026-10-02T08:11:20+09:00",
+  "marketState": "한국 장전",
+  "sourceLabel": "미국 10월 1일 정규장 · 국내 10월 1일 종가 · 10월 2일 장전",
+  "latestArticle": {
+    "title": "반도체가 끌어올린 KOSPI, 7,000선 위는 고용지표가 가른다",
+    "href": "market-2026-10-02.html"
+  },
+  "headline": "반도체가 끌어올린 KOSPI, 7,000선 위는 고용지표가 가른다",
+  "summary": "미국 반도체 강세가 하단을 받치지만, 5%대 금리와 고용지표를 앞둔 수급이 7,000선 위를 가릅니다.",
+  "markets": [
+    {
+      "id": "KOSPI",
+      "label": "KOSPI",
+      "symbol": "K",
+      "value": 6971.35,
+      "changePercent": 1.9495352469421023,
+      "asOf": "2026-10-01T15:30:00+09:00",
+      "asOfLabel": "10월 1일 종가",
+      "stateLabel": "정규장 종가",
+      "open": 6814.49,
+      "high": 6971.36,
+      "low": 6765.06,
+      "previousClose": 6838.04,
+      "flows": []
+    },
+    {
+      "id": "KOSDAQ",
+      "label": "KOSDAQ",
+      "symbol": "Q",
+      "value": null,
+      "changePercent": null,
+      "asOf": "2026-10-01T15:30:00+09:00",
+      "asOfLabel": "10월 1일 OHLC 미확인",
+      "stateLabel": "정규장 종가",
+      "open": null,
+      "high": null,
+      "low": null,
+      "previousClose": null,
+      "flows": []
+    }
+  ],
+  "stance": {
+    "label": "반도체 강세와 7,000선 수급",
+    "attack": 35,
+    "wait": 45,
+    "defense": 20,
+    "note": "미국 반도체 강세가 국내 수급과 함께 7,000선 위로 이어지는지 본다."
+  },
+  "checkpoints": [
+    {
+      "label": "Nasdaq100 선물",
+      "value": "30,825.75 · +0.21%",
+      "detail": "2026-10-02T08:01:18+09:00 · 지연",
+      "tone": "info"
+    },
+    {
+      "label": "원/달러",
+      "value": "1,359.50원",
+      "detail": "2026-10-02T07:47:05+09:00 고시",
+      "tone": "positive"
+    },
+    {
+      "label": "삼성전자 NXT",
+      "value": "274,500원",
+      "detail": "2026-10-02T08:11:20.514718+09:00",
+      "tone": "positive"
+    },
+    {
+      "label": "SK하이닉스 NXT",
+      "value": "1,838,000원",
+      "detail": "2026-10-02T08:11:20.514743+09:00",
+      "tone": "positive"
+    }
+  ],
+  "changes": [
+    {
+      "label": "KOSPI",
+      "before": "6,838.04",
+      "after": "6,971.35",
+      "meaning": "10월 1일 반도체주 강세 속 1.95% 상승으로 마감했습니다."
+    },
+    {
+      "label": "미국 10년물",
+      "before": "5.26%",
+      "after": "5.29%",
+      "meaning": "장기금리 부담이 7,000선 위 추격을 제한합니다."
+    }
+  ],
+  "factors": [
+    {
+      "label": "Micron 공급 전망",
+      "metric": "실적 이후 MU +3.03%",
+      "detail": "10월 1일 미국 정규장",
+      "tone": "positive"
+    },
+    {
+      "label": "미국 반도체",
+      "metric": "SOXX +1.35% · NVDA +1.09%",
+      "detail": "10월 1일 미국 정규장",
+      "tone": "positive"
+    },
+    {
+      "label": "미 국채",
+      "metric": "10년물 5.29% · 10년-2년 +0.46%p",
+      "detail": "9월 30일~10월 1일 최신 관측",
+      "tone": "warning"
+    },
+    {
+      "label": "유가",
+      "metric": "Brent 93.03달러",
+      "detail": "10월 2일 장전 지연 선물 시세",
+      "tone": "warning"
+    }
+  ],
+  "flows": {
+    "program": null,
+    "kospi200FuturesForeign": null,
+    "futuresUnit": "계약",
+    "futuresAsOfLabel": "장전 미개시"
+  },
+  "memory": [
+    {
+      "label": "DDR5 16Gb · 9/24",
+      "value": "$57.667",
+      "change": "+0.29% 일간"
+    },
+    {
+      "label": "DDR4 16Gb · 9/24",
+      "value": "$83.784",
+      "change": "-0.70% 일간"
+    },
+    {
+      "label": "DDR4 8Gb · 9/24",
+      "value": "$46.107",
+      "change": "+0.47% 일간"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "base",
+      "label": "기본 · 45%",
+      "range": "KOSPI 6,850~7,000",
+      "summary": "반도체 강세가 하단을 받치지만 고금리와 고용지표 경계가 상단을 제한한다.",
+      "conditions": [
+        "6,850 이상",
+        "7,000 이하",
+        "외국인 매도 급확대 없음"
+      ],
+      "invalidation": "범위 이탈"
+    },
+    {
+      "id": "bull",
+      "label": "강세 · 35%",
+      "range": "KOSPI 7,000 초과~7,150",
+      "summary": "외국인 현물과 프로그램 순매수가 함께 돌아서며 메모리 강세가 확산한다.",
+      "conditions": [
+        "7,000 초과",
+        "외국인 현물 순매수",
+        "프로그램 전체 순매수"
+      ],
+      "invalidation": "7,000 아래 재진입"
+    },
+    {
+      "id": "bear",
+      "label": "약세 · 20%",
+      "range": "KOSPI 6,700~6,850 미만",
+      "summary": "장기금리·환율 부담이 수급 매도와 다시 겹친다.",
+      "conditions": [
+        "6,850 미만",
+        "외국인 현물 순매도",
+        "프로그램 전체 순매도"
+      ],
+      "invalidation": "6,850 회복"
+    }
+  ],
+  "strategyLevels": [
+    {
+      "asset": "KOSPI",
+      "support": "6,850 / 6,700",
+      "pivot": "7,000",
+      "resistance": "7,150"
+    },
+    {
+      "asset": "KODEX 레버리지",
+      "support": "110,000원",
+      "pivot": "113,255원",
+      "resistance": "116,000원"
+    }
+  ],
+  "events": [
+    {
+      "time": "10월 2일 21:30 KST",
+      "name": "미국 9월 고용보고서",
+      "path": "미 국채금리와 달러"
+    },
+    {
+      "time": "10월 5일~연휴 기간",
+      "name": "추석 연휴 중 미국 시장",
+      "path": "연휴 뒤 반도체와 금리의 재평가"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "support",
+      "label": "KOSPI 6,850 방어"
+    },
+    {
+      "id": "rebound",
+      "label": "7,000 돌파와 메모리 동반 강세"
+    },
+    {
+      "id": "flows",
+      "label": "외국인·프로그램 수급 동행 여부"
+    }
+  ],
+  "technical": {
+    "note": "9월 23일 확정 일봉과 9월 28일 분석 기준선입니다.",
+    "instruments": [
+      {
+        "id": "KOSPI",
+        "label": "KOSPI",
+        "unit": "pt",
+        "asOf": "2026-10-01T15:30:00+09:00",
+        "asOfLabel": "10월 1일 정규장 종가",
+        "points": [
+          {
+            "label": "종가",
+            "value": 6971.35
+          }
+        ],
+        "levels": [
+          {
+            "label": "1차 지지",
+            "value": 6850
+          },
+          {
+            "label": "반등 기준",
+            "value": 7000
+          },
+          {
+            "label": "저항",
+            "value": 7150
+          }
+        ],
+        "interpretation": "1차 지지 6,850 · 반등 기준 7,000 · 저항 7,150"
+      },
+      {
+        "id": "KODEX",
+        "label": "KODEX 레버리지",
+        "unit": "원",
+        "asOf": "2026-10-01T15:30:00+09:00",
+        "asOfLabel": "10월 1일 정규장 종가",
+        "points": [
+          {
+            "label": "시가",
+            "value": 107920.0
+          },
+          {
+            "label": "고가",
+            "value": 113280.0
+          },
+          {
+            "label": "저가",
+            "value": 106015.0
+          },
+          {
+            "label": "종가",
+            "value": 113255.0
+          }
+        ],
+        "levels": [
+          {
+            "label": "1차 지지",
+            "value": 110000
+          },
+          {
+            "label": "반등 기준",
+            "value": 113255
+          },
+          {
+            "label": "저항",
+            "value": 116000
+          }
+        ],
+        "interpretation": "1차 지지 110,000 · 반등 기준 113,255 · 저항 116,000"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "미 재무부·FRED 금리",
+      "href": "https://fred.stlouisfed.org/series/T10Y2Y"
+    },
+    {
+      "label": "미국 정규장 SOXX",
+      "href": "https://finance.yahoo.com/quote/SOXX/"
+    },
+    {
+      "label": "KOSPI 종가",
+      "href": "https://m.stock.naver.com/domestic/index/KOSPI/total"
+    },
+    {
+      "label": "Micron 4분기 실적",
+      "href": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/default.aspx"
+    }
+  ]
+}
