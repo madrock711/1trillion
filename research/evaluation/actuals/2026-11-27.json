@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "sessionDate": "2026-11-27",
+  "bizdate": "20261127",
+  "fetchedAt": "2026-11-30T08:01:44.380153+09:00",
+  "marketStatus": "CLOSE",
+  "kospi": {
+    "open": 4728.8,
+    "high": 4922.94,
+    "low": 4682.43,
+    "close": 4915.68,
+    "source": "https://api.stock.naver.com/chart/domestic/index/KOSPI?periodType=dayCandle",
+    "rawHash": "b7d22edd3d19d809ce1a0f6030432b735e03a458f8c859cfda0079188ced130e",
+    "asOf": "2026-11-27T15:30:00+09:00"
+  },
+  "closeSnapshot": null,
+  "closeSnapshotMissingReason": "27일 보존 분봉에 당시 수급값이 없고, 통합 응답은 30일 장전이다. 27일 확정 프로그램 차익·비차익과 시장 폭의 정본을 함께 확보하지 못했다.",
+  "flowTrajectoryMissingEvidence": {
+    "sourceStatus": "unavailable",
+    "source": "https://m.stock.naver.com/api/index/KOSPI/integration",
+    "asOf": "2026-11-27T15:30:00+09:00",
+    "fetchedAt": "2026-11-30T08:01:44.380153+09:00",
+    "missingReason": "27일 보존 분봉에 당시 수급값이 없고, 통합 응답은 30일 장전이다. 27일 확정 프로그램 차익·비차익과 시장 폭의 정본을 함께 확보하지 못했다.",
+    "rawHash": "b54669b860433dd110935c307cc3b8262eea837b9afb8077cf16f3e5dcad2ded"
+  }
+}

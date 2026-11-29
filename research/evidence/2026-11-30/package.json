@@ -1,0 +1,200 @@
+{
+  "date": "2026-11-30",
+  "previousSessionDate": "2026-11-27",
+  "title": "4,900선 되찾은 코스피, 외국인 매수 이어질까",
+  "summary": "증안펀드 가동 기대 속에 코스피가 4.34% 올랐고, 서울 마감 뒤 미국 반도체주도 반등했습니다. 4,900선 안착은 외국인 현물 매수가 이어지는지에 달렸습니다.",
+  "image": "assets/images/articles/market-2026-11-30-seoul-chip-rebound-1200x630.png",
+  "imageAlt": "밝은 여의도 전경 앞에 놓인 반도체 칩과 웨이퍼, 붉은 주가 봉",
+  "bodyPath": "research/evidence/2026-11-30/article-body.html",
+  "reportTemplate": "research/evidence/2026-11-30/report-template.md",
+  "dashboardPath": "research/evidence/2026-11-30/dashboard-input.json",
+  "notesPath": "research/notes/2026-11-30.md",
+  "researchIndicatorsPath": "research/evidence/2026-11-30/collections/080144-130855/research-indicators.json",
+  "scenarios": {
+    "bull": {
+      "low": 5000,
+      "high": 5150,
+      "probability": 0.25
+    },
+    "base": {
+      "low": 4800,
+      "high": 5000,
+      "probability": 0.5
+    },
+    "bear": {
+      "low": 4630,
+      "high": 4800,
+      "probability": 0.25
+    }
+  },
+  "posture": {
+    "attack": 20,
+    "wait": 55,
+    "defense": 25
+  },
+  "pathEnvelope": {
+    "low": 4550,
+    "high": 5190,
+    "coverage": 0.9
+  },
+  "scenarioTriggers": {
+    "bull": {
+      "logic": "AND",
+      "observeBy": "2026-11-30T15:20:00+09:00",
+      "conditions": [
+        {
+          "id": "bull-price",
+          "metricId": "kospi_price",
+          "operator": "gt",
+          "threshold": 5000,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,000 상회"
+        },
+        {
+          "id": "bull-foreign",
+          "metricId": "foreign_cash",
+          "operator": "gt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "외국인 현물 순매수"
+        },
+        {
+          "id": "bull-program",
+          "metricId": "program_total",
+          "operator": "gt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "프로그램 순매수"
+        }
+      ]
+    },
+    "base": {
+      "logic": "AND",
+      "observeBy": "2026-11-30T15:20:00+09:00",
+      "conditions": [
+        {
+          "id": "base-floor",
+          "metricId": "kospi_price",
+          "operator": "gte",
+          "threshold": 4800,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 4,800 이상"
+        },
+        {
+          "id": "base-cap",
+          "metricId": "kospi_price",
+          "operator": "lte",
+          "threshold": 5000,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,000 이하"
+        },
+        {
+          "id": "base-foreign",
+          "metricId": "foreign_cash",
+          "operator": "gte",
+          "threshold": -5000,
+          "source": "Naver Finance KOSPI",
+          "description": "외국인 현물 순매도 5,000억원 이내"
+        }
+      ]
+    },
+    "bear": {
+      "logic": "AND",
+      "observeBy": "2026-11-30T15:20:00+09:00",
+      "conditions": [
+        {
+          "id": "bear-price",
+          "metricId": "kospi_price",
+          "operator": "lt",
+          "threshold": 4800,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 4,800 하회"
+        },
+        {
+          "id": "bear-foreign",
+          "metricId": "foreign_cash",
+          "operator": "lt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "외국인 현물 순매도"
+        },
+        {
+          "id": "bear-program",
+          "metricId": "program_total",
+          "operator": "lt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "프로그램 순매도"
+        }
+      ]
+    }
+  },
+  "marketRegime": "mixed",
+  "drivers": [
+    {
+      "id": "stability-flow",
+      "rank": 1,
+      "claim": "증안펀드 가동 준비와 외국인 현물 순매수 전환 이후 국내 수급 지속 여부가 5,000선의 조건",
+      "validationMetric": "외국인 현물·프로그램·코스피"
+    },
+    {
+      "id": "us-semiconductor",
+      "rank": 2,
+      "claim": "서울 마감 뒤 미국 반도체 반등이 두 국내 반도체 종목의 개장 흐름을 지지",
+      "validationMetric": "SOXX·삼성전자·SK하이닉스"
+    },
+    {
+      "id": "yields-fx",
+      "rank": 3,
+      "claim": "미국 장기금리 상승과 원화 강세가 엇갈려 수급의 지속성을 확인할 필요",
+      "validationMetric": "미 국채 10년·원/달러·외국인 현물"
+    }
+  ],
+  "stateText": "# KOSPI·KODEX 리서치 상태\n- 최신 2026-11-30. 전일 코스피 4,915.68(+4.34%), 코스닥 708.99(+8.13%), KODEX 레버리지 49,935원(+8.83%).\n- 27일 15:40 집계 외국인 코스피 현물 +11,299억원, 코스피200 선물 −4,486억원. 증안펀드 기존 약정액 납입 준비. 서울 마감 뒤 미국 SOXX +4.76%, 미 국채 10년물 4.94%.\n- 기본 4,800~5,000(50%), 강세 5,000 초과~5,150(25%), 약세 4,630~4,800 미만(25%). 대응 20/55/25.\n- 11/27 종가는 강세 범위, 실제 고저는 예상 포락 안. 15:20 가격 조건 충족, 수급 미검증.\n- 11/30 국내 산업활동·금융권 점검회의, 12/4 00:00 미 상원 청문회, 22:30 미 고용.\n- 취재 research/notes/2026-11-30.md · 전일 결과 research/evaluation/outcomes/2026-11-27-080805-same-close.json.\n- 금리차 charts/us_yield_spreads_long_term_2026-11-30.png · charts/us_yield_spreads_90d_2026-11-30.png.",
+  "charts": [
+    "charts/us_yield_spreads_long_term_2026-11-30.png",
+    "charts/us_yield_spreads_90d_2026-11-30.png"
+  ],
+  "files": [
+    "research/evidence/2026-11-30/article-body.html",
+    "research/evidence/2026-11-30/report-template.md",
+    "research/evidence/2026-11-30/dashboard-input.json",
+    "research/evidence/2026-11-30/package.json",
+    "research/notes/2026-11-30.md",
+    "research/evaluation/actuals/2026-11-27.json",
+    "research/evaluation/outcomes/2026-11-27-080805-same-close.json",
+    "assets/images/articles/market-2026-11-30-seoul-chip-rebound-1200x630.png",
+    "docs/현재작업중.md",
+    "charts/us_yield_spreads_long_term_2026-11-30.png",
+    "charts/us_yield_spreads_90d_2026-11-30.png",
+    "research/evidence/2026-11-30/collections/080144-130855/000660.json",
+    "research/evidence/2026-11-30/collections/080144-130855/005930.json",
+    "research/evidence/2026-11-30/collections/080144-130855/122630.json",
+    "research/evidence/2026-11-30/collections/080144-130855/KOSPI.json",
+    "research/evidence/2026-11-30/collections/080144-130855/KOSPI-basic.json",
+    "research/evidence/2026-11-30/collections/080144-130855/KOSPI-history.json",
+    "research/evidence/2026-11-30/collections/080144-130855/KOSPI-integration.json",
+    "research/evidence/2026-11-30/collections/080144-130855/FX.json",
+    "research/evidence/2026-11-30/collections/080144-130855/NXT.json",
+    "research/evidence/2026-11-30/collections/080144-130855/yahoo-QQQ.json",
+    "research/evidence/2026-11-30/collections/080144-130855/yahoo-TQQQ.json",
+    "research/evidence/2026-11-30/collections/080144-130855/yahoo-SOXX.json",
+    "research/evidence/2026-11-30/collections/080144-130855/yahoo-SMH.json",
+    "research/evidence/2026-11-30/collections/080144-130855/yahoo-NVDA.json",
+    "research/evidence/2026-11-30/collections/080144-130855/yahoo-AMD.json",
+    "research/evidence/2026-11-30/collections/080144-130855/yahoo-MU.json",
+    "research/evidence/2026-11-30/collections/080144-130855/yahoo-AVGO.json",
+    "research/evidence/2026-11-30/collections/080144-130855/yahoo-BZF.json",
+    "research/evidence/2026-11-30/collections/080144-130855/yahoo-CLF.json",
+    "research/evidence/2026-11-30/collections/080144-130855/yahoo-ESF.json",
+    "research/evidence/2026-11-30/collections/080144-130855/yahoo-NQF.json",
+    "research/evidence/2026-11-30/collections/080144-130855/collection-status.json",
+    "research/evidence/2026-11-30/collections/080144-130855/research-indicators.json",
+    "research/evidence/2026-11-30/extras/KOSDAQ-history.json",
+    "research/evidence/2026-11-30/extras/after-NVDA.json",
+    "research/evidence/2026-11-30/extras/after-AMD.json",
+    "research/evidence/2026-11-30/extras/after-MU.json",
+    "research/evidence/2026-11-30/extras/after-AVGO.json",
+    "research/evidence/2026-11-30/extras/collection-status.json"
+  ]
+}

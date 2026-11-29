@@ -1,0 +1,32 @@
+{
+  "finishedAt": "2026-11-30T08:03:58.391674+09:00",
+  "sources": {
+    "KOSDAQ-history": {
+      "status": "collected",
+      "url": "https://api.stock.naver.com/chart/domestic/index/KOSDAQ?periodType=dayCandle",
+      "fetchedAt": "2026-11-30T08:03:58.390383+09:00"
+    },
+    "after-NVDA": {
+      "status": "collected",
+      "url": "https://api.stock.naver.com/stock/NVDA.O/basic",
+      "fetchedAt": "2026-11-30T08:03:58.381471+09:00"
+    },
+    "after-AMD": {
+      "status": "collected",
+      "url": "https://api.stock.naver.com/stock/AMD.O/basic",
+      "fetchedAt": "2026-11-30T08:03:58.389756+09:00"
+    },
+    "after-MU": {
+      "status": "collected",
+      "url": "https://api.stock.naver.com/stock/MU.O/basic",
+      "fetchedAt": "2026-11-30T08:03:58.380996+09:00"
+    },
+    "after-AVGO": {
+      "status": "collected",
+      "url": "https://api.stock.naver.com/stock/AVGO.O/basic",
+      "fetchedAt": "2026-11-30T08:03:58.379466+09:00"
+    }
+  },
+  "failed": [],
+  "next": "실패 출처는 승인된 재시도/대체출처로 보완. 성공 자료는 거래일·시각·시장상태 검증 후 취재 단계 진행."
+}
