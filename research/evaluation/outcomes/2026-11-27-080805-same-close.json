@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "forecastId": "2026-11-27-080805-same-close",
+  "actualRef": "2026-11-27",
+  "recordedAt": "2026-11-30T08:05:30.440321+09:00",
+  "realizedScenario": "bull",
+  "errorCodes": [
+    "domestic_flow_underweighted"
+  ],
+  "triggerResults": [
+    {
+      "id": "bull-price",
+      "status": "observed",
+      "observedAt": "2026-11-27T15:20:00+09:00",
+      "observedValue": 4907.11,
+      "source": "Naver Finance KOSPI"
+    },
+    {
+      "id": "bull-foreign",
+      "status": "unavailable",
+      "reason": "27일 15:20 수급을 보관된 분봉 및 통합 응답에서 확인할 수 없다."
+    },
+    {
+      "id": "bull-program",
+      "status": "unavailable",
+      "reason": "27일 15:20 수급을 보관된 분봉 및 통합 응답에서 확인할 수 없다."
+    },
+    {
+      "id": "base-floor",
+      "status": "observed",
+      "observedAt": "2026-11-27T15:20:00+09:00",
+      "observedValue": 4907.11,
+      "source": "Naver Finance KOSPI"
+    },
+    {
+      "id": "base-cap",
+      "status": "not_observed",
+      "observedAt": "2026-11-27T15:20:00+09:00",
+      "observedValue": 4907.11,
+      "source": "Naver Finance KOSPI"
+    },
+    {
+      "id": "base-foreign",
+      "status": "unavailable",
+      "reason": "27일 15:20 수급을 보관된 분봉 및 통합 응답에서 확인할 수 없다."
+    },
+    {
+      "id": "bear-price",
+      "status": "not_observed",
+      "observedAt": "2026-11-27T15:20:00+09:00",
+      "observedValue": 4907.11,
+      "source": "Naver Finance KOSPI"
+    },
+    {
+      "id": "bear-foreign",
+      "status": "unavailable",
+      "reason": "27일 15:20 수급을 보관된 분봉 및 통합 응답에서 확인할 수 없다."
+    },
+    {
+      "id": "bear-program",
+      "status": "unavailable",
+      "reason": "27일 15:20 수급을 보관된 분봉 및 통합 응답에서 확인할 수 없다."
+    }
+  ],
+  "driverAssessment": [
+    {
+      "id": "cash-flow",
+      "status": "partial"
+    },
+    {
+      "id": "bok-krw",
+      "status": "partial"
+    },
+    {
+      "id": "holiday-futures",
+      "status": "partial"
+    }
+  ],
+  "hypothesisTests": []
+}

@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "headline": "4,900선 되찾은 코스피, 외국인 매수 이어질까",
+  "summary": "증안펀드 가동 기대 속에 코스피가 4.34% 올랐고, 서울 마감 뒤 미국 반도체주도 반등했습니다. 4,900선 안착은 외국인 현물 매수가 이어지는지에 달렸습니다.",
+  "markets": [
+    {
+      "id": "KOSPI",
+      "label": "KOSPI",
+      "symbol": "K",
+      "flows": [
+        {
+          "label": "외국인",
+          "value": 11299,
+          "unit": "억원",
+          "asOfLabel": "11/27 15:40 KRX 집계"
+        },
+        {
+          "label": "기관",
+          "value": 2388,
+          "unit": "억원",
+          "asOfLabel": "11/27 15:40 KRX 집계"
+        },
+        {
+          "label": "개인",
+          "value": -17751,
+          "unit": "억원",
+          "asOfLabel": "11/27 15:40 KRX 집계"
+        }
+      ]
+    },
+    {
+      "id": "KOSDAQ",
+      "label": "KOSDAQ",
+      "symbol": "Q",
+      "open": 664.52,
+      "high": 710.9,
+      "low": 664.52,
+      "value": 708.99,
+      "changePercent": 8.13,
+      "previousClose": 655.71,
+      "asOf": "2026-11-27T15:30:00+09:00",
+      "asOfLabel": "전일 종가",
+      "stateLabel": "전일 종가",
+      "flows": [
+        {
+          "label": "외국인",
+          "value": 3074,
+          "unit": "억원",
+          "asOfLabel": "11/27 15:40 KRX 집계"
+        },
+        {
+          "label": "기관",
+          "value": 5867,
+          "unit": "억원",
+          "asOfLabel": "11/27 15:40 KRX 집계"
+        },
+        {
+          "label": "개인",
+          "value": -8843,
+          "unit": "억원",
+          "asOfLabel": "11/27 15:40 KRX 집계"
+        }
+      ]
+    }
+  ],
+  "stance": {
+    "label": "4,900선과 외국인 현물 매수 확인",
+    "note": "개장 뒤 두 반도체주가 시초가를 지키고 외국인 현물 매수가 이어지는지 봅니다.",
+    "attack": 20,
+    "wait": 55,
+    "defense": 25
+  },
+  "checkpoints": [],
+  "changes": [
+    {
+      "label": "코스피 종가",
+      "before": "4,711.21",
+      "after": "4,915.68",
+      "meaning": "전일 대비 4.34% 상승"
+    },
+    {
+      "label": "외국인 코스피 현물",
+      "before": "1,095억원 순매도",
+      "after": "1조1,299억원 순매수",
+      "meaning": "선물은 4,486억원 순매도"
+    }
+  ],
+  "factors": [
+    {
+      "label": "증권시장안정펀드",
+      "metric": "기존 약정 10조7,600억원",
+      "detail": "출자기관 납입 준비. 30일 점검회의를 앞두고 실제 주식 매입 내역은 미확인.",
+      "tone": "neutral"
+    },
+    {
+      "label": "미국 반도체",
+      "metric": "SOXX +4.76%",
+      "detail": "서울 마감 뒤 조기 종료한 미국 정규장. 마이크론 +7.60%.",
+      "tone": "positive"
+    },
+    {
+      "label": "미 국채 10년물",
+      "metric": "4.94%",
+      "detail": "미 재무부 27일. 직전 거래일 대비 +9bp.",
+      "tone": "negative"
+    }
+  ],
+  "flows": {
+    "program": {
+      "arbitrage": null,
+      "nonArbitrage": null,
+      "total": null,
+      "unit": "억원",
+      "asOfLabel": "27일 확정값 미확인"
+    },
+    "kospi200FuturesForeign": -4486,
+    "futuresUnit": "억원",
+    "futuresAsOfLabel": "11/27 15:40 KRX 집계"
+  },
+  "memory": [
+    {
+      "label": "DDR4 8Gb",
+      "value": "$42.714",
+      "change": "11/27 현물 −0.95%"
+    },
+    {
+      "label": "D램 계약가격",
+      "value": "내년 하반기 상승폭 둔화 가능성",
+      "change": "트렌드포스 11/25 전망"
+    },
+    {
+      "label": "낸드 공급",
+      "value": "내년 확대 전망",
+      "change": "고단화·QLC 전환"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "open",
+      "label": "09:30 외국인 현물과 삼성전자·SK하이닉스 시초가"
+    },
+    {
+      "id": "fx",
+      "label": "코스피 4,900선과 원/달러 움직임"
+    },
+    {
+      "id": "late",
+      "label": "14:00 프로그램 수급과 상승 종목 수"
+    }
+  ],
+  "sources": [
+    {
+      "label": "금융위원회",
+      "href": "https://www.fsc.go.kr/no070300/88181"
+    },
+    {
+      "label": "증안펀드 출자기관 회의",
+      "href": "https://www.yna.co.kr/view/AKR20261129053400002"
+    },
+    {
+      "label": "삼성증권 마감",
+      "href": "https://www.samsungpop.com/common.do?cmd=down&contentType=application%2Fpdf&fileName=4020%2F2026112716041901K_02_02.pdf&inlineYn=Y&saveKey=research.pdf"
+    },
+    {
+      "label": "SOXX 정규장",
+      "href": "https://finance.yahoo.com/quote/SOXX/history/"
+    },
+    {
+      "label": "트렌드포스 메모리 전망",
+      "href": "https://www.trendforce.com/presscenter/news/20261125-13321.html"
+    },
+    {
+      "label": "미 재무부",
+      "href": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611"
+    },
+    {
+      "label": "미국 고용 일정",
+      "href": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bull",
+      "label": "강세 · 25%",
+      "range": "KOSPI 5,000 초과~5,150",
+      "summary": "외국인과 프로그램이 함께 순매수하며 5,000선을 넘습니다.",
+      "invalidation": "5,000 이하로 내려가거나 어느 한쪽이 순매수를 멈춥니다.",
+      "conditions": [
+        "코스피 5,000 상회",
+        "외국인 현물 순매수",
+        "프로그램 순매수"
+      ]
+    },
+    {
+      "id": "base",
+      "label": "기본 · 50%",
+      "range": "KOSPI 4,800~5,000",
+      "summary": "반도체 반등이 지수를 받치지만 금요일 고점 위에서는 매물이 나옵니다.",
+      "invalidation": "범위를 벗어나거나 외국인 순매도가 5,000억원을 넘깁니다.",
+      "conditions": [
+        "코스피 4,800 이상",
+        "코스피 5,000 이하",
+        "외국인 현물 순매도 5,000억원 이내"
+      ]
+    },
+    {
+      "id": "bear",
+      "label": "약세 · 25%",
+      "range": "KOSPI 4,630~4,800 미만",
+      "summary": "외국인과 프로그램 매도가 겹쳐 4,800선을 밑돕니다.",
+      "invalidation": "4,800을 되찾거나 어느 한쪽이 순매도를 멈춥니다.",
+      "conditions": [
+        "코스피 4,800 하회",
+        "외국인 현물 순매도",
+        "프로그램 순매도"
+      ]
+    }
+  ],
+  "technical": {
+    "note": "27일 정규장 가격과 30일 지지 후보입니다.",
+    "instruments": [
+      {
+        "id": "KOSPI",
+        "label": "KOSPI",
+        "unit": "pt",
+        "asOf": "2026-11-27T15:30:00+09:00",
+        "asOfLabel": "11/27 정규장",
+        "points": [],
+        "levels": [
+          {
+            "label": "1차 지지",
+            "value": 4800
+          },
+          {
+            "label": "반등 기준",
+            "value": 4915.68
+          },
+          {
+            "label": "저항",
+            "value": 4922.94
+          }
+        ],
+        "interpretation": "4,915.68을 회복한 뒤 직전 고점 4,922.94에서 매물이 늘어나는지 봅니다."
+      },
+      {
+        "id": "KODEX",
+        "label": "KODEX 레버리지",
+        "unit": "원",
+        "asOf": "2026-11-27T15:30:00+09:00",
+        "asOfLabel": "11/27 정규장",
+        "points": [],
+        "levels": [
+          {
+            "label": "1차 지지",
+            "value": 48085
+          },
+          {
+            "label": "반등 기준",
+            "value": 49935
+          },
+          {
+            "label": "저항",
+            "value": 50300
+          }
+        ],
+        "interpretation": "49,935원을 지키면 50,300원이 다음 저항입니다. 48,085원은 26일 고점입니다."
+      }
+    ]
+  },
+  "strategyLevels": [
+    {
+      "asset": "KOSPI",
+      "support": "4,800",
+      "pivot": "4,915.68",
+      "resistance": "4,922.94"
+    },
+    {
+      "asset": "KODEX 레버리지",
+      "support": "48,085원",
+      "pivot": "49,935원",
+      "resistance": "50,300원"
+    }
+  ],
+  "events": [
+    {
+      "time": "11/30",
+      "name": "국내 산업활동·금융권 점검회의",
+      "path": "경기 지표와 증안펀드 가동 준비"
+    },
+    {
+      "time": "11/30~12/4 미국 현지",
+      "name": "AWS re:Invent",
+      "path": "클라우드와 AI 인프라 투자"
+    },
+    {
+      "time": "12/4 00:00 KST",
+      "name": "젠슨 황 미 상원 청문회",
+      "path": "AI 칩 수출통제"
+    },
+    {
+      "time": "12/4 22:30 KST",
+      "name": "미국 11월 고용",
+      "path": "미 국채금리와 달러"
+    }
+  ]
+}
