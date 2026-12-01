@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "forecastId": "2026-12-01-090301-same-close",
+  "actualRef": "2026-12-01",
+  "recordedAt": "2026-12-02T08:02:44.728576+09:00",
+  "realizedScenario": "base",
+  "errorCodes": [],
+  "triggerResults": [
+    {
+      "id": "bull-price",
+      "status": "not_observed",
+      "observedAt": "2026-12-01T15:20:00+09:00",
+      "observedValue": 5276.99,
+      "source": "Naver Finance KOSPI"
+    },
+    {
+      "id": "bull-foreign",
+      "status": "unavailable",
+      "reason": "마감 요약은 15:20 관측값이 아니며 분별 투자자 조회는 HTTP 410, 해당 시각 프로그램 원천 미확인"
+    },
+    {
+      "id": "bull-program",
+      "status": "unavailable",
+      "reason": "마감 요약은 15:20 관측값이 아니며 분별 투자자 조회는 HTTP 410, 해당 시각 프로그램 원천 미확인"
+    },
+    {
+      "id": "base-floor",
+      "status": "observed",
+      "observedAt": "2026-12-01T15:20:00+09:00",
+      "observedValue": 5276.99,
+      "source": "Naver Finance KOSPI"
+    },
+    {
+      "id": "base-cap",
+      "status": "observed",
+      "observedAt": "2026-12-01T15:20:00+09:00",
+      "observedValue": 5276.99,
+      "source": "Naver Finance KOSPI"
+    },
+    {
+      "id": "base-foreign",
+      "status": "unavailable",
+      "reason": "마감 요약은 15:20 관측값이 아니며 분별 투자자 조회는 HTTP 410, 해당 시각 프로그램 원천 미확인"
+    },
+    {
+      "id": "bear-price",
+      "status": "not_observed",
+      "observedAt": "2026-12-01T15:20:00+09:00",
+      "observedValue": 5276.99,
+      "source": "Naver Finance KOSPI"
+    },
+    {
+      "id": "bear-foreign",
+      "status": "unavailable",
+      "reason": "마감 요약은 15:20 관측값이 아니며 분별 투자자 조회는 HTTP 410, 해당 시각 프로그램 원천 미확인"
+    },
+    {
+      "id": "bear-program",
+      "status": "unavailable",
+      "reason": "마감 요약은 15:20 관측값이 아니며 분별 투자자 조회는 HTTP 410, 해당 시각 프로그램 원천 미확인"
+    }
+  ],
+  "driverAssessment": [
+    {
+      "id": "stability-flow",
+      "status": "partial"
+    },
+    {
+      "id": "us-semiconductor",
+      "status": "partial"
+    },
+    {
+      "id": "yields-fx",
+      "status": "unverifiable"
+    }
+  ],
+  "hypothesisTests": [],
+  "postForecastPathStatus": "available",
+  "postForecastPath": {
+    "from": "2026-12-01T09:04:00+09:00",
+    "asOf": "2026-12-01T15:30:00+09:00",
+    "fetchedAt": "2026-12-02T07:59:55.915918+09:00",
+    "source": "https://api.stock.naver.com/chart/domestic/index/KOSPI/minute?startDateTime=202612010900&endDateTime=202612011530",
+    "rawHash": "ce958e7d0f1e00b5d2b88503842b85a2440eca9ec59fb69a41b39c845d26102a",
+    "intervalMinutes": 1,
+    "high": 5393.06,
+    "low": 5220.55
+  }
+}
