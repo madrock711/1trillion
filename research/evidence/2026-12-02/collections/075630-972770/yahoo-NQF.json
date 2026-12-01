@@ -1,0 +1,130 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/NQ=F?range=5d&interval=1d&includePrePost=true",
+  "requestedAt": "2026-12-02T07:56:31.163502+09:00",
+  "httpStatus": 200,
+  "rawHash": "4d66f04ab7dcb2b897ed10556d44538522d6ab40e7ba91a4ecc25c9f4ad0643a",
+  "data": {
+    "chart": {
+      "result": [
+        {
+          "meta": {
+            "currency": "USD",
+            "symbol": "NQ=F",
+            "exchangeName": "CME",
+            "fullExchangeName": "CME",
+            "instrumentType": "FUTURE",
+            "firstTradeDate": 969249600,
+            "regularMarketTime": 1796162398,
+            "hasPrePostMarketData": false,
+            "gmtoffset": -18000,
+            "timezone": "EST",
+            "exchangeTimezoneName": "America/New_York",
+            "regularMarketPrice": 27545.0,
+            "regularMarketChangePercent": 1.64,
+            "fulldayPrice": 27545.0,
+            "fulldayChange": 444.5,
+            "fulldayChangePercent": 1.64,
+            "fiftyTwoWeekHigh": 31616.5,
+            "fiftyTwoWeekLow": 22961.5,
+            "regularMarketDayHigh": 27613.25,
+            "regularMarketDayLow": 27036.75,
+            "regularMarketVolume": 701665,
+            "shortName": "Nasdaq 100 Dec 26",
+            "chartPreviousClose": 26100.25,
+            "priceHint": 2,
+            "currentTradingPeriod": {
+              "pre": {
+                "timezone": "EST",
+                "end": 1796101200,
+                "start": 1796101200,
+                "gmtoffset": -18000
+              },
+              "regular": {
+                "timezone": "EST",
+                "end": 1796187540,
+                "start": 1796101200,
+                "gmtoffset": -18000
+              },
+              "post": {
+                "timezone": "EST",
+                "end": 1796187540,
+                "start": 1796187540,
+                "gmtoffset": -18000
+              }
+            },
+            "dataGranularity": "1d",
+            "range": "5d",
+            "validRanges": [
+              "1d",
+              "5d",
+              "1mo",
+              "3mo",
+              "6mo",
+              "1y",
+              "2y",
+              "5y",
+              "10y",
+              "ytd",
+              "max"
+            ]
+          },
+          "timestamp": [
+            1795582800,
+            1795789800,
+            1796014800,
+            1796101200
+          ],
+          "indicators": {
+            "quote": [
+              {
+                "low": [
+                  25027.5,
+                  25997.5,
+                  26768.25,
+                  27036.75
+                ],
+                "volume": [
+                  1124020,
+                  635907,
+                  635907,
+                  701665
+                ],
+                "open": [
+                  26279.5,
+                  26068.5,
+                  26824.75,
+                  27081.5
+                ],
+                "close": [
+                  26100.25,
+                  26765.0,
+                  27100.5,
+                  27545.0
+                ],
+                "high": [
+                  26350.75,
+                  26868.75,
+                  27239.5,
+                  27613.25
+                ]
+              }
+            ],
+            "adjclose": [
+              {
+                "adjclose": [
+                  26100.25,
+                  26765.0,
+                  27100.5,
+                  27545.0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "error": null
+    }
+  },
+  "status": "collected",
+  "fetchedAt": "2026-12-02T07:56:31.599306+09:00"
+}
