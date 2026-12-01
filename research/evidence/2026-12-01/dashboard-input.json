@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "headline": "6.21% 오른 코스피, 5,200선을 지킬까",
+  "summary": "코스피가 외국인 순매수 속에 5,221.17에 마감했습니다. 미국 반도체주 상승 이후에도 5,200선 안착은 국내 매수가 이어지는지에 달렸습니다.",
+  "markets": [
+    {
+      "id": "KOSPI",
+      "label": "KOSPI",
+      "symbol": "K",
+      "flows": [
+        {
+          "label": "외국인",
+          "value": 28700,
+          "unit": "억원",
+          "asOfLabel": "11/30 마감 약"
+        }
+      ]
+    },
+    {
+      "id": "KOSDAQ",
+      "label": "KOSDAQ",
+      "symbol": "Q",
+      "value": null,
+      "open": null,
+      "high": null,
+      "low": null,
+      "flows": [],
+      "asOfLabel": "장중 시세 확인 중"
+    }
+  ],
+  "stance": {
+    "label": "5,200선과 외국인 현물 확인",
+    "note": "외국인 현물 순매수 지속 여부를 확인합니다.",
+    "attack": 20,
+    "wait": 55,
+    "defense": 25
+  },
+  "checkpoints": [],
+  "changes": [
+    {
+      "label": "코스피 종가",
+      "before": "4,915.68",
+      "after": "5,221.17",
+      "meaning": "6.21% 상승"
+    }
+  ],
+  "factors": [
+    {
+      "label": "외국인 현물",
+      "metric": "약 2.87조원 순매수",
+      "detail": "11월 30일 유가증권시장 마감",
+      "tone": "positive"
+    }
+  ],
+  "flows": {
+    "program": {
+      "arbitrage": null,
+      "nonArbitrage": null,
+      "total": null,
+      "unit": "억원",
+      "asOfLabel": "27일 확정값 미확인"
+    },
+    "kospi200FuturesForeign": -4486,
+    "futuresUnit": "억원",
+    "futuresAsOfLabel": "11/27 15:40 KRX 집계"
+  },
+  "memory": [
+    {
+      "label": "DDR4 8Gb",
+      "value": "$42.714",
+      "change": "11/27 현물 −0.95%"
+    },
+    {
+      "label": "D램 계약가격",
+      "value": "내년 하반기 상승폭 둔화 가능성",
+      "change": "트렌드포스 11/25 전망"
+    },
+    {
+      "label": "낸드 공급",
+      "value": "내년 확대 전망",
+      "change": "고단화·QLC 전환"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "open",
+      "label": "09:30 외국인 현물과 삼성전자·SK하이닉스 시초가"
+    },
+    {
+      "id": "fx",
+      "label": "코스피 4,900선과 원/달러 움직임"
+    },
+    {
+      "id": "late",
+      "label": "14:00 프로그램 수급과 상승 종목 수"
+    }
+  ],
+  "sources": [
+    {
+      "label": "코스피",
+      "href": "https://m.stock.naver.com/domestic/index/KOSPI/total"
+    },
+    {
+      "label": "미 증시 마감",
+      "href": "https://apnews.com/article/8957deb2d799308d1aeada9f4f2dd158"
+    },
+    {
+      "label": "미 상원",
+      "href": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
+    },
+    {
+      "label": "미 고용 일정",
+      "href": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bull",
+      "label": "강세 · 25%",
+      "range": "KOSPI 5,300 초과~5,460",
+      "summary": "기본 종가 범위는 5,100~5,300이다. 외국인 현물과 프로그램이 함께 순매수하며 5,300을 넘으면 5,460까지를 강세 범위로 본다. 5,100을 밑돌고 두 수급이 함께 순매도하면 4,950~5,100이 약세 범위다. 대응은 공격 20·관망 55·방어 25다.",
+      "invalidation": "해당 범위를 벗어나고 수급 조건이 약해집니다.",
+      "conditions": [
+        "코스피 5,300 상회",
+        "외국인 현물 순매수",
+        "프로그램 순매수"
+      ]
+    },
+    {
+      "id": "base",
+      "label": "기본 · 50%",
+      "range": "KOSPI 5,100~5,300",
+      "summary": "기본 종가 범위는 5,100~5,300이다. 외국인 현물과 프로그램이 함께 순매수하며 5,300을 넘으면 5,460까지를 강세 범위로 본다. 5,100을 밑돌고 두 수급이 함께 순매도하면 4,950~5,100이 약세 범위다. 대응은 공격 20·관망 55·방어 25다.",
+      "invalidation": "해당 범위를 벗어나고 수급 조건이 약해집니다.",
+      "conditions": [
+        "코스피 5,100 이상",
+        "코스피 5,300 이하",
+        "외국인 현물 순매도 5,000억원 이내"
+      ]
+    },
+    {
+      "id": "bear",
+      "label": "약세 · 25%",
+      "range": "KOSPI 4,950~5,100 미만",
+      "summary": "기본 종가 범위는 5,100~5,300이다. 외국인 현물과 프로그램이 함께 순매수하며 5,300을 넘으면 5,460까지를 강세 범위로 본다. 5,100을 밑돌고 두 수급이 함께 순매도하면 4,950~5,100이 약세 범위다. 대응은 공격 20·관망 55·방어 25다.",
+      "invalidation": "해당 범위를 벗어나고 수급 조건이 약해집니다.",
+      "conditions": [
+        "코스피 5,100 하회",
+        "외국인 현물 순매도",
+        "프로그램 순매도"
+      ]
+    }
+  ],
+  "technical": {
+    "note": "전일 종가와 오늘의 전략 기준",
+    "instruments": [
+      {
+        "id": "KOSPI",
+        "label": "KOSPI",
+        "unit": "pt",
+        "asOf": "2026-11-27T15:30:00+09:00",
+        "asOfLabel": "11/27 정규장",
+        "points": [],
+        "levels": [
+          {
+            "label": "1차 지지",
+            "value": 5100
+          },
+          {
+            "label": "반등 기준",
+            "value": 5221.17
+          },
+          {
+            "label": "저항",
+            "value": 5300
+          }
+        ],
+        "interpretation": "전일 거래 범위와 당일 전략 기준을 함께 봅니다."
+      },
+      {
+        "id": "KODEX",
+        "label": "KODEX 레버리지",
+        "unit": "원",
+        "asOf": "2026-11-27T15:30:00+09:00",
+        "asOfLabel": "11/27 정규장",
+        "points": [],
+        "levels": [
+          {
+            "label": "1차 지지",
+            "value": 52000
+          },
+          {
+            "label": "반등 기준",
+            "value": 55950
+          },
+          {
+            "label": "저항",
+            "value": 55950
+          }
+        ],
+        "interpretation": "전일 거래 범위와 당일 전략 기준을 함께 봅니다."
+      }
+    ]
+  },
+  "strategyLevels": [
+    {
+      "asset": "KOSPI",
+      "support": "5,100",
+      "pivot": "5,221.17",
+      "resistance": "5,300"
+    },
+    {
+      "asset": "KODEX 레버리지",
+      "support": "52,000",
+      "pivot": "55,950",
+      "resistance": "55,950"
+    }
+  ],
+  "events": [
+    {
+      "time": "11/30~12/4 미국 현지",
+      "name": "AWS re:Invent",
+      "path": "클라우드와 AI 인프라 투자"
+    },
+    {
+      "time": "12/4 00:00 KST",
+      "name": "젠슨 황 미 상원 청문회",
+      "path": "AI 칩 수출통제"
+    },
+    {
+      "time": "12/4 22:30 KST",
+      "name": "미국 11월 고용",
+      "path": "미 국채금리와 달러"
+    }
+  ]
+}
