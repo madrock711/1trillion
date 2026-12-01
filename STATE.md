@@ -4,3 +4,4 @@
 - AWS re:Invent가 진행 중이며 한국 시각 4일에는 미국 상원 AI 칩 수출통제 청문회와 미국 고용 발표가 예정돼 있다.
 - 작성 2026-12-01T09:03:01.667591+09:00, 데이터 최종 확인 2026-12-01T09:03:01.449847+09:00, 한국 장중.
 - reports/2026-12-01.md · assets/data/market-dashboard-20261201-0903.json · research/evaluation/forecasts/2026-12-01-090301-same-close.json.
+- 최초 공개 2026-12-01T09:04:16.374000+09:00 · 콘텐츠 b1b2429a77b6c76f75c0ca2e952612691f41ffc6 · Amplify 810.
