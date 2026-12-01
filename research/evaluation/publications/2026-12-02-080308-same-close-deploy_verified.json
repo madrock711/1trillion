@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "forecastId": "2026-12-02-080308-same-close",
+  "contentHash": "c1a69d57fe5a14fd1694b44c681c1f0b91440c81d1ab66d40385b73df7ae8343",
+  "commitSha": "a2ea7cd4373a434c02953d3a338b2e19e9ad3197",
+  "eventType": "deploy_verified",
+  "occurredAt": "2026-12-02T08:04:33.822684+09:00",
+  "publicUrl": "https://www.hpmplab.com/articles/market-2026-12-02.html",
+  "availabilityStatus": "available"
+}
