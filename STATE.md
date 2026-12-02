@@ -4,3 +4,4 @@
 - 4일 미 상원 AI 칩 수출통제 청문회와 미국 고용 발표.
 - 작성 2026-12-03T08:00:31.283021+09:00, 데이터 최종 확인 2026-12-03T08:00:31.130578+09:00, 한국 장전.
 - reports/2026-12-03.md · assets/data/market-dashboard-20261203-0800.json · research/evaluation/forecasts/2026-12-03-080031-same-close.json.
+- 최초 공개 2026-12-03T08:02:52.615000+09:00 · 콘텐츠 3de670c080ca36d0a8e87ed4c580e16fd4406a53 · Amplify 815.
