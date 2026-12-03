@@ -4,6 +4,8 @@ on:
   schedule:
     # 16:45 KST, after both standard and 16:30 KRX sessions.
     - cron: "45 7 * * 1-5"
+    # 06:25 KST on weekdays, before the next opening and minute-feed rollover.
+    - cron: "25 21 * * 0-4"
   workflow_dispatch:
 
 permissions:
