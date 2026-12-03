@@ -1706,6 +1706,9 @@
             return Boolean(date) && values.indexOf(date) === index;
         }).sort();
         if (!normalizedDates.length) return Promise.resolve([]);
+        var archiveIndex = settings.archiveIndexUrl
+            ? fetchKospiIntradayArchiveIndex(fetchImpl, settings.archiveIndexUrl, settings).catch(function () { return []; })
+            : Promise.resolve([]);
         var results = new Array(normalizedDates.length);
         var nextIndex = 0;
         var workerCount = Math.max(1, Math.min(normalizedDates.length, Number(settings.concurrencyLimit) || 4));
@@ -1713,7 +1716,15 @@
             var index = nextIndex;
             nextIndex += 1;
             if (index >= normalizedDates.length) return Promise.resolve();
-            return fetchKospiMinutePriceDay(fetchImpl, baseUrl, normalizedDates[index], settings).then(function (day) {
+            var date = normalizedDates[index];
+            function fetchRemoteDay() {
+                return fetchKospiMinutePriceDay(fetchImpl, baseUrl, date, settings);
+            }
+            return archiveIndex.then(function (entries) {
+                if (!entries.some(function (entry) { return entry.date === date; })) return fetchRemoteDay();
+                return fetchKospiIntradayArchiveDay(settings.archiveIndexUrl, date, fetchImpl,
+                    Object.assign({}, settings, { indexRows: entries })).catch(fetchRemoteDay);
+            }).then(function (day) {
                 results[index] = day;
             }).catch(function () {
                 // Naver keeps only a limited intraday history. A missing older

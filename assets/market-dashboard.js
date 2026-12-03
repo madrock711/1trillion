@@ -2109,7 +2109,11 @@
                 window.fetch.bind(window),
                 new URL(liveMarketSource, window.location.href).href,
                 dates,
-                { concurrencyLimit: 4, forceRefresh: forceRefresh }
+                {
+                    concurrencyLimit: 4,
+                    forceRefresh: forceRefresh,
+                    archiveIndexUrl: kospiIntradaySource ? new URL(kospiIntradaySource, window.location.href).href : ''
+                }
             ),
             Promise.all(kodexRequests)
         ]).then(function (parts) {
