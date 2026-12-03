@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "sessionDate": "2026-12-03",
+  "bizdate": "20261203",
+  "fetchedAt": "2026-12-04T07:55:39.376981+09:00",
+  "marketStatus": "CLOSE",
+  "kospi": {
+    "open": 5355.54,
+    "high": 5548.02,
+    "low": 5351.82,
+    "close": 5518.27,
+    "source": "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=50&page=1",
+    "rawHash": "9fad68b63956da4d52e9f8e03b94fa10ec3aeb73f544be48504d16ca2561ee9e",
+    "asOf": "2026-12-03T15:30:00+09:00"
+  },
+  "closeSnapshot": null,
+  "closeSnapshotMissingReason": "15:30 동시 수급 스냅샷 미확인",
+  "flowTrajectoryMissingEvidence": {
+    "sourceStatus": "incomplete",
+    "source": "https://m.stock.naver.com/api/index/KOSPI/integration",
+    "asOf": "2026-12-03T15:30:00+09:00",
+    "fetchedAt": "2026-12-04T07:55:39.376981+09:00",
+    "rawHash": "c6e242b04eb0dcfa7424368e949e5ff4fbf11a5cb808d9e756c7b27719f63674",
+    "missingReason": "15:30 동시 수급 스냅샷 미확인"
+  }
+}
