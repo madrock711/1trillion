@@ -1,0 +1,131 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/BZ=F?range=5d&interval=1d&includePrePost=true",
+  "requestedAt": "2026-12-07T07:59:26.917315+09:00",
+  "httpStatus": 200,
+  "rawHash": "31891d97827b45b904b9cd1fcdf929d4c5cf72095575eafda42963e44ab94b3d",
+  "data": {
+    "chart": {
+      "result": [
+        {
+          "meta": {
+            "currency": "USD",
+            "symbol": "BZ=F",
+            "exchangeName": "NYM",
+            "fullExchangeName": "NY Mercantile",
+            "instrumentType": "FUTURE",
+            "firstTradeDate": 1185768000,
+            "regularMarketTime": 1796421570,
+            "hasPrePostMarketData": false,
+            "gmtoffset": -18000,
+            "timezone": "EST",
+            "exchangeTimezoneName": "America/New_York",
+            "regularMarketPrice": 91.63,
+            "regularMarketChangePercent": -1.41,
+            "fulldayPrice": 91.63,
+            "fulldayChange": -1.31,
+            "fulldayChangePercent": -1.41,
+            "fiftyTwoWeekHigh": 126.1,
+            "fiftyTwoWeekLow": 58.72,
+            "regularMarketDayHigh": 93.13,
+            "regularMarketDayLow": 90.0,
+            "regularMarketVolume": 21005,
+            "longName": "Brent Crude Oil Last Day Financial Futures",
+            "shortName": "Brent Crude Oil Last Day Financ",
+            "chartPreviousClose": 94.79,
+            "priceHint": 2,
+            "currentTradingPeriod": {
+              "pre": {
+                "timezone": "EST",
+                "start": 1796533200,
+                "end": 1796533200,
+                "gmtoffset": -18000
+              },
+              "regular": {
+                "timezone": "EST",
+                "start": 1796533200,
+                "end": 1796619540,
+                "gmtoffset": -18000
+              },
+              "post": {
+                "timezone": "EST",
+                "start": 1796619540,
+                "end": 1796619540,
+                "gmtoffset": -18000
+              }
+            },
+            "dataGranularity": "1d",
+            "range": "5d",
+            "validRanges": [
+              "1d",
+              "5d",
+              "1mo",
+              "3mo",
+              "6mo",
+              "1y",
+              "2y",
+              "5y",
+              "10y",
+              "ytd",
+              "max"
+            ]
+          },
+          "timestamp": [
+            1796101200,
+            1796187600,
+            1796274000,
+            1796360400
+          ],
+          "indicators": {
+            "quote": [
+              {
+                "low": [
+                  90.4000015258789,
+                  94.44999694824219,
+                  92.69999694824219,
+                  90.0
+                ],
+                "high": [
+                  95.31999969482422,
+                  96.55000305175781,
+                  95.9000015258789,
+                  93.12999725341797
+                ],
+                "open": [
+                  90.48999786376953,
+                  94.66000366210938,
+                  95.80000305175781,
+                  92.87999725341797
+                ],
+                "volume": [
+                  26281,
+                  24274,
+                  17064,
+                  21005
+                ],
+                "close": [
+                  94.79000091552734,
+                  95.33000183105469,
+                  92.94000244140625,
+                  91.62999725341797
+                ]
+              }
+            ],
+            "adjclose": [
+              {
+                "adjclose": [
+                  94.79000091552734,
+                  95.33000183105469,
+                  92.94000244140625,
+                  91.62999725341797
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "error": null
+    }
+  },
+  "status": "collected",
+  "fetchedAt": "2026-12-07T07:59:27.252683+09:00"
+}

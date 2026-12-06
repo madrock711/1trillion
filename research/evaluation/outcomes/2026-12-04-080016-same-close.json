@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "forecastId": "2026-12-04-080016-same-close",
+  "actualRef": "2026-12-04",
+  "recordedAt": "2026-12-07T08:02:10.660877+09:00",
+  "realizedScenario": "bear",
+  "errorCodes": [],
+  "triggerResults": [
+    {
+      "id": "bull-price",
+      "status": "unavailable",
+      "reason": "15:20 개별 관측 원천 미확인"
+    },
+    {
+      "id": "bull-foreign",
+      "status": "unavailable",
+      "reason": "15:20 개별 관측 원천 미확인"
+    },
+    {
+      "id": "bull-program",
+      "status": "unavailable",
+      "reason": "15:20 개별 관측 원천 미확인"
+    },
+    {
+      "id": "base-floor",
+      "status": "unavailable",
+      "reason": "15:20 개별 관측 원천 미확인"
+    },
+    {
+      "id": "base-cap",
+      "status": "unavailable",
+      "reason": "15:20 개별 관측 원천 미확인"
+    },
+    {
+      "id": "base-foreign",
+      "status": "unavailable",
+      "reason": "15:20 개별 관측 원천 미확인"
+    },
+    {
+      "id": "bear-price",
+      "status": "unavailable",
+      "reason": "15:20 개별 관측 원천 미확인"
+    },
+    {
+      "id": "bear-foreign",
+      "status": "unavailable",
+      "reason": "15:20 개별 관측 원천 미확인"
+    },
+    {
+      "id": "bear-program",
+      "status": "unavailable",
+      "reason": "15:20 개별 관측 원천 미확인"
+    }
+  ],
+  "driverAssessment": [
+    {
+      "id": "us-chips",
+      "status": "unverifiable"
+    },
+    {
+      "id": "kr-flow",
+      "status": "unverifiable"
+    },
+    {
+      "id": "fx-rates",
+      "status": "unverifiable"
+    }
+  ],
+  "hypothesisTests": []
+}
