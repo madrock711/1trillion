@@ -1,0 +1,84 @@
+{
+  "url": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW",
+  "requestedAt": "2026-12-08T08:02:42.610601+09:00",
+  "httpStatus": 200,
+  "rawHash": "dbe9d85dee11c6be2eaf608c3f651a41f5f4c82112ffa0276e10bc209167290e",
+  "data": {
+    "exchangeInfo": {
+      "stockExchangeType": {
+        "code": "HANA",
+        "zoneId": "Asia/Seoul",
+        "nationType": "KOR",
+        "delayTime": 0,
+        "startTime": "",
+        "endTime": "",
+        "closePriceSendTime": "",
+        "nameKor": "하나은행",
+        "nameEng": "Hana Bank",
+        "name": "HANA",
+        "nationName": "대한민국",
+        "stockType": "domestic",
+        "nationCode": "KOR"
+      },
+      "categoryType": "exchange",
+      "reutersCode": "FX_USDKRW",
+      "symbolCode": "USD",
+      "exchangeCode": "USD",
+      "name": "미국 USD",
+      "fullName": null,
+      "description": "하나은행 고시회차",
+      "localTradedAt": "2026-12-08T06:33:48+09:00",
+      "closePrice": "1,313.00",
+      "fluctuations": "-8.00",
+      "fluctuationsRatio": "-0.61",
+      "fluctuationsType": {
+        "code": "5",
+        "text": "하락",
+        "name": "FALLING"
+      },
+      "marketStatus": "OPEN",
+      "priceDataType": "NOTICE_ROUND",
+      "endUrl": "https://m.stock.naver.com/marketindex/exchange/FX_USDKRW",
+      "newPcUrl": "https://stock.naver.com/marketindex/exchange/FX_USDKRW",
+      "unit": "KRW",
+      "degreeCount": 1351,
+      "imageCharts": {
+        "areaYear": "https://financial-vn.pstatic.net/chart/mobile/marketindex/year/FX_USDKRW_end.png",
+        "areaYearThree": "https://financial-vn.pstatic.net/chart/mobile/marketindex/year3/FX_USDKRW_end.png",
+        "areaMonth": "https://financial-vn.pstatic.net/chart/mobile/marketindex/month/FX_USDKRW_end.png",
+        "areaYearFive": "https://financial-vn.pstatic.net/chart/mobile/marketindex/year5/FX_USDKRW_end.png",
+        "areaMonthThree": "https://financial-vn.pstatic.net/chart/mobile/marketindex/month3/FX_USDKRW_end.png",
+        "areaYearTen": "https://financial-vn.pstatic.net/chart/mobile/marketindex/year10/FX_USDKRW_end.png"
+      },
+      "imageChartUrlInfo": {
+        "line": {
+          "month": "https://financial-vn.pstatic.net/chart/mobile/marketindex/month/FX_USDKRW_end.png",
+          "month3": "https://financial-vn.pstatic.net/chart/mobile/marketindex/month3/FX_USDKRW_end.png",
+          "year": "https://financial-vn.pstatic.net/chart/mobile/marketindex/year/FX_USDKRW_end.png",
+          "year3": "https://financial-vn.pstatic.net/chart/mobile/marketindex/year3/FX_USDKRW_end.png",
+          "year5": "https://financial-vn.pstatic.net/chart/mobile/marketindex/year5/FX_USDKRW_end.png",
+          "year10": "https://financial-vn.pstatic.net/chart/mobile/marketindex/year10/FX_USDKRW_end.png"
+        }
+      },
+      "scriptChartTypes": [
+        "day",
+        "areaMonth",
+        "areaMonthThree",
+        "areaYear",
+        "areaYearThree",
+        "areaYearFive",
+        "areaYearTen"
+      ],
+      "calcPrice": "1313.0"
+    },
+    "marketIndexCdList": [
+      "FX_USDKRW",
+      "FX_USDKRW_SHB"
+    ],
+    "nationTypeCode": "USA",
+    "itemLogoUrl": "https://ssl.pstatic.net/imgstock/fn/real/logo/index/MarketIndexExchange.svg",
+    "itemLogoPngUrl": "https://ssl.pstatic.net/imgstock/fn/real/logo/png/index/MarketIndexExchange.png"
+  },
+  "status": "collected",
+  "fetchedAt": "2026-12-08T08:02:42.640022+09:00"
+}
