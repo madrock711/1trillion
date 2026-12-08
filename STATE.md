@@ -4,3 +4,4 @@
 - 12/10 새벽 FOMC 결과, 오전 브로드컴 실적 설명회.
 - 작성 2026-12-09T08:00:07.830880+09:00, 데이터 최종 확인 2026-12-09T08:00:07.639758+09:00, 한국 장전.
 - reports/2026-12-09.md · assets/data/market-dashboard-20261209-0800.json · research/evaluation/forecasts/2026-12-09-080007-same-close.json.
+- 최초 공개 2026-12-09T08:01:31.644000+09:00 · 콘텐츠 2c63314f9ba0bf76ebd0b0e0872bfbb896afb840 · Amplify 829.
