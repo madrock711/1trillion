@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "headline": "코스피 2% 반등 뒤, 외국인 1조 매도의 여진",
+  "summary": "코스피는 장중 저점에서 220포인트 넘게 올라 마감했습니다. 뉴욕에선 기술주와 반도체주의 방향이 갈렸습니다. 오늘은 코스피 5,300선과 외국인 매매를 함께 봅니다.",
+  "markets": [
+    {
+      "id": "KOSPI",
+      "label": "KOSPI",
+      "symbol": "K",
+      "flows": [
+        {
+          "label": "외국인",
+          "value": -10050,
+          "unit": "억원",
+          "asOfLabel": "12/8 마감 보도 집계"
+        },
+        {
+          "label": "기관",
+          "value": 3072,
+          "unit": "억원",
+          "asOfLabel": "12/8 마감 보도 집계"
+        },
+        {
+          "label": "개인",
+          "value": -2166,
+          "unit": "억원",
+          "asOfLabel": "12/8 마감 보도 집계"
+        }
+      ]
+    },
+    {
+      "id": "KOSDAQ",
+      "label": "KOSDAQ",
+      "symbol": "Q",
+      "flows": [],
+      "stateLabel": "전일 종가",
+      "value": 729.53,
+      "changePercent": 3.15,
+      "asOfLabel": "12/8 정규장",
+      "previousClose": 707.27,
+      "open": 695.84,
+      "high": 729.55,
+      "low": 690.22,
+      "asOf": "2026-12-08T15:30:00+09:00"
+    }
+  ],
+  "stance": {
+    "label": "5,300선과 외국인 매매 확인",
+    "note": "외국인 현물과 프로그램 매매 방향을 함께 봅니다.",
+    "attack": 15,
+    "wait": 55,
+    "defense": 30
+  },
+  "checkpoints": [],
+  "changes": [
+    {
+      "label": "코스피 종가",
+      "before": "5,223.94",
+      "after": "5,328.41",
+      "meaning": "+2.00%"
+    },
+    {
+      "label": "KODEX 레버리지 종가",
+      "before": "56,065원",
+      "after": "58,190원",
+      "meaning": "+3.79%"
+    }
+  ],
+  "factors": [
+    {
+      "label": "미국 반도체",
+      "metric": "SOXX −0.69%",
+      "detail": "12월 8일 미국 정규장",
+      "tone": "negative"
+    },
+    {
+      "label": "외국인 현물",
+      "metric": "−10,050억원",
+      "detail": "12월 8일 마감 보도 집계",
+      "tone": "negative"
+    },
+    {
+      "label": "미 국채 금리차",
+      "metric": "+0.18%p",
+      "detail": "12월 8일 10년물과 2년물 금리차",
+      "tone": "neutral"
+    }
+  ],
+  "flows": {
+    "program": {
+      "arbitrage": -284,
+      "nonArbitrage": -1223,
+      "total": -1507,
+      "unit": "억원",
+      "asOfLabel": "12/8 마감 보도 집계"
+    },
+    "kospi200FuturesForeign": -2990,
+    "futuresUnit": "계약",
+    "futuresAsOfLabel": "12/8 마감 보도 집계"
+  },
+  "memory": [
+    {
+      "label": "DDR4 현물",
+      "value": "일부 품목 반등",
+      "change": "12/4 트렌드포스"
+    },
+    {
+      "label": "512Gb TLC 낸드 웨이퍼",
+      "value": "주간 −8.18%",
+      "change": "12/2 트렌드포스"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "open",
+      "label": "09:30 코스피 5,300선과 외국인 현물"
+    },
+    {
+      "id": "fx",
+      "label": "달러/원과 삼성전자·SK하이닉스 동반 흐름"
+    },
+    {
+      "id": "late",
+      "label": "14:00 프로그램 수급과 상승 종목 수"
+    }
+  ],
+  "sources": [
+    {
+      "label": "코스피 일봉",
+      "href": "https://m.stock.naver.com/domestic/index/KOSPI/price"
+    },
+    {
+      "label": "12월 8일 마감 수급",
+      "href": "https://havilahresearch.com/research/articles/kr-market-wrap-2026-12-08/"
+    },
+    {
+      "label": "뉴욕 증시 마감",
+      "href": "https://apnews.com/article/6070d27fec8b7d8d78c399395771e57e"
+    },
+    {
+      "label": "미국 반도체 시세",
+      "href": "https://finance.yahoo.com/quote/SOXX/history/"
+    },
+    {
+      "label": "코어위브 자금 조달 발표",
+      "href": "https://coreweave.com/news/coreweave-advances-financing-strategy-to-fund-existing-backlog-through-2027"
+    },
+    {
+      "label": "트렌드포스 메모리 현물",
+      "href": "https://www.trendforce.com/presscenter"
+    },
+    {
+      "label": "연준 일정",
+      "href": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "label": "브로드컴 실적 일정",
+      "href": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026"
+    },
+    {
+      "label": "미 국채 10년·2년 금리차",
+      "href": "https://fred.stlouisfed.org/series/T10Y2Y"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bull",
+      "label": "강세 · 15%",
+      "range": "KOSPI 5,370~5,485",
+      "summary": "외국인과 프로그램이 함께 순매수합니다.",
+      "invalidation": "가격 또는 수급이 아래 조건을 벗어납니다.",
+      "conditions": [
+        "코스피 5,370 상회",
+        "외국인 현물 순매수",
+        "프로그램 순매수"
+      ]
+    },
+    {
+      "id": "base",
+      "label": "기본 · 55%",
+      "range": "KOSPI 5,250~5,370",
+      "summary": "5,250선을 지키고 외국인 순매도가 8,000억 원 이내에 머뭅니다.",
+      "invalidation": "가격 또는 수급이 아래 조건을 벗어납니다.",
+      "conditions": [
+        "코스피 5,250 이상",
+        "코스피 5,370 이하",
+        "외국인 현물 순매도 8,000억원 이내"
+      ]
+    },
+    {
+      "id": "bear",
+      "label": "약세 · 30%",
+      "range": "KOSPI 5,100~5,250",
+      "summary": "외국인과 프로그램이 함께 순매도합니다.",
+      "invalidation": "가격 또는 수급이 아래 조건을 벗어납니다.",
+      "conditions": [
+        "코스피 5,250 하회",
+        "외국인 현물 순매도",
+        "프로그램 순매도"
+      ]
+    }
+  ],
+  "technical": {
+    "note": "12월 8일 정규장 가격과 12월 9일 기준선",
+    "instruments": [
+      {
+        "id": "KOSPI",
+        "label": "KOSPI",
+        "unit": "pt",
+        "points": [],
+        "levels": [
+          {
+            "label": "1차 지지",
+            "value": 5250
+          },
+          {
+            "label": "반등 기준",
+            "value": 5328.41
+          },
+          {
+            "label": "저항",
+            "value": 5370
+          }
+        ],
+        "interpretation": "전일 거래 범위와 종가를 기준으로 수급을 확인합니다.",
+        "asOf": "2026-12-08T15:30:00+09:00",
+        "asOfLabel": "12/8 정규장"
+      },
+      {
+        "id": "KODEX",
+        "label": "KODEX 레버리지",
+        "unit": "원",
+        "points": [],
+        "levels": [
+          {
+            "label": "1차 지지",
+            "value": 53380
+          },
+          {
+            "label": "반등 기준",
+            "value": 53955
+          },
+          {
+            "label": "저항",
+            "value": 58190
+          }
+        ],
+        "interpretation": "전일 거래 범위와 종가를 기준으로 수급을 확인합니다.",
+        "asOf": "2026-12-08T15:30:00+09:00",
+        "asOfLabel": "12/8 정규장"
+      }
+    ]
+  },
+  "strategyLevels": [
+    {
+      "asset": "KOSPI",
+      "support": "5,250",
+      "pivot": "5,328.41",
+      "resistance": "5,370"
+    },
+    {
+      "asset": "KODEX 레버리지",
+      "support": "53,380",
+      "pivot": "53,955",
+      "resistance": "58,190"
+    }
+  ],
+  "events": [
+    {
+      "time": "12/10 04:00 KST",
+      "name": "FOMC 금리 결정",
+      "path": "미 국채금리와 달러"
+    },
+    {
+      "time": "12/10 07:00 KST",
+      "name": "브로드컴 실적 설명회",
+      "path": "AI 가속기와 네트워크 수요 전망"
+    }
+  ]
+}

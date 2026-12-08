@@ -1,0 +1,138 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/AMD?range=5d&interval=1d&includePrePost=true",
+  "requestedAt": "2026-12-09T07:56:47.666156+09:00",
+  "httpStatus": 200,
+  "rawHash": "5a12ccacc171da03e7acec9b6466b766ff5b803bd11d885c8130c40f80558515",
+  "data": {
+    "chart": {
+      "result": [
+        {
+          "meta": {
+            "currency": "USD",
+            "symbol": "AMD",
+            "exchangeName": "NMS",
+            "fullExchangeName": "NasdaqGS",
+            "instrumentType": "EQUITY",
+            "firstTradeDate": 322151400,
+            "regularMarketTime": 1796763601,
+            "hasPrePostMarketData": true,
+            "gmtoffset": -18000,
+            "timezone": "EST",
+            "exchangeTimezoneName": "America/New_York",
+            "regularMarketPrice": 418.96,
+            "regularMarketChangePercent": -2.27,
+            "fulldayPrice": 418.41,
+            "fulldayChange": -10.28,
+            "fulldayChangePercent": -2.398,
+            "fiftyTwoWeekHigh": 658.52,
+            "fiftyTwoWeekLow": 188.22,
+            "regularMarketDayHigh": 433.59,
+            "regularMarketDayLow": 414.68,
+            "regularMarketVolume": 19587355,
+            "longName": "Advanced Micro Devices, Inc.",
+            "shortName": "Advanced Micro Devices, Inc.",
+            "chartPreviousClose": 463.7,
+            "priceHint": 2,
+            "currentTradingPeriod": {
+              "pre": {
+                "timezone": "EST",
+                "start": 1796720400,
+                "end": 1796740200,
+                "gmtoffset": -18000
+              },
+              "regular": {
+                "timezone": "EST",
+                "start": 1796740200,
+                "end": 1796763600,
+                "gmtoffset": -18000
+              },
+              "post": {
+                "timezone": "EST",
+                "start": 1796763600,
+                "end": 1796778000,
+                "gmtoffset": -18000
+              }
+            },
+            "dataGranularity": "1d",
+            "range": "5d",
+            "validRanges": [
+              "1d",
+              "5d",
+              "1mo",
+              "3mo",
+              "6mo",
+              "1y",
+              "2y",
+              "5y",
+              "10y",
+              "ytd",
+              "max"
+            ]
+          },
+          "timestamp": [
+            1796221800,
+            1796308200,
+            1796394600,
+            1796653800,
+            1796740200
+          ],
+          "indicators": {
+            "quote": [
+              {
+                "high": [
+                  469.6400146484375,
+                  492.7699890136719,
+                  466.0,
+                  431.9700012207031,
+                  433.58990478515625
+                ],
+                "low": [
+                  452.0799865722656,
+                  464.7200012207031,
+                  441.3500061035156,
+                  417.7200012207031,
+                  414.67999267578125
+                ],
+                "open": [
+                  453.95001220703125,
+                  465.1300048828125,
+                  465.19000244140625,
+                  425.5199890136719,
+                  433.2449951171875
+                ],
+                "close": [
+                  457.75,
+                  490.42999267578125,
+                  451.1400146484375,
+                  428.69000244140625,
+                  418.9599914550781
+                ],
+                "volume": [
+                  23123900,
+                  28221400,
+                  34688900,
+                  22091100,
+                  19587355
+                ]
+              }
+            ],
+            "adjclose": [
+              {
+                "adjclose": [
+                  457.75,
+                  490.42999267578125,
+                  451.1400146484375,
+                  428.69000244140625,
+                  418.9599914550781
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "error": null
+    }
+  },
+  "status": "collected",
+  "fetchedAt": "2026-12-09T07:56:47.987513+09:00"
+}

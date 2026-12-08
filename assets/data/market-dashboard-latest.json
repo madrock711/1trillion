@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "headline": "마이크론 6.7% 하락, 코스피는 전일 저점이 첫 고비",
-  "summary": "뉴욕 반도체주가 서울장 마감 뒤 다시 밀렸습니다. 코스피는 전일 저점 5,128선에서 외국인 매도가 잦아드는지에 따라 반등 폭이 갈릴 전망입니다.",
+  "headline": "코스피 2% 반등 뒤, 외국인 1조 매도의 여진",
+  "summary": "코스피는 장중 저점에서 220포인트 넘게 올라 마감했습니다. 뉴욕에선 기술주와 반도체주의 방향이 갈렸습니다. 오늘은 코스피 5,300선과 외국인 매매를 함께 봅니다.",
   "markets": [
     {
       "id": "KOSPI",
@@ -10,31 +10,31 @@
       "flows": [
         {
           "label": "외국인",
-          "value": -5863,
+          "value": -10050,
           "unit": "억원",
-          "asOfLabel": "12/7 마감 보도 집계"
+          "asOfLabel": "12/8 마감 보도 집계"
         },
         {
           "label": "기관",
-          "value": -3040,
+          "value": 3072,
           "unit": "억원",
-          "asOfLabel": "12/7 마감 보도 집계"
+          "asOfLabel": "12/8 마감 보도 집계"
         },
         {
           "label": "개인",
-          "value": -14,
+          "value": -2166,
           "unit": "억원",
-          "asOfLabel": "12/7 마감 보도 집계"
+          "asOfLabel": "12/8 마감 보도 집계"
         }
       ],
-      "value": 5223.94,
-      "changePercent": -0.34,
-      "previousClose": 5241.549999999999,
-      "open": 5341.38,
-      "high": 5341.44,
-      "low": 5128.12,
-      "asOf": "2026-12-07T15:30:00+09:00",
-      "asOfLabel": "2026-12-07T15:30:00+09:00",
+      "value": 5328.41,
+      "changePercent": 2.0,
+      "previousClose": 5223.94,
+      "open": 5113.64,
+      "high": 5328.41,
+      "low": 5105.98,
+      "asOf": "2026-12-08T15:30:00+09:00",
+      "asOfLabel": "2026-12-08T15:30:00+09:00",
       "stateLabel": "전일 종가"
     },
     {
@@ -43,22 +43,22 @@
       "symbol": "Q",
       "flows": [],
       "stateLabel": "전일 종가",
-      "value": 707.27,
-      "changePercent": -0.58,
-      "asOfLabel": "12/7 정규장",
-      "previousClose": 711.39,
-      "open": 723.38,
-      "high": 728.71,
-      "low": 699.57,
-      "asOf": "2026-12-07T15:30:00+09:00"
+      "value": 729.53,
+      "changePercent": 3.15,
+      "asOfLabel": "12/8 정규장",
+      "previousClose": 707.27,
+      "open": 695.84,
+      "high": 729.55,
+      "low": 690.22,
+      "asOf": "2026-12-08T15:30:00+09:00"
     }
   ],
   "stance": {
-    "label": "전일 저점과 외국인 매도 확인",
+    "label": "5,300선과 외국인 매매 확인",
     "note": "외국인 현물과 프로그램 매매 방향을 함께 봅니다.",
     "attack": 15,
-    "wait": 50,
-    "defense": 35
+    "wait": 55,
+    "defense": 30
   },
   "checkpoints": [
     {
@@ -69,32 +69,32 @@
     },
     {
       "label": "USD/KRW 하나은행 고시",
-      "value": "1,313.00원",
-      "detail": "2026-12-08T06:33:48+09:00",
+      "value": "1,319.50원",
+      "detail": "2026-12-09T07:53:09+09:00",
       "tone": "neutral"
     },
     {
       "label": "NQF 최근 거래",
-      "value": "26,503.50",
-      "detail": "2026-12-08T06:59:59+09:00",
+      "value": "26,685.25",
+      "detail": "2026-12-09T06:59:59+09:00",
       "tone": "neutral"
     },
     {
       "label": "ESF 최근 거래",
-      "value": "7,230.75",
-      "detail": "2026-12-08T06:59:59+09:00",
+      "value": "7,251.25",
+      "detail": "2026-12-09T06:59:59+09:00",
       "tone": "neutral"
     },
     {
       "label": "BZF 최근 거래",
-      "value": "89.44",
-      "detail": "2026-12-08T06:59:30+09:00",
+      "value": "90.72",
+      "detail": "2026-12-09T06:59:30+09:00",
       "tone": "neutral"
     },
     {
       "label": "CLF 최근 거래",
-      "value": "81.23",
-      "detail": "2026-12-08T06:59:59+09:00",
+      "value": "82.28",
+      "detail": "2026-12-09T06:59:59+09:00",
       "tone": "neutral"
     },
     {
@@ -119,54 +119,54 @@
   "changes": [
     {
       "label": "코스피 종가",
-      "before": "5,241.55",
-      "after": "5,223.94",
-      "meaning": "−0.34%"
+      "before": "5,223.94",
+      "after": "5,328.41",
+      "meaning": "+2.00%"
     },
     {
       "label": "KODEX 레버리지 종가",
-      "before": "56,890원",
-      "after": "56,065원",
-      "meaning": "−1.45%"
+      "before": "56,065원",
+      "after": "58,190원",
+      "meaning": "+3.79%"
     }
   ],
   "factors": [
     {
       "label": "미국 반도체",
-      "metric": "SOXX −4.17%",
-      "detail": "12월 7일 미국 정규장",
+      "metric": "SOXX −0.69%",
+      "detail": "12월 8일 미국 정규장",
       "tone": "negative"
     },
     {
       "label": "외국인 현물",
-      "metric": "−5,863억원",
-      "detail": "12월 7일 마감 보도 집계",
+      "metric": "−10,050억원",
+      "detail": "12월 8일 마감 보도 집계",
       "tone": "negative"
     },
     {
       "label": "미 국채 금리차",
-      "metric": "+0.22%p",
-      "detail": "12월 7일 10년물과 2년물 금리차",
+      "metric": "+0.18%p",
+      "detail": "12월 8일 10년물과 2년물 금리차",
       "tone": "neutral"
     }
   ],
   "flows": {
     "program": {
-      "arbitrage": -689,
-      "nonArbitrage": -2435,
-      "total": -3123,
+      "arbitrage": -284,
+      "nonArbitrage": -1223,
+      "total": -1507,
       "unit": "억원",
-      "asOfLabel": "12/7 마감 보도 집계 · 억원 반올림"
+      "asOfLabel": "12/8 마감 보도 집계"
     },
-    "kospi200FuturesForeign": null,
-    "futuresUnit": "억원",
-    "futuresAsOfLabel": "확정값 미확인"
+    "kospi200FuturesForeign": -2990,
+    "futuresUnit": "계약",
+    "futuresAsOfLabel": "12/8 마감 보도 집계"
   },
   "memory": [
     {
-      "label": "주류 DDR4 현물",
-      "value": "주간 −2.66%",
-      "change": "12/2 트렌드포스"
+      "label": "DDR4 현물",
+      "value": "일부 품목 반등",
+      "change": "12/4 트렌드포스"
     },
     {
       "label": "512Gb TLC 낸드 웨이퍼",
@@ -177,7 +177,7 @@
   "checklist": [
     {
       "id": "open",
-      "label": "09:30 코스피 5,125선과 외국인 현물"
+      "label": "09:30 코스피 5,300선과 외국인 현물"
     },
     {
       "id": "fx",
@@ -194,28 +194,28 @@
       "href": "https://m.stock.naver.com/domestic/index/KOSPI/price"
     },
     {
-      "label": "12월 7일 마감 수급",
-      "href": "https://havilahresearch.com/research/articles/kr-market-wrap-2026-12-07/"
+      "label": "12월 8일 마감 수급",
+      "href": "https://havilahresearch.com/research/articles/kr-market-wrap-2026-12-08/"
     },
     {
-      "label": "미국 시장 마감",
-      "href": "https://apnews.com/article/795ecad8f6e3515f40aa5e31b46a5fb4"
+      "label": "뉴욕 증시 마감",
+      "href": "https://apnews.com/article/6070d27fec8b7d8d78c399395771e57e"
     },
     {
       "label": "미국 반도체 시세",
       "href": "https://finance.yahoo.com/quote/SOXX/history/"
     },
     {
-      "label": "엔비디아 관련 미 상원 서한",
-      "href": "https://www.finance.senate.gov/wp-content/uploads/2026/12/12.02.2026-Wyden-and-Warren-Letter-to-Nvidia-on-Accounting-Tax-Reporting-Practices.pdf"
+      "label": "코어위브 자금 조달 발표",
+      "href": "https://coreweave.com/news/coreweave-advances-financing-strategy-to-fund-existing-backlog-through-2027"
     },
     {
       "label": "트렌드포스 메모리 현물",
-      "href": "https://www.trendforce.com/news/2026/12/02/insights-memory-spot-price-update-512gb-tlc-wafer-spot-prices-fall-8-18-on-weak-nand-demand-outlook-for-the-coming-quarter/"
+      "href": "https://www.trendforce.com/presscenter"
     },
     {
       "label": "연준 일정",
-      "href": "https://www.federalreserve.gov/newsevents/2026-December.htm"
+      "href": "https://www.federalreserve.gov/newsevents/2026-december.htm"
     },
     {
       "label": "브로드컴 실적 일정",
@@ -238,42 +238,42 @@
     {
       "id": "bull",
       "label": "강세 · 15%",
-      "range": "KOSPI 5,260~5,375",
+      "range": "KOSPI 5,370~5,485",
       "summary": "외국인과 프로그램이 함께 순매수합니다.",
       "invalidation": "가격 또는 수급이 아래 조건을 벗어납니다.",
       "conditions": [
-        "코스피 5,260 상회",
+        "코스피 5,370 상회",
         "외국인 현물 순매수",
         "프로그램 순매수"
       ]
     },
     {
       "id": "base",
-      "label": "기본 · 50%",
-      "range": "KOSPI 5,125~5,260",
-      "summary": "5,125선을 지키고 외국인 매도가 6,000억원 이내로 줄어듭니다.",
+      "label": "기본 · 55%",
+      "range": "KOSPI 5,250~5,370",
+      "summary": "5,250선을 지키고 외국인 순매도가 8,000억 원 이내에 머뭅니다.",
       "invalidation": "가격 또는 수급이 아래 조건을 벗어납니다.",
       "conditions": [
-        "코스피 5,125 이상",
-        "코스피 5,260 이하",
-        "외국인 현물 순매도 6,000억원 이내"
+        "코스피 5,250 이상",
+        "코스피 5,370 이하",
+        "외국인 현물 순매도 8,000억원 이내"
       ]
     },
     {
       "id": "bear",
-      "label": "약세 · 35%",
-      "range": "KOSPI 4,975~5,125",
+      "label": "약세 · 30%",
+      "range": "KOSPI 5,100~5,250",
       "summary": "외국인과 프로그램이 함께 순매도합니다.",
       "invalidation": "가격 또는 수급이 아래 조건을 벗어납니다.",
       "conditions": [
-        "코스피 5,125 하회",
+        "코스피 5,250 하회",
         "외국인 현물 순매도",
         "프로그램 순매도"
       ]
     }
   ],
   "technical": {
-    "note": "12월 7일 정규장 가격과 12월 8일 기준선",
+    "note": "12월 8일 정규장 가격과 12월 9일 기준선",
     "instruments": [
       {
         "id": "KOSPI",
@@ -282,37 +282,37 @@
         "points": [
           {
             "label": "시가",
-            "value": 5341.38
+            "value": 5113.64
           },
           {
             "label": "고가",
-            "value": 5341.44
+            "value": 5328.41
           },
           {
             "label": "저가",
-            "value": 5128.12
+            "value": 5105.98
           },
           {
             "label": "종가",
-            "value": 5223.94
+            "value": 5328.41
           }
         ],
         "levels": [
           {
             "label": "1차 지지",
-            "value": 5125
+            "value": 5250
           },
           {
             "label": "반등 기준",
-            "value": 5223.94
+            "value": 5328.41
           },
           {
             "label": "저항",
-            "value": 5260
+            "value": 5370
           }
         ],
         "interpretation": "전일 거래 범위와 종가를 기준으로 수급을 확인합니다.",
-        "asOf": "2026-12-07T15:30:00+09:00",
+        "asOf": "2026-12-08T15:30:00+09:00",
         "asOfLabel": "장전 기준"
       },
       {
@@ -322,37 +322,37 @@
         "points": [
           {
             "label": "시가",
-            "value": 59240.0
+            "value": 53955.0
           },
           {
             "label": "고가",
-            "value": 59350.0
+            "value": 58190.0
           },
           {
             "label": "저가",
-            "value": 54275.0
+            "value": 53380.0
           },
           {
             "label": "종가",
-            "value": 56065.0
+            "value": 58190.0
           }
         ],
         "levels": [
           {
             "label": "1차 지지",
-            "value": 54275
+            "value": 53380
           },
           {
             "label": "반등 기준",
-            "value": 56065
+            "value": 53955
           },
           {
             "label": "저항",
-            "value": 59350
+            "value": 58190
           }
         ],
         "interpretation": "전일 거래 범위와 종가를 기준으로 수급을 확인합니다.",
-        "asOf": "2026-12-07T15:30:00+09:00",
+        "asOf": "2026-12-08T15:30:00+09:00",
         "asOfLabel": "장전 기준"
       }
     ]
@@ -360,15 +360,15 @@
   "strategyLevels": [
     {
       "asset": "KOSPI",
-      "support": "5,125",
-      "pivot": "5,223.94",
-      "resistance": "5,260"
+      "support": "5,250",
+      "pivot": "5,328.41",
+      "resistance": "5,370"
     },
     {
       "asset": "KODEX 레버리지",
-      "support": "54,275",
-      "pivot": "56,065",
-      "resistance": "59,350"
+      "support": "53,380",
+      "pivot": "53,955",
+      "resistance": "58,190"
     }
   ],
   "events": [
@@ -383,14 +383,14 @@
       "path": "AI 가속기와 네트워크 수요 전망"
     }
   ],
-  "snapshotId": "20261208-0806",
-  "generatedAt": "2026-12-08T08:06:03.030391+09:00",
-  "asOf": "2026-12-08T08:06:02.819351+09:00",
-  "asOfDisplay": "2026-12-08T08:06:02.819351+09:00",
+  "snapshotId": "20261209-0800",
+  "generatedAt": "2026-12-09T08:00:07.830880+09:00",
+  "asOf": "2026-12-09T08:00:07.639758+09:00",
+  "asOfDisplay": "2026-12-09T08:00:07.639758+09:00",
   "marketState": "한국 장전",
-  "sourceLabel": "미국 2026-12-07 정규장 · 한국 2026-12-08 장전",
+  "sourceLabel": "미국 2026-12-08 정규장 · 한국 2026-12-09 장전",
   "latestArticle": {
-    "title": "마이크론 6.7% 하락, 코스피는 전일 저점이 첫 고비",
-    "href": "market-2026-12-08.html"
+    "title": "코스피 2% 반등 뒤, 외국인 1조 매도의 여진",
+    "href": "market-2026-12-09.html"
   }
 }
