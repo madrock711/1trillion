@@ -4,3 +4,4 @@
 - 12/10 국내 선물·옵션 동시만기, 22:30 KST 미국 11월 소비자물가.
 - 작성 2026-12-10T08:10:22.171441+09:00, 데이터 최종 확인 2026-12-10T08:10:22.001950+09:00, 한국 장전.
 - reports/2026-12-10.md · assets/data/market-dashboard-20261210-0810.json · research/evaluation/forecasts/2026-12-10-081022-same-close.json.
+- 최초 공개 2026-12-10T08:12:24.472000+09:00 · 콘텐츠 27ed636f93be89c8dd99a3ab22fc70c84aa7f6fc · Amplify 832.
