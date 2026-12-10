@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "forecastId": "2026-12-11-080120-same-close",
+  "visibility": "public",
+  "reportPath": "reports/2026-12-11.md",
+  "reportSha256": "78c8e5338d8353d83b3133bd704cc0ed62510b5c549932ba0f9b2f0afab11093",
+  "issuedAt": "2026-12-11T08:01:20.370276+09:00",
+  "dataCutoffAt": "2026-12-11T08:01:20.168791+09:00",
+  "marketState": "preopen",
+  "marketRegime": "mixed",
+  "evaluationBucket": "preopen",
+  "target": {
+    "sessionDate": "2026-12-11",
+    "horizon": "session_close",
+    "instrument": "KOSPI",
+    "leadSessions": 0,
+    "previousSessionDate": "2026-12-10"
+  },
+  "reference": {
+    "price": 5351.09,
+    "asOf": "2026-12-10T15:30:00+09:00",
+    "kind": "previous_close"
+  },
+  "scenarios": {
+    "bull": {
+      "low": 5325,
+      "high": 5425,
+      "probability": 0.15
+    },
+    "base": {
+      "low": 5210,
+      "high": 5325,
+      "probability": 0.5
+    },
+    "bear": {
+      "low": 5080,
+      "high": 5210,
+      "probability": 0.35
+    }
+  },
+  "closeEnvelopeCoverage": 0.9,
+  "pathEnvelope": {
+    "low": 5020,
+    "high": 5470,
+    "coverage": 0.9
+  },
+  "drivers": [
+    {
+      "id": "us-chips",
+      "rank": 1,
+      "claim": "미국 반도체 ETF 5%대 하락과 대형 반도체주 약세",
+      "validationMetric": "SOXX·삼성전자·SK하이닉스"
+    },
+    {
+      "id": "kr-flow",
+      "rank": 2,
+      "claim": "원화 약세와 국내 외국인 현물 매도",
+      "validationMetric": "외국인 현물·프로그램"
+    },
+    {
+      "id": "fx-rates",
+      "rank": 3,
+      "claim": "연준 인상 직후 미국 11월 소비자물가 상승률 3.7%",
+      "validationMetric": "달러/원·미 국채"
+    }
+  ],
+  "scenarioTriggers": {
+    "bull": {
+      "logic": "AND",
+      "observeBy": "2026-12-11T15:20:00+09:00",
+      "conditions": [
+        {
+          "id": "bull-price",
+          "metricId": "kospi_price",
+          "operator": "gt",
+          "threshold": 5325,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,325 상회"
+        },
+        {
+          "id": "bull-foreign",
+          "metricId": "foreign_cash",
+          "operator": "gt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "외국인 현물 순매수"
+        },
+        {
+          "id": "bull-program",
+          "metricId": "program_total",
+          "operator": "gt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "프로그램 순매수"
+        }
+      ]
+    },
+    "base": {
+      "logic": "AND",
+      "observeBy": "2026-12-11T15:20:00+09:00",
+      "conditions": [
+        {
+          "id": "base-floor",
+          "metricId": "kospi_price",
+          "operator": "gte",
+          "threshold": 5210,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,210 이상"
+        },
+        {
+          "id": "base-cap",
+          "metricId": "kospi_price",
+          "operator": "lte",
+          "threshold": 5325,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,325 이하"
+        },
+        {
+          "id": "base-foreign",
+          "metricId": "foreign_cash",
+          "operator": "gte",
+          "threshold": -8000,
+          "source": "Naver Finance KOSPI",
+          "description": "외국인 현물 순매도 8,000억원 이내"
+        }
+      ]
+    },
+    "bear": {
+      "logic": "AND",
+      "observeBy": "2026-12-11T15:20:00+09:00",
+      "conditions": [
+        {
+          "id": "bear-price",
+          "metricId": "kospi_price",
+          "operator": "lt",
+          "threshold": 5210,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,210 하회"
+        },
+        {
+          "id": "bear-foreign",
+          "metricId": "foreign_cash",
+          "operator": "lt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "외국인 현물 순매도"
+        },
+        {
+          "id": "bear-program",
+          "metricId": "program_total",
+          "operator": "lt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "프로그램 순매도"
+        }
+      ]
+    }
+  },
+  "hypothesisTrials": [],
+  "posture": {
+    "attack": 10,
+    "wait": 45,
+    "defense": 45
+  },
+  "supersedes": null,
+  "contentHash": "279fd8f05bab75f156c224ba22e251706b057beac334ab291100317cad72f807"
+}
