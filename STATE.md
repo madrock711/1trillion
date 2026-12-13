@@ -4,3 +4,4 @@
 - 12/15 오라클과 미국 PPI, 12/18 마이크론 설명회(KST).
 - 작성 2026-12-14T08:07:19.882212+09:00, 데이터 최종 확인 2026-12-14T08:07:19.739502+09:00, 한국 장전.
 - reports/2026-12-14.md · assets/data/market-dashboard-20261214-0807.json · research/evaluation/forecasts/2026-12-14-080719-same-close.json.
+- 최초 공개 2026-12-14T08:08:35.950000+09:00 · 콘텐츠 ea25e0f2b47fdef4b0063a923715812dc9735b3f · Amplify 838.
