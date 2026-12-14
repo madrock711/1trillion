@@ -1,0 +1,160 @@
+{
+  "url": "https://m.stock.naver.com/api/stock/005930/price?pageSize=10&page=1",
+  "requestedAt": "2026-12-15T08:04:44.288989+09:00",
+  "httpStatus": 200,
+  "rawHash": "ce90c48f746da135a1e7726222d4890090aa6efcaed87b8937b8342b0cf92600",
+  "data": [
+    {
+      "localTradedAt": "2026-12-15",
+      "closePrice": "175,500",
+      "compareToPreviousClosePrice": "0",
+      "compareToPreviousPrice": {
+        "code": "3",
+        "text": "보합",
+        "name": "UNCHANGED"
+      },
+      "fluctuationsRatio": "0.00",
+      "openPrice": "175,500",
+      "highPrice": "175,500",
+      "lowPrice": "172,000",
+      "accumulatedTradingVolume": 292048
+    },
+    {
+      "localTradedAt": "2026-12-14",
+      "closePrice": "175,200",
+      "compareToPreviousClosePrice": "-700",
+      "compareToPreviousPrice": {
+        "code": "5",
+        "text": "하락",
+        "name": "FALLING"
+      },
+      "fluctuationsRatio": "-0.40",
+      "openPrice": "179,700",
+      "highPrice": "180,300",
+      "lowPrice": "174,800",
+      "accumulatedTradingVolume": 15354220
+    },
+    {
+      "localTradedAt": "2026-12-11",
+      "closePrice": "179,500",
+      "compareToPreviousClosePrice": "-7,400",
+      "compareToPreviousPrice": {
+        "code": "5",
+        "text": "하락",
+        "name": "FALLING"
+      },
+      "fluctuationsRatio": "-3.96",
+      "openPrice": "178,300",
+      "highPrice": "179,900",
+      "lowPrice": "175,900",
+      "accumulatedTradingVolume": 15840719
+    },
+    {
+      "localTradedAt": "2026-12-10",
+      "closePrice": "186,700",
+      "compareToPreviousClosePrice": "4,300",
+      "compareToPreviousPrice": {
+        "code": "2",
+        "text": "상승",
+        "name": "RISING"
+      },
+      "fluctuationsRatio": "2.36",
+      "openPrice": "190,000",
+      "highPrice": "191,700",
+      "lowPrice": "184,100",
+      "accumulatedTradingVolume": 25155133
+    },
+    {
+      "localTradedAt": "2026-12-09",
+      "closePrice": "182,400",
+      "compareToPreviousClosePrice": "-4,600",
+      "compareToPreviousPrice": {
+        "code": "5",
+        "text": "하락",
+        "name": "FALLING"
+      },
+      "fluctuationsRatio": "-2.46",
+      "openPrice": "182,800",
+      "highPrice": "184,200",
+      "lowPrice": "181,200",
+      "accumulatedTradingVolume": 11748076
+    },
+    {
+      "localTradedAt": "2026-12-08",
+      "closePrice": "186,200",
+      "compareToPreviousClosePrice": "700",
+      "compareToPreviousPrice": {
+        "code": "2",
+        "text": "상승",
+        "name": "RISING"
+      },
+      "fluctuationsRatio": "0.38",
+      "openPrice": "180,500",
+      "highPrice": "187,600",
+      "lowPrice": "180,300",
+      "accumulatedTradingVolume": 12428867
+    },
+    {
+      "localTradedAt": "2026-12-07",
+      "closePrice": "186,100",
+      "compareToPreviousClosePrice": "-2,700",
+      "compareToPreviousPrice": {
+        "code": "5",
+        "text": "하락",
+        "name": "FALLING"
+      },
+      "fluctuationsRatio": "-1.43",
+      "openPrice": "193,000",
+      "highPrice": "193,700",
+      "lowPrice": "183,100",
+      "accumulatedTradingVolume": 15903784
+    },
+    {
+      "localTradedAt": "2026-12-04",
+      "closePrice": "190,900",
+      "compareToPreviousClosePrice": "-10,100",
+      "compareToPreviousPrice": {
+        "code": "5",
+        "text": "하락",
+        "name": "FALLING"
+      },
+      "fluctuationsRatio": "-5.02",
+      "openPrice": "207,500",
+      "highPrice": "210,500",
+      "lowPrice": "188,400",
+      "accumulatedTradingVolume": 26210588
+    },
+    {
+      "localTradedAt": "2026-12-03",
+      "closePrice": "200,000",
+      "compareToPreviousClosePrice": "4,500",
+      "compareToPreviousPrice": {
+        "code": "2",
+        "text": "상승",
+        "name": "RISING"
+      },
+      "fluctuationsRatio": "2.30",
+      "openPrice": "195,500",
+      "highPrice": "202,000",
+      "lowPrice": "194,500",
+      "accumulatedTradingVolume": 14065306
+    },
+    {
+      "localTradedAt": "2026-12-02",
+      "closePrice": "192,000",
+      "compareToPreviousClosePrice": "-1,200",
+      "compareToPreviousPrice": {
+        "code": "5",
+        "text": "하락",
+        "name": "FALLING"
+      },
+      "fluctuationsRatio": "-0.62",
+      "openPrice": "197,300",
+      "highPrice": "202,500",
+      "lowPrice": "191,600",
+      "accumulatedTradingVolume": 16838236
+    }
+  ],
+  "status": "collected",
+  "fetchedAt": "2026-12-15T08:04:44.324638+09:00"
+}

@@ -1,0 +1,139 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/TQQQ?range=5d&interval=1d&includePrePost=true",
+  "requestedAt": "2026-12-15T08:00:53.641079+09:00",
+  "httpStatus": 200,
+  "rawHash": "8206c5d0cf6a8384eaddc10e27d4b04ad81d29f21c8e6dabcd747b87f7f3cf96",
+  "data": {
+    "chart": {
+      "result": [
+        {
+          "meta": {
+            "currency": "USD",
+            "symbol": "TQQQ",
+            "exchangeName": "NGM",
+            "isCMEFuture": false,
+            "fullExchangeName": "NasdaqGM",
+            "instrumentType": "ETF",
+            "firstTradeDate": 1265898600,
+            "regularMarketTime": 1797282000,
+            "hasPrePostMarketData": true,
+            "gmtoffset": -18000,
+            "timezone": "EST",
+            "exchangeTimezoneName": "America/New_York",
+            "regularMarketPrice": 44.06,
+            "regularMarketChangePercent": -4.051,
+            "fulldayPrice": 44.464,
+            "fulldayChange": -1.456,
+            "fulldayChangePercent": -3.172,
+            "fiftyTwoWeekHigh": 88.09,
+            "fiftyTwoWeekLow": 37.32,
+            "regularMarketDayHigh": 48.0,
+            "regularMarketDayLow": 44.04,
+            "regularMarketVolume": 93069788,
+            "longName": "ProShares UltraPro QQQ",
+            "shortName": "ProShares UltraPro QQQ",
+            "chartPreviousClose": 47.02,
+            "priceHint": 2,
+            "currentTradingPeriod": {
+              "pre": {
+                "timezone": "EST",
+                "start": 1797238800,
+                "end": 1797258600,
+                "gmtoffset": -18000
+              },
+              "regular": {
+                "timezone": "EST",
+                "start": 1797258600,
+                "end": 1797282000,
+                "gmtoffset": -18000
+              },
+              "post": {
+                "timezone": "EST",
+                "start": 1797282000,
+                "end": 1797296400,
+                "gmtoffset": -18000
+              }
+            },
+            "dataGranularity": "1d",
+            "range": "5d",
+            "validRanges": [
+              "1d",
+              "5d",
+              "1mo",
+              "3mo",
+              "6mo",
+              "1y",
+              "2y",
+              "5y",
+              "10y",
+              "ytd",
+              "max"
+            ]
+          },
+          "timestamp": [
+            1796740200,
+            1796826600,
+            1796913000,
+            1796999400,
+            1797258600
+          ],
+          "indicators": {
+            "quote": [
+              {
+                "high": [
+                  48.7599983215332,
+                  49.459999084472656,
+                  49.90999984741211,
+                  46.939998626708984,
+                  48.0
+                ],
+                "close": [
+                  48.189998626708984,
+                  49.119998931884766,
+                  44.380001068115234,
+                  45.91999816894531,
+                  44.060001373291016
+                ],
+                "low": [
+                  46.959999084472656,
+                  46.36000061035156,
+                  44.130001068115234,
+                  44.08000183105469,
+                  44.040000915527344
+                ],
+                "volume": [
+                  70981700,
+                  108643100,
+                  156840900,
+                  94993300,
+                  93069788
+                ],
+                "open": [
+                  47.459999084472656,
+                  47.52000045776367,
+                  47.5,
+                  44.5099983215332,
+                  46.15999984741211
+                ]
+              }
+            ],
+            "adjclose": [
+              {
+                "adjclose": [
+                  48.189998626708984,
+                  49.119998931884766,
+                  44.380001068115234,
+                  45.91999816894531,
+                  44.060001373291016
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "error": null
+    }
+  },
+  "status": "collected",
+  "fetchedAt": "2026-12-15T08:00:53.968085+09:00"
+}
