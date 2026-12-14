@@ -9,7 +9,7 @@
     "buyColor": "#ff4f5e",
     "sellColor": "#4f8dff"
   },
-  "updatedAt": "2026-12-11T19:58:16+09:00",
+  "updatedAt": "2026-12-14T18:34:55+09:00",
   "days": [
     {
       "date": "2026-07-29",
@@ -754,6 +754,14 @@
       "coverageRatio": 0.999212,
       "sourceLastAt": "2026-12-11T15:30:00+09:00",
       "collectedAt": "2026-12-11T19:58:16+09:00"
+    },
+    {
+      "date": "2026-12-14",
+      "path": "kodex-intraday/2026-12-14.json",
+      "minuteBars": 381,
+      "coverageRatio": 0.999441,
+      "sourceLastAt": "2026-12-14T15:30:00+09:00",
+      "collectedAt": "2026-12-14T18:34:55+09:00"
     }
   ]
 }
