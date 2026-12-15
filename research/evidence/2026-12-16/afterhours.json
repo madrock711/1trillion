@@ -1,0 +1,74 @@
+[
+  {
+    "symbol": "ORCL",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/ORCL?range=1d&interval=1m&includePrePost=true",
+    "asOf": "2026-12-16T08:03:25+09:00",
+    "close": 108.32,
+    "price": 108.1,
+    "change": -0.2
+  },
+  {
+    "symbol": "QQQ",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?range=1d&interval=1m&includePrePost=true",
+    "asOf": "2026-12-16T08:03:48+09:00",
+    "close": 626.53,
+    "price": 629.46,
+    "change": 0.47
+  },
+  {
+    "symbol": "TQQQ",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/TQQQ?range=1d&interval=1m&includePrePost=true",
+    "asOf": "2026-12-16T08:04:02+09:00",
+    "close": 42.94,
+    "price": 43.52,
+    "change": 1.35
+  },
+  {
+    "symbol": "SMH",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SMH?range=1d&interval=1m&includePrePost=true",
+    "asOf": "2026-12-16T08:02:41+09:00",
+    "close": 409.58,
+    "price": 412.0,
+    "change": 0.59
+  },
+  {
+    "symbol": "SOXX",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SOXX?range=1d&interval=1m&includePrePost=true",
+    "asOf": "2026-12-16T08:04:02+09:00",
+    "close": 128.4,
+    "price": 129.4,
+    "change": 0.78
+  },
+  {
+    "symbol": "MU",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1d&interval=1m&includePrePost=true",
+    "asOf": "2026-12-16T08:04:03+09:00",
+    "close": 743.26,
+    "price": 750.6,
+    "change": 0.99
+  },
+  {
+    "symbol": "NVDA",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=1d&interval=1m&includePrePost=true",
+    "asOf": "2026-12-16T08:03:53+09:00",
+    "close": 119.22,
+    "price": 119.85,
+    "change": 0.53
+  },
+  {
+    "symbol": "AMD",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/AMD?range=1d&interval=1m&includePrePost=true",
+    "asOf": "2026-12-16T08:03:43+09:00",
+    "close": 415.79,
+    "price": 418.41,
+    "change": 0.63
+  },
+  {
+    "symbol": "AVGO",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/AVGO?range=1d&interval=1m&includePrePost=true",
+    "asOf": "2026-12-16T08:03:27+09:00",
+    "close": 349.95,
+    "price": 352.62,
+    "change": 0.76
+  }
+]

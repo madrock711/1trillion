@@ -1,0 +1,160 @@
+{
+  "url": "https://m.stock.naver.com/api/stock/000660/price?pageSize=10&page=1",
+  "requestedAt": "2026-12-16T08:03:23.453068+09:00",
+  "httpStatus": 200,
+  "rawHash": "4996871c0392e02145ca1c478ccaacb8bb22748d82f21cb8bd601252cdc580d9",
+  "data": [
+    {
+      "localTradedAt": "2026-12-16",
+      "closePrice": "1,155,000",
+      "compareToPreviousClosePrice": "0",
+      "compareToPreviousPrice": {
+        "code": "3",
+        "text": "보합",
+        "name": "UNCHANGED"
+      },
+      "fluctuationsRatio": "0.00",
+      "openPrice": "1,137,000",
+      "highPrice": "1,155,000",
+      "lowPrice": "1,120,000",
+      "accumulatedTradingVolume": 31283
+    },
+    {
+      "localTradedAt": "2026-12-15",
+      "closePrice": "1,150,000",
+      "compareToPreviousClosePrice": "-41,000",
+      "compareToPreviousPrice": {
+        "code": "5",
+        "text": "하락",
+        "name": "FALLING"
+      },
+      "fluctuationsRatio": "-3.44",
+      "openPrice": "1,181,000",
+      "highPrice": "1,187,000",
+      "lowPrice": "1,115,000",
+      "accumulatedTradingVolume": 3342893
+    },
+    {
+      "localTradedAt": "2026-12-14",
+      "closePrice": "1,187,000",
+      "compareToPreviousClosePrice": "22,000",
+      "compareToPreviousPrice": {
+        "code": "2",
+        "text": "상승",
+        "name": "RISING"
+      },
+      "fluctuationsRatio": "1.89",
+      "openPrice": "1,202,000",
+      "highPrice": "1,223,000",
+      "lowPrice": "1,184,000",
+      "accumulatedTradingVolume": 2566726
+    },
+    {
+      "localTradedAt": "2026-12-11",
+      "closePrice": "1,194,000",
+      "compareToPreviousClosePrice": "-74,000",
+      "compareToPreviousPrice": {
+        "code": "5",
+        "text": "하락",
+        "name": "FALLING"
+      },
+      "fluctuationsRatio": "-5.84",
+      "openPrice": "1,189,000",
+      "highPrice": "1,198,000",
+      "lowPrice": "1,163,000",
+      "accumulatedTradingVolume": 3025740
+    },
+    {
+      "localTradedAt": "2026-12-10",
+      "closePrice": "1,253,000",
+      "compareToPreviousClosePrice": "24,000",
+      "compareToPreviousPrice": {
+        "code": "2",
+        "text": "상승",
+        "name": "RISING"
+      },
+      "fluctuationsRatio": "1.95",
+      "openPrice": "1,298,000",
+      "highPrice": "1,312,000",
+      "lowPrice": "1,250,000",
+      "accumulatedTradingVolume": 3310399
+    },
+    {
+      "localTradedAt": "2026-12-09",
+      "closePrice": "1,232,000",
+      "compareToPreviousClosePrice": "-38,000",
+      "compareToPreviousPrice": {
+        "code": "5",
+        "text": "하락",
+        "name": "FALLING"
+      },
+      "fluctuationsRatio": "-2.99",
+      "openPrice": "1,238,000",
+      "highPrice": "1,255,000",
+      "lowPrice": "1,226,000",
+      "accumulatedTradingVolume": 2189951
+    },
+    {
+      "localTradedAt": "2026-12-08",
+      "closePrice": "1,261,000",
+      "compareToPreviousClosePrice": "27,000",
+      "compareToPreviousPrice": {
+        "code": "2",
+        "text": "상승",
+        "name": "RISING"
+      },
+      "fluctuationsRatio": "2.19",
+      "openPrice": "1,190,000",
+      "highPrice": "1,273,000",
+      "lowPrice": "1,185,000",
+      "accumulatedTradingVolume": 3214110
+    },
+    {
+      "localTradedAt": "2026-12-07",
+      "closePrice": "1,227,000",
+      "compareToPreviousClosePrice": "-26,000",
+      "compareToPreviousPrice": {
+        "code": "5",
+        "text": "하락",
+        "name": "FALLING"
+      },
+      "fluctuationsRatio": "-2.08",
+      "openPrice": "1,280,000",
+      "highPrice": "1,285,000",
+      "lowPrice": "1,207,000",
+      "accumulatedTradingVolume": 3073966
+    },
+    {
+      "localTradedAt": "2026-12-04",
+      "closePrice": "1,268,000",
+      "compareToPreviousClosePrice": "-69,000",
+      "compareToPreviousPrice": {
+        "code": "5",
+        "text": "하락",
+        "name": "FALLING"
+      },
+      "fluctuationsRatio": "-5.16",
+      "openPrice": "1,387,000",
+      "highPrice": "1,431,000",
+      "lowPrice": "1,245,000",
+      "accumulatedTradingVolume": 5719607
+    },
+    {
+      "localTradedAt": "2026-12-03",
+      "closePrice": "1,332,000",
+      "compareToPreviousClosePrice": "41,000",
+      "compareToPreviousPrice": {
+        "code": "2",
+        "text": "상승",
+        "name": "RISING"
+      },
+      "fluctuationsRatio": "3.18",
+      "openPrice": "1,286,000",
+      "highPrice": "1,364,000",
+      "lowPrice": "1,279,000",
+      "accumulatedTradingVolume": 3551085
+    }
+  ],
+  "status": "collected",
+  "fetchedAt": "2026-12-16T08:03:23.499225+09:00"
+}

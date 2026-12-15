@@ -1,0 +1,131 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/ES=F?range=5d&interval=1d&includePrePost=true",
+  "requestedAt": "2026-12-16T08:03:23.453488+09:00",
+  "httpStatus": 200,
+  "rawHash": "f54754495271ab957fac0b24a3b79ef24cfa404dbe04ce95844fc136bcc1309e",
+  "data": {
+    "chart": {
+      "result": [
+        {
+          "meta": {
+            "currency": "USD",
+            "symbol": "ES=F",
+            "exchangeName": "CME",
+            "isCMEFuture": true,
+            "fullExchangeName": "CME",
+            "instrumentType": "FUTURE",
+            "firstTradeDate": 969249600,
+            "regularMarketTime": 1797372000,
+            "hasPrePostMarketData": false,
+            "gmtoffset": -18000,
+            "timezone": "EST",
+            "exchangeTimezoneName": "America/New_York",
+            "regularMarketPrice": 6963.75,
+            "regularMarketChangePercent": -1.283,
+            "fulldayPrice": 6963.75,
+            "fulldayChange": -90.5,
+            "fulldayChangePercent": -1.283,
+            "fiftyTwoWeekHigh": 7897.5,
+            "fiftyTwoWeekLow": 6353.25,
+            "regularMarketDayHigh": 7126.0,
+            "regularMarketDayLow": 6957.5,
+            "regularMarketVolume": 2327510,
+            "shortName": "E-Mini S&P 500 Dec 26",
+            "chartPreviousClose": 7053.0,
+            "priceHint": 2,
+            "currentTradingPeriod": {
+              "pre": {
+                "timezone": "EST",
+                "start": 1797310800,
+                "end": 1797310800,
+                "gmtoffset": -18000
+              },
+              "regular": {
+                "timezone": "EST",
+                "start": 1797310800,
+                "end": 1797397140,
+                "gmtoffset": -18000
+              },
+              "post": {
+                "timezone": "EST",
+                "start": 1797397140,
+                "end": 1797397140,
+                "gmtoffset": -18000
+              }
+            },
+            "dataGranularity": "1d",
+            "range": "5d",
+            "validRanges": [
+              "1d",
+              "5d",
+              "1mo",
+              "3mo",
+              "6mo",
+              "1y",
+              "2y",
+              "5y",
+              "10y",
+              "ytd",
+              "max"
+            ]
+          },
+          "timestamp": [
+            1796878800,
+            1796965200,
+            1797224400,
+            1797310800
+          ],
+          "indicators": {
+            "quote": [
+              {
+                "volume": [
+                  2140161,
+                  2363415,
+                  2363415,
+                  2327510
+                ],
+                "low": [
+                  7033.5,
+                  6990.5,
+                  6977.0,
+                  6957.5
+                ],
+                "close": [
+                  7053.0,
+                  7068.75,
+                  6991.75,
+                  6963.75
+                ],
+                "open": [
+                  7285.0,
+                  7039.0,
+                  7099.0,
+                  7069.75
+                ],
+                "high": [
+                  7302.0,
+                  7128.75,
+                  7134.0,
+                  7126.0
+                ]
+              }
+            ],
+            "adjclose": [
+              {
+                "adjclose": [
+                  7053.0,
+                  7068.75,
+                  6991.75,
+                  6963.75
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "error": null
+    }
+  },
+  "status": "collected",
+  "fetchedAt": "2026-12-16T08:03:23.788593+09:00"
+}
