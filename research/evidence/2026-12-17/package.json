@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-17",
+  "previousSessionDate": "2026-12-16",
+  "title": "마이크론 7.87% 급등, 코스피 5,100선 넘을까",
+  "summary": "애플과 마이크론이 메모리 협력을 확대했습니다. 미국 반도체주가 큰 폭으로 올랐습니다. 서울에서는 외국인이 9거래일 연속 순매도를 끝낼지가 관건입니다.",
+  "image": "assets/images/articles/market-2026-12-17-memory-module-1200x630.png",
+  "imageAlt": "흰 장갑을 낀 손에 들린 초록색 D램 모듈 자료 이미지",
+  "bodyPath": "research/evidence/2026-12-17/article-body.html",
+  "reportTemplate": "research/evidence/2026-12-17/report-template.md",
+  "dashboardPath": "research/evidence/2026-12-17/dashboard-input.json",
+  "notesPath": "research/notes/2026-12-17.md",
+  "researchIndicatorsPath": "research/evidence/2026-12-17/collections/080553-687449/research-indicators.json",
+  "scenarios": {
+    "bull": {
+      "low": 5150,
+      "high": 5260,
+      "probability": 0.3
+    },
+    "base": {
+      "low": 5000,
+      "high": 5150,
+      "probability": 0.5
+    },
+    "bear": {
+      "low": 4850,
+      "high": 5000,
+      "probability": 0.2
+    }
+  },
+  "posture": {
+    "attack": 25,
+    "wait": 55,
+    "defense": 20
+  },
+  "pathEnvelope": {
+    "low": 4780,
+    "high": 5330,
+    "coverage": 0.9
+  },
+  "scenarioTriggers": {
+    "bull": {
+      "logic": "AND",
+      "observeBy": "2026-12-17T15:20:00+09:00",
+      "conditions": [
+        {
+          "id": "bull-price",
+          "metricId": "kospi_price",
+          "operator": "gt",
+          "threshold": 5150,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,150 상회"
+        },
+        {
+          "id": "bull-foreign",
+          "metricId": "foreign_cash",
+          "operator": "gt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "외국인 현물 순매수"
+        },
+        {
+          "id": "bull-program",
+          "metricId": "program_total",
+          "operator": "gt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "프로그램 순매수"
+        }
+      ]
+    },
+    "base": {
+      "logic": "AND",
+      "observeBy": "2026-12-17T15:20:00+09:00",
+      "conditions": [
+        {
+          "id": "base-floor",
+          "metricId": "kospi_price",
+          "operator": "gte",
+          "threshold": 5000,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,000 이상"
+        },
+        {
+          "id": "base-cap",
+          "metricId": "kospi_price",
+          "operator": "lte",
+          "threshold": 5150,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,150 이하"
+        },
+        {
+          "id": "base-foreign",
+          "metricId": "foreign_cash",
+          "operator": "gte",
+          "threshold": -10000,
+          "source": "Naver Finance KOSPI",
+          "description": "외국인 현물 순매도 10,000억원 이내"
+        }
+      ]
+    },
+    "bear": {
+      "logic": "AND",
+      "observeBy": "2026-12-17T15:20:00+09:00",
+      "conditions": [
+        {
+          "id": "bear-price",
+          "metricId": "kospi_price",
+          "operator": "lt",
+          "threshold": 5000,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,000 하회"
+        },
+        {
+          "id": "bear-foreign",
+          "metricId": "foreign_cash",
+          "operator": "lt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "외국인 현물 순매도"
+        },
+        {
+          "id": "bear-program",
+          "metricId": "program_total",
+          "operator": "lt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "프로그램 순매도"
+        }
+      ]
+    }
+  },
+  "marketRegime": "mixed",
+  "drivers": [
+    {
+      "id": "us-chips",
+      "rank": 1,
+      "claim": "마이크론·애플 협력 확대와 SOXX 6.57% 상승",
+      "validationMetric": "삼성전자·SK하이닉스"
+    },
+    {
+      "id": "kr-flow",
+      "rank": 2,
+      "claim": "외국인 9거래일 연속 매도와 순매도 규모 축소",
+      "validationMetric": "외국인 현물·프로그램"
+    },
+    {
+      "id": "fx-rates",
+      "rank": 3,
+      "claim": "브렌트유와 미국 10년물 금리 동반 상승",
+      "validationMetric": "달러/원·미 국채"
+    }
+  ],
+  "stateText": "# KOSPI·KODEX 리서치 상태\n- 2026-12-17 장전. 직전 코스피 5,039.69, KODEX 51,225원. 외국인 현물 약 9,400억원 순매도. 매도 축소와 반도체 반등으로 기본 구간 마감.\n- 오늘 기본 5,000~5,150. 공격 25·관망 55·방어 20. 17일 미국 수출입물가, 18일 마이크론 설명회(KST).",
+  "charts": [
+    "charts/us_yield_spreads_long_term_2026-12-17.png",
+    "charts/us_yield_spreads_90d_2026-12-17.png"
+  ],
+  "files": [
+    "research/evidence/2026-12-17/article-body.html",
+    "research/evidence/2026-12-17/report-template.md",
+    "research/evidence/2026-12-17/dashboard-input.json",
+    "research/notes/2026-12-17.md",
+    "assets/images/articles/market-2026-12-17-memory-module-1200x630.png",
+    "research/evidence/2026-12-17/package.json",
+    "research/evidence/2026-12-17/KOSDAQ-history.json",
+    "charts/us_yield_spreads_long_term_2026-12-17.png",
+    "charts/us_yield_spreads_90d_2026-12-17.png",
+    "research/evidence/2026-12-17/collections/080553-687449/000660.json",
+    "research/evidence/2026-12-17/collections/080553-687449/005930.json",
+    "research/evidence/2026-12-17/collections/080553-687449/122630.json",
+    "research/evidence/2026-12-17/collections/080553-687449/collection-status.json",
+    "research/evidence/2026-12-17/collections/080553-687449/FX.json",
+    "research/evidence/2026-12-17/collections/080553-687449/KOSPI-basic.json",
+    "research/evidence/2026-12-17/collections/080553-687449/KOSPI-history.json",
+    "research/evidence/2026-12-17/collections/080553-687449/KOSPI-integration.json",
+    "research/evidence/2026-12-17/collections/080553-687449/KOSPI.json",
+    "research/evidence/2026-12-17/collections/080553-687449/NXT.json",
+    "research/evidence/2026-12-17/collections/080553-687449/research-indicators.json",
+    "research/evidence/2026-12-17/collections/080553-687449/yahoo-AMD.json",
+    "research/evidence/2026-12-17/collections/080553-687449/yahoo-AVGO.json",
+    "research/evidence/2026-12-17/collections/080553-687449/yahoo-BZF.json",
+    "research/evidence/2026-12-17/collections/080553-687449/yahoo-CLF.json",
+    "research/evidence/2026-12-17/collections/080553-687449/yahoo-ESF.json",
+    "research/evidence/2026-12-17/collections/080553-687449/yahoo-MU.json",
+    "research/evidence/2026-12-17/collections/080553-687449/yahoo-NQF.json",
+    "research/evidence/2026-12-17/collections/080553-687449/yahoo-NVDA.json",
+    "research/evidence/2026-12-17/collections/080553-687449/yahoo-QQQ.json",
+    "research/evidence/2026-12-17/collections/080553-687449/yahoo-SMH.json",
+    "research/evidence/2026-12-17/collections/080553-687449/yahoo-SOXX.json",
+    "research/evidence/2026-12-17/collections/080553-687449/yahoo-TQQQ.json",
+    "research/evaluation/actuals/2026-12-16.json",
+    "research/evaluation/outcomes/2026-12-16-080609-same-close.json",
+    "docs/현재작업중.md",
+    "research/evidence/2026-12-17/afterhours.json"
+  ]
+}
