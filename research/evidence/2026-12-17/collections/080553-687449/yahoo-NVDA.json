@@ -1,0 +1,139 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=5d&interval=1d&includePrePost=true",
+  "requestedAt": "2026-12-17T08:05:53.913115+09:00",
+  "httpStatus": 200,
+  "rawHash": "eafd9aebdfe453cec552fb94a9c07e3ddb67a61369b2883bc035a31ff185aa74",
+  "data": {
+    "chart": {
+      "result": [
+        {
+          "meta": {
+            "currency": "USD",
+            "symbol": "NVDA",
+            "exchangeName": "NMS",
+            "isCMEFuture": false,
+            "fullExchangeName": "NasdaqGS",
+            "instrumentType": "EQUITY",
+            "firstTradeDate": 917015400,
+            "regularMarketTime": 1797454800,
+            "hasPrePostMarketData": true,
+            "gmtoffset": -18000,
+            "timezone": "EST",
+            "exchangeTimezoneName": "America/New_York",
+            "regularMarketPrice": 123.28,
+            "regularMarketChangePercent": 3.405,
+            "fulldayPrice": 125.392,
+            "fulldayChange": 6.172,
+            "fulldayChangePercent": 5.177,
+            "fiftyTwoWeekHigh": 243.37,
+            "fiftyTwoWeekLow": 118.25,
+            "regularMarketDayHigh": 124.44,
+            "regularMarketDayLow": 118.25,
+            "regularMarketVolume": 304905155,
+            "longName": "NVIDIA Corporation",
+            "shortName": "NVIDIA Corporation",
+            "chartPreviousClose": 132.82,
+            "priceHint": 2,
+            "currentTradingPeriod": {
+              "pre": {
+                "timezone": "EST",
+                "start": 1797411600,
+                "end": 1797431400,
+                "gmtoffset": -18000
+              },
+              "regular": {
+                "timezone": "EST",
+                "start": 1797431400,
+                "end": 1797454800,
+                "gmtoffset": -18000
+              },
+              "post": {
+                "timezone": "EST",
+                "start": 1797454800,
+                "end": 1797469200,
+                "gmtoffset": -18000
+              }
+            },
+            "dataGranularity": "1d",
+            "range": "5d",
+            "validRanges": [
+              "1d",
+              "5d",
+              "1mo",
+              "3mo",
+              "6mo",
+              "1y",
+              "2y",
+              "5y",
+              "10y",
+              "ytd",
+              "max"
+            ]
+          },
+          "timestamp": [
+            1796913000,
+            1796999400,
+            1797258600,
+            1797345000,
+            1797431400
+          ],
+          "indicators": {
+            "quote": [
+              {
+                "close": [
+                  125.56999969482422,
+                  127.52999877929688,
+                  123.62000274658203,
+                  119.22000122070312,
+                  123.27999877929688
+                ],
+                "volume": [
+                  269026700,
+                  273610100,
+                  213261600,
+                  303972000,
+                  304905155
+                ],
+                "high": [
+                  132.88999938964844,
+                  128.9199981689453,
+                  129.6699981689453,
+                  123.56999969482422,
+                  124.44000244140625
+                ],
+                "open": [
+                  130.74000549316406,
+                  125.3499984741211,
+                  127.30999755859375,
+                  123.13999938964844,
+                  121.52999877929688
+                ],
+                "low": [
+                  125.08000183105469,
+                  123.87999725341797,
+                  123.54000091552734,
+                  119.11000061035156,
+                  118.25
+                ]
+              }
+            ],
+            "adjclose": [
+              {
+                "adjclose": [
+                  125.56999969482422,
+                  127.52999877929688,
+                  123.62000274658203,
+                  119.22000122070312,
+                  123.27999877929688
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "error": null
+    }
+  },
+  "status": "collected",
+  "fetchedAt": "2026-12-17T08:05:54.242981+09:00"
+}

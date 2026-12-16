@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "forecastId": "2026-12-16-080609-same-close",
+  "actualRef": "2026-12-16",
+  "recordedAt": "2026-12-17T08:07:07.639545+09:00",
+  "realizedScenario": "base",
+  "errorCodes": [],
+  "triggerResults": [
+    {
+      "id": "bull-price",
+      "status": "not_observed",
+      "observedAt": "2026-12-16T15:20:00+09:00",
+      "observedValue": 5050.59,
+      "source": "Naver Finance KOSPI"
+    },
+    {
+      "id": "bull-foreign",
+      "status": "unavailable",
+      "reason": "15:20 개별 수급 원천 미확인"
+    },
+    {
+      "id": "bull-program",
+      "status": "unavailable",
+      "reason": "15:20 개별 수급 원천 미확인"
+    },
+    {
+      "id": "base-floor",
+      "status": "observed",
+      "observedAt": "2026-12-16T15:20:00+09:00",
+      "observedValue": 5050.59,
+      "source": "Naver Finance KOSPI"
+    },
+    {
+      "id": "base-cap",
+      "status": "observed",
+      "observedAt": "2026-12-16T15:20:00+09:00",
+      "observedValue": 5050.59,
+      "source": "Naver Finance KOSPI"
+    },
+    {
+      "id": "base-foreign",
+      "status": "unavailable",
+      "reason": "15:20 개별 수급 원천 미확인"
+    },
+    {
+      "id": "bear-price",
+      "status": "not_observed",
+      "observedAt": "2026-12-16T15:20:00+09:00",
+      "observedValue": 5050.59,
+      "source": "Naver Finance KOSPI"
+    },
+    {
+      "id": "bear-foreign",
+      "status": "unavailable",
+      "reason": "15:20 개별 수급 원천 미확인"
+    },
+    {
+      "id": "bear-program",
+      "status": "unavailable",
+      "reason": "15:20 개별 수급 원천 미확인"
+    }
+  ],
+  "driverAssessment": [
+    {
+      "id": "kr-flow",
+      "status": "unverifiable"
+    },
+    {
+      "id": "us-chips",
+      "status": "unverifiable"
+    },
+    {
+      "id": "fx-rates",
+      "status": "unverifiable"
+    }
+  ],
+  "hypothesisTests": []
+}
