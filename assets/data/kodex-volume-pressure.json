@@ -9,7 +9,7 @@
     "buyColor": "#ff4f5e",
     "sellColor": "#4f8dff"
   },
-  "updatedAt": "2026-12-16T18:32:51+09:00",
+  "updatedAt": "2026-12-17T23:39:28+09:00",
   "days": [
     {
       "date": "2026-07-29",
@@ -1642,6 +1642,23 @@
       "sigma": 101.944496,
       "sigmaSampleSize": 2280,
       "collectedAt": "2026-12-16T18:32:51+09:00"
+    },
+    {
+      "date": "2026-12-17",
+      "dailyVolume": 20386747,
+      "minuteVolume": 20361246,
+      "estimatedBuyVolume": 10160083,
+      "estimatedSellVolume": 10226664,
+      "buyShare": 0.498367,
+      "sellShare": 0.501633,
+      "minuteBars": 381,
+      "coverageRatio": 0.998749,
+      "neutralVolume": 692959,
+      "sourceLastAt": "2026-12-17T15:30:00+09:00",
+      "method": "bvc-normal-1m-v1",
+      "sigma": 98.466689,
+      "sigmaSampleSize": 2280,
+      "collectedAt": "2026-12-17T23:39:28+09:00"
     }
   ]
 }
