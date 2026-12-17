@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "headline": "마이크론 7.87% 급등, 코스피 5,100선 넘을까",
-  "summary": "애플과 마이크론이 메모리 협력을 확대했습니다. 미국 반도체주가 큰 폭으로 올랐습니다. 서울에서는 외국인이 9거래일 연속 순매도를 끝낼지가 관건입니다.",
+  "headline": "마이크론 사상 최대 매출에도 시간외 6.22% 하락…코스피 5,200선 시험대",
+  "summary": "마이크론이 실적 발표 전 상승분을 대부분 반납했습니다. 전날 삼성전자를 팔고 SK하이닉스를 산 외국인이 오늘 두 종목을 함께 살지가 관건입니다.",
   "markets": [
     {
       "id": "KOSPI",
       "label": "KOSPI",
       "symbol": "K",
       "flows": [],
-      "value": 5039.69,
-      "changePercent": 0.59,
-      "previousClose": 5010.04,
-      "open": 4883.31,
-      "high": 5079.62,
-      "low": 4862.12,
-      "asOf": "2026-12-16T15:30:00+09:00",
-      "asOfLabel": "2026-12-16T15:30:00+09:00",
+      "value": 5153.66,
+      "changePercent": 2.26,
+      "previousClose": 5039.69,
+      "open": 5192.3,
+      "high": 5192.3,
+      "low": 5103.24,
+      "asOf": "2026-12-17T15:30:00+09:00",
+      "asOfLabel": "2026-12-17T15:30:00+09:00",
       "stateLabel": "전일 종가"
     },
     {
@@ -24,21 +24,21 @@
       "symbol": "Q",
       "flows": [],
       "stateLabel": "전일 종가",
-      "value": 732.52,
-      "previousClose": 740.52,
-      "changePercent": -1.08,
-      "open": 731.76,
-      "high": 736.87,
-      "low": 723.65,
-      "asOfLabel": "12/16 정규장",
-      "asOf": "2026-12-16T15:30:00+09:00"
+      "value": 743.46,
+      "previousClose": 732.52,
+      "changePercent": 1.49,
+      "open": 741.91,
+      "high": 745.21,
+      "low": 735.24,
+      "asOfLabel": "12/17 정규장",
+      "asOf": "2026-12-17T15:30:00+09:00"
     }
   ],
   "stance": {
-    "label": "5,100선 돌파와 외국인 매수 전환",
+    "label": "5,200선 안착과 삼성전자 외국인 매매",
     "note": "외국인 현물과 프로그램 매매 방향을 함께 봅니다.",
-    "attack": 25,
-    "wait": 55,
+    "attack": 30,
+    "wait": 50,
     "defense": 20
   },
   "checkpoints": [
@@ -50,32 +50,32 @@
     },
     {
       "label": "USD/KRW 하나은행 고시",
-      "value": "1,356.50원",
-      "detail": "2026-12-17T07:17:50+09:00",
+      "value": "1,341.80원",
+      "detail": "2026-12-18T07:05:41+09:00",
       "tone": "neutral"
     },
     {
       "label": "NQF 최근 거래",
-      "value": "26,564.00",
-      "detail": "2026-12-17T06:59:58+09:00",
+      "value": "27,545.25",
+      "detail": "2026-12-18T06:59:58+09:00",
       "tone": "neutral"
     },
     {
       "label": "ESF 최근 거래",
-      "value": "7,041.00",
-      "detail": "2026-12-17T06:59:59+09:00",
+      "value": "7,247.50",
+      "detail": "2026-12-18T06:59:59+09:00",
       "tone": "neutral"
     },
     {
       "label": "BZF 최근 거래",
-      "value": "84.89",
-      "detail": "2026-12-17T06:59:59+09:00",
+      "value": "87.46",
+      "detail": "2026-12-18T06:59:58+09:00",
       "tone": "neutral"
     },
     {
       "label": "CLF 최근 거래",
-      "value": "78.72",
-      "detail": "2026-12-17T06:59:56+09:00",
+      "value": "80.64",
+      "detail": "2026-12-18T06:59:58+09:00",
       "tone": "neutral"
     },
     {
@@ -100,54 +100,54 @@
   "changes": [
     {
       "label": "코스피 종가",
-      "before": "5,010.04",
-      "after": "5,039.69",
-      "meaning": "+0.59%"
+      "before": "5,039.69",
+      "after": "5,153.66",
+      "meaning": "+2.26%"
     },
     {
       "label": "KODEX 레버리지 종가",
-      "before": "50,095원",
-      "after": "51,225원",
-      "meaning": "+2.26%"
+      "before": "51,225원",
+      "after": "53,670원",
+      "meaning": "+4.77%"
     }
   ],
   "factors": [
     {
       "label": "미국 반도체",
-      "metric": "SOXX +6.57%",
-      "detail": "12월 16일 미국 정규장",
+      "metric": "SOXX +8.73%",
+      "detail": "12월 17일 미국 정규장",
       "tone": "positive"
     },
     {
       "label": "외국인 현물",
-      "metric": "약 9,400억원 순매도",
-      "detail": "12월 16일 한국 정규장",
+      "metric": "약 4,800억원 순매도",
+      "detail": "12월 17일 한국 정규장",
       "tone": "negative"
     },
     {
       "label": "미 국채 금리차",
-      "metric": "+0.19%p",
-      "detail": "12월 16일 10년물과 2년물 금리차",
+      "metric": "+0.18%p",
+      "detail": "12월 17일 10년물과 2년물 금리차",
       "tone": "neutral"
     }
   ],
   "flows": {},
   "memory": [
     {
-      "label": "DDR5 현물",
-      "value": "주간 −5.28%",
-      "change": "12/16 트렌드포스"
+      "label": "클라우드 메모리 매출",
+      "value": "약 209억 달러",
+      "change": "마이크론 2027회계연도 1분기"
     },
     {
-      "label": "512Gb TLC 낸드 웨이퍼",
-      "value": "주간 −6.89%",
-      "change": "12/16 트렌드포스"
+      "label": "DDR4 8Gb 3200 현물",
+      "value": "39.36달러",
+      "change": "12/17 트렌드포스"
     }
   ],
   "checklist": [
     {
       "id": "open",
-      "label": "09:30 코스피 5,100선과 외국인 현물"
+      "label": "09:30 코스피 5,200선과 외국인 현물"
     },
     {
       "id": "fx",
@@ -160,40 +160,32 @@
   ],
   "sources": [
     {
-      "label": "오라클 2분기 실적",
-      "href": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx"
+      "label": "마이크론 실적 발표",
+      "href": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx"
     },
     {
       "label": "뉴욕 증시와 금리·유가",
-      "href": "https://apnews.com/article/d65efabbc76f71cb4bac8486137c0aaf"
-    },
-    {
-      "label": "SOXX 시세",
-      "href": "https://finance.yahoo.com/quote/SOXX/"
-    },
-    {
-      "label": "애플 발표",
-      "href": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/"
-    },
-    {
-      "label": "마이크론 발표",
-      "href": "https://investors.micron.com/news/press-release/2026/Micron-and-Apple-Expand-Partnership-with-American-made-Memory/"
+      "href": "https://apnews.com/article/6594b5c3c6efd1493441d36fc1199bab"
     },
     {
       "label": "마이크론 시세",
       "href": "https://finance.yahoo.com/quote/MU/"
     },
     {
+      "label": "SOXX 시세",
+      "href": "https://finance.yahoo.com/quote/SOXX/"
+    },
+    {
       "label": "트렌드포스 현물 동향",
-      "href": "https://www.trendforce.com/news/2026/12/16/insights-memory-spot-price-update-ddr5-prices-fall-5-28-nand-price-declines-expected-to-moderate/"
+      "href": "https://www.trendforce.com/presscenter/analysis"
     },
     {
-      "label": "전일 국내 수급",
-      "href": "https://www.yna.co.kr/view/AKR20261216139551008"
+      "label": "국내 반도체주 수급",
+      "href": "https://www.yna.co.kr/view/AKR20261217040251008"
     },
     {
-      "label": "코스피 일봉",
-      "href": "https://m.stock.naver.com/domestic/index/KOSPI/price"
+      "label": "코스피 마감",
+      "href": "https://www.yna.co.kr/view/AKR20261217141200008"
     },
     {
       "label": "KODEX 레버리지",
@@ -201,11 +193,11 @@
     },
     {
       "label": "미 노동통계국",
-      "href": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+      "href": "https://www.bls.gov/news.release/ximpim.htm"
     },
     {
-      "label": "마이크론 실적 일정",
-      "href": "https://investors.micron.com/events-and-presentations/event-details/2026/Microns-First-Quarter-2027-Financial-Call/default.aspx"
+      "label": "일본은행 일정",
+      "href": "https://www.boj.or.jp/about/calendar"
     },
     {
       "label": "미 국채 10년·2년",
@@ -228,11 +220,11 @@
     {
       "id": "bull",
       "label": "강세 · 30%",
-      "range": "KOSPI 5,150.01~5,260",
-      "summary": "5,150을 넘고 외국인과 프로그램이 함께 순매수합니다.",
+      "range": "KOSPI 5,300.01~5,440",
+      "summary": "5,300을 넘고 외국인과 프로그램이 함께 순매수합니다.",
       "invalidation": "가격 또는 수급이 아래 조건을 벗어납니다.",
       "conditions": [
-        "코스피 5,150 상회",
+        "코스피 5,300 상회",
         "외국인 현물 순매수",
         "프로그램 순매수"
       ]
@@ -240,30 +232,30 @@
     {
       "id": "base",
       "label": "기본 · 50%",
-      "range": "KOSPI 5,000~5,150",
-      "summary": "5,000~5,150에서 외국인 순매도가 1조 원 이내에 머뭅니다.",
+      "range": "KOSPI 5,120~5,300",
+      "summary": "5,120~5,300에서 외국인 순매도가 1조 원 이내입니다.",
       "invalidation": "가격 또는 수급이 아래 조건을 벗어납니다.",
       "conditions": [
-        "코스피 5,000 이상",
-        "코스피 5,150 이하",
+        "코스피 5,120 이상",
+        "코스피 5,300 이하",
         "외국인 현물 순매도 10,000억원 이내"
       ]
     },
     {
       "id": "bear",
       "label": "약세 · 20%",
-      "range": "KOSPI 4,850~4,999.99",
-      "summary": "5,000 아래에서 외국인과 프로그램이 함께 순매도합니다.",
+      "range": "KOSPI 4,980~5,119.99",
+      "summary": "5,120 아래에서 외국인과 프로그램이 함께 순매도합니다.",
       "invalidation": "가격 또는 수급이 아래 조건을 벗어납니다.",
       "conditions": [
-        "코스피 5,000 하회",
+        "코스피 5,120 하회",
         "외국인 현물 순매도",
         "프로그램 순매도"
       ]
     }
   ],
   "technical": {
-    "note": "12월 16일 정규장 가격과 12월 17일 기준선",
+    "note": "12월 17일 정규장 가격과 12월 18일 기준선",
     "instruments": [
       {
         "id": "KOSPI",
@@ -272,37 +264,37 @@
         "points": [
           {
             "label": "시가",
-            "value": 4883.31
+            "value": 5192.3
           },
           {
             "label": "고가",
-            "value": 5079.62
+            "value": 5192.3
           },
           {
             "label": "저가",
-            "value": 4862.12
+            "value": 5103.24
           },
           {
             "label": "종가",
-            "value": 5039.69
+            "value": 5153.66
           }
         ],
         "levels": [
           {
             "label": "1차 지지",
-            "value": 5000
+            "value": 5120
           },
           {
             "label": "반등 기준",
-            "value": 5039.69
+            "value": 5153.66
           },
           {
             "label": "저항",
-            "value": 5079.62
+            "value": 5192.3
           }
         ],
         "interpretation": "전일 거래 범위와 종가를 기준으로 수급을 확인합니다.",
-        "asOf": "2026-12-16T15:30:00+09:00",
+        "asOf": "2026-12-17T15:30:00+09:00",
         "asOfLabel": "장전 기준"
       },
       {
@@ -312,37 +304,37 @@
         "points": [
           {
             "label": "시가",
-            "value": 47935.0
+            "value": 54450.0
           },
           {
             "label": "고가",
-            "value": 52025.0
+            "value": 54590.0
           },
           {
             "label": "저가",
-            "value": 47085.0
+            "value": 52525.0
           },
           {
             "label": "종가",
-            "value": 51225.0
+            "value": 53670.0
           }
         ],
         "levels": [
           {
             "label": "1차 지지",
-            "value": 47085
+            "value": 52525
           },
           {
             "label": "반등 기준",
-            "value": 51225
+            "value": 53670
           },
           {
             "label": "저항",
-            "value": 52025
+            "value": 54590
           }
         ],
         "interpretation": "전일 거래 범위와 종가를 기준으로 수급을 확인합니다.",
-        "asOf": "2026-12-16T15:30:00+09:00",
+        "asOf": "2026-12-17T15:30:00+09:00",
         "asOfLabel": "장전 기준"
       }
     ]
@@ -350,42 +342,42 @@
   "strategyLevels": [
     {
       "asset": "KOSPI",
-      "support": "5,000",
-      "pivot": "5,039.69",
-      "resistance": "5,079.62"
+      "support": "5,120",
+      "pivot": "5,153.66",
+      "resistance": "5,192.3"
     },
     {
       "asset": "KODEX 레버리지",
-      "support": "47,085",
-      "pivot": "51,225",
-      "resistance": "52,025"
+      "support": "52,525",
+      "pivot": "53,670",
+      "resistance": "54,590"
     }
   ],
   "events": [
     {
-      "time": "12/17 09:00 KST",
+      "time": "12/18 09:00 KST",
       "name": "한국 정규장 개장",
-      "path": "외국인 매도와 5,000선"
+      "path": "삼성전자와 SK하이닉스 수급"
     },
     {
-      "time": "12/17 22:30 KST",
-      "name": "미국 수출입물가",
-      "path": "달러와 금리"
+      "time": "12/18 시각 미정",
+      "name": "일본은행 통화정책 결정",
+      "path": "엔화와 원화 변동"
     },
     {
-      "time": "12/18 06:30 KST",
-      "name": "마이크론 실적 설명회",
-      "path": "서버 메모리와 고대역폭메모리 수요"
+      "time": "12/18 15:20 KST",
+      "name": "종가 동시호가 진입",
+      "path": "코스피와 외국인·프로그램 매매"
     }
   ],
-  "snapshotId": "20261217-0808",
-  "generatedAt": "2026-12-17T08:08:40.106464+09:00",
-  "asOf": "2026-12-17T08:08:39.934681+09:00",
-  "asOfDisplay": "2026-12-17T08:08:39.934681+09:00",
+  "snapshotId": "20261218-0803",
+  "generatedAt": "2026-12-18T08:03:15.581918+09:00",
+  "asOf": "2026-12-18T08:03:15.394118+09:00",
+  "asOfDisplay": "2026-12-18T08:03:15.394118+09:00",
   "marketState": "한국 장전",
-  "sourceLabel": "미국 2026-12-16 정규장 · 한국 2026-12-17 장전",
+  "sourceLabel": "미국 2026-12-17 정규장 · 한국 2026-12-18 장전",
   "latestArticle": {
-    "title": "마이크론 7.87% 급등, 코스피 5,100선 넘을까",
-    "href": "market-2026-12-17.html"
+    "title": "마이크론 사상 최대 매출에도 시간외 6.22% 하락…코스피 5,200선 시험대",
+    "href": "market-2026-12-18.html"
   }
 }
