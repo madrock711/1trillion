@@ -1,5 +1,22 @@
 (function () {
     'use strict';
+    function target(prev, open) {
+        return prev.high > prev.low ? Math.ceil((open + (prev.high - prev.low) / 2) / 5) * 5 : null;
+    }
+    function plan(data, quote, date) {
+        const latest = data.at(-1);
+        if (!latest || !quote || !['OPEN','CLOSE'].includes(quote.marketStatus)
+            || ![quote.high, quote.low, quote.open].every(v => Number.isFinite(v) && v > 0)) return null;
+        const day = new Date(Date.parse(quote.asOf) + 9 * 3600000).toISOString().slice(0,10);
+        if (day < latest.date || day > date || (quote.marketStatus === 'OPEN' && day !== date)) return null;
+        const prev = latest.date === day ? data.at(-2) : latest;
+        if (!prev) return null;
+        const price = target(prev, quote.open);
+        const earlier = data[data.indexOf(prev)-1];
+        const old = earlier && target(earlier, prev.open);
+        return { day, prev, price, hit: price !== null && quote.high >= price,
+            exit: old && prev.high >= old ? old : null, closed: quote.marketStatus === 'CLOSE' };
+    }
     function simulate(rows, start, end, cost) {
         const trades = [];
         const curve = [[0, 0]];
@@ -8,7 +25,7 @@
         for (let i = start; i < end; i++) {
             const prev = rows[i - 1], today = rows[i], next = rows[i + 1];
             const range = prev.high - prev.low;
-            const entry = Math.ceil((today.open + range / 2) / 5) * 5;
+            const entry = target(prev, today.open);
             if (range > 0 && today.high >= entry) {
                 const net = next.open / entry * factor;
                 capital *= net;
@@ -20,7 +37,7 @@
         }
         return { trades, curve, drawdown };
     }
-    if (typeof module !== 'undefined') { module.exports = simulate; return; }
+    if (typeof module !== 'undefined') { module.exports = Object.assign(simulate, { plan, target }); return; }
     const root = document.getElementById('breakout');
     if (!root) return;
     const get = selector => root.querySelector(selector);
@@ -28,6 +45,48 @@
     const status = get('[role=status]'), result = get('.bt-result');
     const pct = n => (100 * n).toFixed(2) + '%';
     let rows = [];
+    const panel = document.getElementById('half-plan');
+    let quote;
+    const won = value => value.toLocaleString('ko-KR') + '원';
+    function showPlan() {
+        const date = new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+        const last = rows.at(-1);
+        const session = last && last.date < date && (!quote || quote.marketStatus === 'PREOPEN')
+            ? { ...last, asOf: last.date+'T15:30:00+09:00', marketStatus: 'CLOSE' } : quote;
+        const info = plan(rows, session, date);
+        panel.querySelector('.half-grid').hidden = !info;
+        const label = panel.querySelector('label');
+        label.hidden = true;
+        const note = panel.querySelector('p');
+        note.textContent = '';
+        const caption = panel.querySelector('small');
+        if (!info) {
+            caption.textContent = '정규장 시가와 일봉 확인 대기 중 · 시가가 확인되면 매수 기준가를 표시합니다.';
+            return;
+        }
+        const { day, prev, price, hit, exit, closed } = info;
+        const [buy,sell] = panel.querySelectorAll('b');
+        const [rule,why] = panel.querySelectorAll('span');
+        caption.textContent = day+' · '+(session !== quote?'최근 일봉 기준 · 최신 시세 확인 전':closed?'정규장 마감':session.shortTimeLabel+' 기준')+(session.delayed?' · 지연 시세':'')+' · 모의 거래';
+        const base = closed ? session : prev;
+        const half = (base.high-base.low)/2;
+        buy.textContent = !half ? '거래 없음' : closed ? '다음 거래일 시가 + '+won(half) : won(price)+(hit?' · 이미 도달':' · 돌파 대기');
+        rule.textContent = !half ? '고가와 저가가 같습니다.' : closed
+            ? '고가 '+won(base.high)+' − 저가 '+won(base.low)+'의 절반을 더해 5원 단위로 올립니다.'
+            : '시가 '+won(session.open)+' + '+won(half)+' · '+(hit?'추가 매수 없음':'처음 도달할 때만 매수');
+        sell.textContent = hit ? '다음 거래일 개장 시 전량 매도' : '매도 대기 물량 없음';
+        why.textContent = hit ? day+'에 '+won(price)+' 매수 가정 · 매도가는 다음 시가로 확정됩니다.' : day+' 기준 '+(price ? won(price)+' 미도달' : '매수 신호 없음')+' · 매수하면 다음 거래일 시가에 매도합니다.';
+        if (exit) note.textContent = prev.date+' 매수 '+won(exit)+' → '+day+' 시가 매도 '+won(session.open)+' · 비용 전 '+pct(session.open/exit-1);
+        if (closed && half) {
+            label.hidden = false;
+            const input = label.querySelector('input');
+            input.oninput = () => {
+                label.querySelector('output').textContent = input.value && input.validity.valid ? '예상 매수 기준가 '+won(target(base,input.valueAsNumber)) : '';
+            };
+            input.oninput();
+        }
+    }
+    window.addEventListener('kodex-session-price', event => { quote = event.detail; showPlan(); });
     function plot(curve) {
         const svg = get('svg');
         svg.replaceChildren();
@@ -76,11 +135,13 @@
         if (data.length < 3) {
             status.textContent = '일봉이 부족합니다. KODEX 차트를 새로고침하세요.';
             rows = [];
+            showPlan();
             result.hidden = get('button').disabled = true;
             return;
         }
         const follow = !rows.length || end.value === end.max;
         rows = data;
+        showPlan();
         start.min = end.min = rows[1].date;
         start.max = end.max = rows.at(-1).date;
         if (!start.value || start.value < start.min) start.value = start.min;

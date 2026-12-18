@@ -4920,6 +4920,9 @@
         var points = instrument.points || [];
         var currentPoint = points[points.length - 1];
         var liveInstrument = instrument.liveSnapshot || {};
+        if (liveInstrument.asOf) {
+            window.dispatchEvent(new window.CustomEvent('kodex-session-price', { detail: liveInstrument }));
+        }
         var current = Number.isFinite(liveInstrument.value)
             ? liveInstrument.value
             : currentPoint && Number.isFinite(currentPoint.value) ? currentPoint.value : NaN;

@@ -12,3 +12,11 @@
 #breakout table { width:100%; white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums; }
 #breakout :is(th,td) { padding:.45rem; border-bottom:1px solid #ffffff20; }
 #breakout th { position:sticky; top:0; background:#121e22; }
+#half-plan { margin:1rem 0; padding:1rem; background:#102126; border-radius:10px; font-size:.9rem; line-height:1.6 }
+#half-plan small { display:block; color:#b0c4ce }
+.half-grid:not([hidden]) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:1rem; margin-top:1rem }
+.half-grid b { display:block; font-size:1.1rem; color:#62e6bc }
+.half-grid div+div b { color:#ffd477 }
+#half-plan p:empty { display:none }
+#half-plan label:not([hidden]) { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin-top:1rem }
+#half-plan input { width:145px; background:#091519; border:1px solid #66818a; border-radius:6px; padding:.6rem; color:white }
