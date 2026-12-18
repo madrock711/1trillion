@@ -1839,9 +1839,43 @@
         return [1, 5, 15, 30, 60].indexOf(requested) !== -1 ? requested : 5;
     }
 
+    var hourlyHistory;
+    var hourlyRequest;
+    function extendHourlyDay(day, interval, symbol) {
+        if (!day || interval !== 60 || !day.displaySessionDates || day.displaySessionDates.length >= 240) return day;
+        if (!hourlyHistory) {
+            if (!hourlyRequest) {
+                hourlyRequest = fetch('../assets/data/korea-hourly.json?v=1').then(function (response) {
+                    if (!response.ok) throw new Error('60분봉 조회 실패');
+                    return response.json();
+                }).then(function (data) {
+                    hourlyHistory = data;
+                    if (selectedKodexChartMode === 'intraday' && selectedKodexIntradayInterval === 60) {
+                        renderSynchronizedTechnicalCharts();
+                    }
+                }).catch(function () { hourlyRequest = null; });
+            }
+            return day;
+        }
+        var history = hourlyHistory[symbol];
+        var dates = day.displaySessionDates;
+        var earlier = Object.keys(history).filter(function (date) { return date < dates[0]; }).sort()
+            .slice(-(250 - dates.length));
+        var extra = [];
+        earlier.forEach(function (date) {
+            history[date].forEach(function (bar) {
+                var hour = String(bar[0]).padStart(2, '0');
+                extra.push({ date: date, sessionDate: date, time: hour + ':00', endTime: hour + ':59',
+                    open: bar[1], high: bar[2], low: bar[3], close: bar[4], volume: bar[5],
+                    hourlyOnly: true, delta: null, cumulativeDelta: null });
+            });
+        });
+        return Object.assign({}, day, { hourlyBars: extra, displaySessionDates: earlier.concat(dates).slice(-240) });
+    }
+
     function rollingIntradayRows(day, interval) {
         var rows = aggregateIntradayBars(day && day.bars || [], interval);
-        return rows;
+        return day && day.hourlyBars && interval === 60 ? day.hourlyBars.concat(rows) : rows;
     }
 
     function aggregateCompositeBars(bars, interval) {
@@ -3163,6 +3197,7 @@
                 '추정 순압력 ' + formatPressurePercent(row.delta, row.volume),
                 'CVD ' + formatSigned(row.cumulativeDelta, '천주', 0)
             ];
+            if (row.hourlyOnly) parts.splice(5, 3, '과거 60분봉 · 수급 자료 없음');
             if (Number.isFinite(row.foreign)) parts.push('외국인 ' + formatSigned(row.foreign, '억원', 0));
             if (Number.isFinite(row.flowMacd)) parts.push('수급 MACD ' + formatSigned(row.flowMacd, '억원', 2));
             if (Number.isFinite(row.flowSignal)) parts.push('Signal ' + formatSigned(row.flowSignal, '억원', 2));
@@ -3202,11 +3237,11 @@
             var volumeHeight = Math.max(1, flowBottom - volumeTop);
             var forceHeight = Math.max(1.5, volumeHeight * pressureFillRatio(row.delta, row.volume, forceScale));
             var volumeGroup = makeSvg('g', { 'class': 'kospi-flow-volume-group kodex-history-volume-group', tabindex: '0', role: 'img' });
-            volumeGroup.appendChild(makeSvg('rect', {
+            if (row.volume !== null) volumeGroup.appendChild(makeSvg('rect', {
                 x: x - candleWidth * 0.58, y: volumeTop, width: candleWidth * 1.16, height: volumeHeight,
                 rx: 0.7, 'class': 'kospi-flow-volume is-xray-base'
             }));
-            volumeGroup.appendChild(makeSvg('rect', {
+            if (!row.hourlyOnly) volumeGroup.appendChild(makeSvg('rect', {
                 x: x - candleWidth * 0.58,
                 y: flowBottom - forceHeight,
                 width: candleWidth * 1.16,
@@ -3219,6 +3254,7 @@
                 + ', 거래량 ' + formatNumber(row.volume, 0) + '천주'
                 + ', 추정 순압력 ' + formatPressurePercent(row.delta, row.volume)
                 + ', CVD ' + formatSigned(row.cumulativeDelta, '천주', 0);
+            if (row.hourlyOnly) volumeLabel = rowLabel(row) + ' 과거 60분봉 · 수급 자료 없음';
             if (Number.isFinite(row.foreign)) volumeLabel += ', 외국인 ' + formatSigned(row.foreign, '억원', 0);
             volumeGroup.setAttribute('aria-label', volumeLabel);
             svg.appendChild(volumeGroup);
@@ -3247,7 +3283,7 @@
                 svg.appendChild(histogramBar);
                 bindLinkedChartBar(svg, histogramBar, index, row, updateReadout);
             }
-            cvdPath += (cvdPath ? ' L ' : 'M ') + x.toFixed(2) + ' ' + cvdY(row.cumulativeDelta).toFixed(2);
+            if (!row.hourlyOnly) cvdPath += (cvdPath ? ' L ' : 'M ') + x.toFixed(2) + ' ' + cvdY(row.cumulativeDelta).toFixed(2);
         });
         if (cvdPath) svg.appendChild(makeSvg('path', { d: cvdPath, 'class': 'kospi-flow-cvd' }));
 
@@ -3388,6 +3424,7 @@
             };
             if (technicalRangePreviewActive) return true;
             var interval = effectiveIntradayInterval(day, selectedKodexIntradayInterval);
+            day = extendHourlyDay(day, interval, 'KOSPI');
             renderKospiRows(prepareKospiIntradayRows(day, interval), {
                 mode: 'intraday',
                 date: selectedDate,
@@ -4389,6 +4426,8 @@
         if (svg.id === 'kodex-history-chart') {
             var sessionCount = new Set(displayRows.map(function (row) { return row.sessionDate || row.date; })).size;
             var span = document.getElementById('kodex-session-span');
+            var archiveNote = document.getElementById('hourly-archive-note');
+            if (archiveNote) archiveNote.hidden = !displayRows.some(function (row) { return row.hourlyOnly; });
             if (span) span.textContent = interval + '분봉 · 전체 ' + sessionCount + '거래일'
                 + (sessionCount < intradayNavigatorSessionCount ? ' (보유 자료 기준)' : '');
         }
@@ -4507,8 +4546,9 @@
                 + ' · 고가 ' + priceText(row.high)
                 + ' · 저가 ' + priceText(row.low)
                 + ' · 거래량 ' + formatNumber(row.volume, 0) + '주'
-                + ' · 추정 순압력 ' + formatPressurePercent(row.delta, row.volume)
-                + ' · CVD ' + formatSigned(row.cumulativeDelta, '주', 0)
+                + (row.hourlyOnly ? ' · 과거 60분봉 · 수급 자료 없음' :
+                    ' · 추정 순압력 ' + formatPressurePercent(row.delta, row.volume)
+                    + ' · CVD ' + formatSigned(row.cumulativeDelta, '주', 0))
                 + (svg.id === 'kodex-history-chart' ? ' · ' + rsiMfiReadout(row) : '')
                 + (isKodex && selectedKodexFlow !== 'off' ? row.kospiFlow
                     ? ' · ' + (displayedKodexFlowSource === 'nh' ? 'NH 원본값' : '네이버 순매수') + ' '
@@ -4546,7 +4586,7 @@
             group.setAttribute('aria-label', formatHistoryDate(rowDate(row)) + ' ' + row.time + ', 종가 ' + priceText(row.close) + ', 추정 순압력 ' + formatSigned(row.delta, '주', 0));
             svg.appendChild(group);
             var volumeGroup = makeSvg('g', { 'class': 'kodex-history-volume-group', tabindex: '0', role: 'img' });
-            volumeGroup.appendChild(makeSvg('rect', {
+            if (row.volume !== null) volumeGroup.appendChild(makeSvg('rect', {
                 x: x - candleWidth / 2,
                 y: volumeY(row.volume),
                 width: candleWidth,
@@ -4556,7 +4596,7 @@
             }));
             var totalHeight = Math.max(1, volumeBottom - volumeY(row.volume));
             var forceHeight = Math.max(1.5, totalHeight * pressureFillRatio(row.delta, row.volume, forceScale));
-            volumeGroup.appendChild(makeSvg('rect', {
+            if (!row.hourlyOnly) volumeGroup.appendChild(makeSvg('rect', {
                 x: x - candleWidth / 2,
                 y: volumeBottom - forceHeight,
                 width: candleWidth,
@@ -4565,9 +4605,9 @@
                 'class': 'kodex-history-volume-force ' + (row.delta >= 0 ? 'is-buy' : 'is-sell')
             }));
             bindLinkedChartBar(svg, volumeGroup, index, row, updateReadout);
-            volumeGroup.setAttribute('aria-label', formatHistoryDate(rowDate(row)) + ' ' + row.time + ', 거래량 ' + formatNumber(row.volume, 0) + '주, 추정 순압력 ' + formatPressurePercent(row.delta, row.volume));
+            volumeGroup.setAttribute('aria-label', formatHistoryDate(rowDate(row)) + ' ' + row.time + ', 거래량 ' + formatNumber(row.volume, 0) + (row.hourlyOnly ? ' · 수급 자료 없음' : '주, 추정 순압력 ' + formatPressurePercent(row.delta, row.volume)));
             svg.appendChild(volumeGroup);
-            cvdPath += (cvdPath ? ' L ' : 'M ') + x.toFixed(2) + ' ' + cvdY(row.cumulativeDelta).toFixed(2);
+            if (!row.hourlyOnly) cvdPath += (cvdPath ? ' L ' : 'M ') + x.toFixed(2) + ' ' + cvdY(row.cumulativeDelta).toFixed(2);
         });
         if (cvdPath) svg.appendChild(makeSvg('path', { d: cvdPath, 'class': 'kodex-history-cvd' }));
         if (svg.id === 'kodex-history-chart') appendRsiMfiOverlay(svg, rows, xFor, margin.left, right, volumePlotTop, volumeBottom);
@@ -4677,6 +4717,7 @@
             clear(svg);
             clear(summary);
             var interval = effectiveIntradayInterval(day, selectedKodexIntradayInterval);
+            day = extendHourlyDay(day, interval, 'KODEX');
             renderKodexIntradayRows(day, interval, svg, summary, readout, kodexIntradayRenderOptions);
         }).catch(function () {
             if (token !== kodexIntradayRenderToken) return;
@@ -4698,6 +4739,8 @@
         clear(summary);
         var span = document.getElementById('kodex-session-span');
         if (span) span.textContent = '';
+        var archiveNote = document.getElementById('hourly-archive-note');
+        if (archiveNote) archiveNote.hidden = true;
         var indexRows = setKodexChartControls(instrument);
         var title = document.getElementById('kodex-history-title');
         svg.classList.toggle('is-intraday', selectedKodexChartMode === 'intraday');
