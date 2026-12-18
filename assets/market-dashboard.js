@@ -2219,6 +2219,42 @@
         });
     }
 
+    function kodexBuyMarker(svg, values) {
+        if (svg.id !== 'kodex-history-chart') return null;
+        var panel = document.getElementById('half-plan');
+        var price = Number(panel && panel.dataset.buyPrice);
+        if (!Number.isFinite(price) || price <= 0) return null;
+        values.push(price);
+        return price;
+    }
+
+    function appendBuyMarker(svg, price, priceY, right) {
+        if (!price) return;
+        var y = priceY(price);
+        var group = makeSvg('g', { 'class': 'half-buy-marker', role: 'img',
+            'aria-label': '0.5 법칙 매수 기준 ' + formatPrice(price, '원') });
+        group.appendChild(makeSvg('polygon', {
+            points: right + ',' + y + ' ' + (right+9) + ',' + (y-5) + ' ' + (right+9) + ',' + (y+5)
+        }));
+        var label = makeSvg('text', { x: right+13, y: y+4 });
+        label.textContent = formatNumber(price, 0);
+        group.appendChild(label);
+        svg.appendChild(group);
+        // 삼각형은 실제 가격에 고정하고 근처의 다른 숫자만 비켜 놓는다.
+        var occupied = [y+4];
+        svg.querySelectorAll('.kodex-analysis-level-label, .kodex-history-axis-label').forEach(function (tick) {
+            if (Number(tick.getAttribute('x')) < right) return;
+            var original = Number(tick.getAttribute('y'));
+            var pos = original;
+            for (var offset = 0; offset <= 300; offset++) {
+                pos = original + (offset % 2 ? -1 : 1) * Math.ceil(offset / 2);
+                if (pos >= 18 && pos <= 317 && occupied.every(function (v) { return Math.abs(v-pos) >= 15; })) break;
+            }
+            tick.setAttribute('y', pos);
+            occupied.push(pos);
+        });
+    }
+
     function addChartSectionLabel(svg, text, x, y) {
         var label = makeSvg('text', { x: x, y: y, 'class': 'kodex-history-section-label' });
         label.textContent = text;
@@ -3580,6 +3616,7 @@
 
         var analysisLevels = kodexAnalysisLevels(instrument);
         var priceValues = analysisLevels.map(function (level) { return level.value; });
+        var buyPrice = kodexBuyMarker(svg, priceValues);
         rows.forEach(function (row) { priceValues.push(row.high, row.low); });
         ['ma5', 'ma20', 'ma60', 'bbUpper', 'bbLower'].forEach(function (key) {
             priceOverlays.slice(startIndex, endIndex).forEach(function (row) {
@@ -3741,6 +3778,7 @@
         });
 
         appendKodexAnalysisLevels(svg, analysisLevels, priceY, margin.left, width - margin.right, priceTop, priceBottom);
+        appendBuyMarker(svg, buyPrice, priceY, width - margin.right);
 
         var tickIndexes = [0, Math.floor((rows.length - 1) / 4), Math.floor((rows.length - 1) / 2), Math.floor((rows.length - 1) * 3 / 4), rows.length - 1]
             .filter(function (value, index, values) { return values.indexOf(value) === index; });
@@ -4342,6 +4380,7 @@
 
         var analysisLevels = kodexAnalysisLevels(settings.analysisLevels);
         var priceValues = analysisLevels.map(function (level) { return level.value; });
+        var buyPrice = kodexBuyMarker(svg, priceValues);
         rows.forEach(function (row) {
             priceValues.push(row.high, row.low);
             [row.ma5, row.ma20, row.ma60, row.bbUpper, row.bbLower].forEach(function (value) {
@@ -4488,6 +4527,7 @@
         });
 
         appendKodexAnalysisLevels(svg, analysisLevels, priceY, margin.left, right, priceTop, priceBottom);
+        appendBuyMarker(svg, buyPrice, priceY, right);
 
         var tickIndexes = [0, Math.floor((rows.length - 1) / 4), Math.floor((rows.length - 1) / 2), Math.floor((rows.length - 1) * 3 / 4), rows.length - 1]
             .filter(function (value, index, values) { return values.indexOf(value) === index; });
