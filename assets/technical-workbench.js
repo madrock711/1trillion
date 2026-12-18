@@ -111,6 +111,12 @@
         el('mode').value = state.mode;
         var select = el('timeframe');
         var choices = timeframeChoices();
+        if (state.mode === 'intraday' && document.querySelector('[data-kodex-interval][data-chart-bound="true"]')) {
+            var nativeMinutes = Number(currentContext() && currentContext().interval || 5);
+            choices = ['1', '5', '15', '30', '60'].map(function (value) {
+                return Number(value) === nativeMinutes ? 'native' : value;
+            });
+        }
         if (choices.indexOf(state.timeframe) === -1) state.timeframe = 'native';
         clear(select);
         choices.forEach(function (choice) {
@@ -510,6 +516,14 @@
             state[mapping[id]] = this.value; pendingPoint = null; selectedIndex = null;
             if (id === 'mode' || id === 'symbol') { endReplay(); state.timeframe = 'native'; }
             if (id === 'mode') applyMode();
+            if (id === 'timeframe' && state.mode === 'intraday' && state.timeframe !== 'native') {
+                var intervalButton = document.querySelector('[data-kodex-interval="' + state.timeframe + '"]');
+                if (intervalButton && intervalButton.dataset.chartBound === "true") {
+                    state.timeframe = 'native';
+                    endReplay();
+                    intervalButton.click();
+                }
+            }
             persist(); schedule();
         }); });
         root.querySelectorAll('[data-tw-overlay]').forEach(function (input) { input.addEventListener('change', function () { state.overlays[this.dataset.twOverlay] = this.checked; persist(); schedule(); }); });

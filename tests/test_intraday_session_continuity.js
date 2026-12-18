@@ -151,7 +151,7 @@ const css = fs.readFileSync(path.join(__dirname, '../assets/market-dashboard.css
 const html = fs.readFileSync(path.join(__dirname, '../articles/market.html'), 'utf8');
 assert.ok(dashboard.includes("var bucketKey = sessionDate + '|' + bucket"), '서로 다른 거래일의 같은 시각 봉을 합치면 안 된다.');
 assert.ok(!dashboard.includes('rows.slice(-previousCount)'), '두 거래일 원자료를 한 거래일로 다시 잘라내면 안 된다.');
-assert.ok(dashboard.includes('intradayWindowEntries(indexRows, selectedKodexIntradayDate, intradayNavigatorSessionCount)'), '선택 거래일에는 최대 네 거래일을 연결해야 한다.');
+assert.ok(dashboard.includes('intradayWindowEntries(indexRows, selectedKodexIntradayDate, intradayNavigatorSessionCount)'), '선택 거래일에는 간격에 따른 거래일을 연결해야 한다.');
 assert.ok(dashboard.includes('intradayWindowEntries(indexRows, selectedKodexIntradayDate, intradayIndicatorWarmupSessionCount)'), '분봉 지표는 화면 밖 선행 거래일까지 계산해야 한다.');
 assert.ok(dashboard.includes('setIntradayDisplaySessions(day, visibleEntries)'), '계산 구간과 실제 표시 구간을 분리해야 한다.');
 assert.ok(dashboard.includes("formatHistoryDate(date) + ' · 오늘 장전'"), '장전 오늘 라벨이 유지되어야 한다.');
@@ -170,8 +170,8 @@ assert.ok(dashboard.includes('kospiWarmupSignature !== kospiIntradayRequestWarmu
 assert.ok(dashboard.includes('renderKospiIntradayChart();'), '보강된 선행 분봉으로 KOSPI 차트를 다시 그려야 한다.');
 assert.ok(dashboard.includes('item.indicatorWarmupDays = previous.indicatorWarmupDays'), '일시적인 갱신 실패가 이미 받은 선행 분봉을 지우면 안 된다.');
 assert.ok(css.includes('.intraday-session-divider'), '두 거래일의 경계를 차트에서 구분해야 한다.');
-assert.ok(html.includes('market-live-data.js?v=20261119-krx-session-02'), '임시 거래시간 수정은 이전 live-data 캐시를 우회해야 한다.');
-assert.ok(html.includes('market-dashboard.js?v=20261119-flow-history'), '과거 매매동향 수정은 이전 dashboard 캐시를 우회해야 한다.');
+assert.ok(html.includes('market-live-data.js?v=20261203-archive-momentum'), '임시 거래시간 수정은 이전 live-data 캐시를 우회해야 한다.');
+assert.ok(html.includes('market-dashboard.js?v=20261218-span'), '과거 매매동향 수정은 이전 dashboard 캐시를 우회해야 한다.');
 assert.ok(html.includes('data-kospi-intraday-source="../assets/data/kospi-intraday-index.json"'), 'KOSPI 완료 세션은 정적 보존 색인을 사용해야 한다.');
 assert.ok(dashboard.includes('fetchKospiIntradayArchiveDay('), '완료된 KOSPI 세션은 반복 원격 조회 대신 저장본을 사용해야 한다.');
 assert.ok(dashboard.includes('return request.catch(function (error)'), '저장본이 없는 오래된 선행 거래일 한 건의 실패가 전체 KOSPI 렌더를 취소하면 안 된다.');
@@ -211,3 +211,24 @@ testCsatIntradaySession().then(() => {
     console.error(error);
     process.exitCode = 1;
 });
+
+// 260개 거래일 중 과거 거래일을 선택해도 이후 자료나 예열 봉을 표시하지 않는다.
+{
+    const vm = require('node:vm');
+    const scope = vm.createContext({});
+    for (const name of ['syncIntradayWindow','intradayWindowEntries','setIntradayDisplaySessions','intradayDisplayRows']) {
+        const start = dashboard.indexOf('    function ' + name + '(');
+        vm.runInContext(dashboard.slice(start, dashboard.indexOf('\n    }',start)+6), scope);
+    }
+    const history = Array.from({length:260}, (_,i)=>({date:new Date(Date.UTC(2025,0,i+1)).toISOString().slice(0,10),path:'archive'}));
+    for (const interval of [1,5,15,30,60,1]) {
+        scope.selectedKodexIntradayInterval = interval;
+        scope.syncIntradayWindow();
+        const entries = scope.intradayWindowEntries(history,history[249].date,scope.intradayNavigatorSessionCount);
+        const day = scope.setIntradayDisplaySessions({},entries);
+        const rows = scope.intradayDisplayRows(history,day);
+        assert.equal(rows.length,4*interval);
+        assert.equal(rows.at(-1).date,history[249].date);
+        assert.equal(scope.intradayIndicatorWarmupSessionCount,4*interval+10);
+    }
+}

@@ -29,6 +29,7 @@ const context = vm.createContext({
     },
     document: { getElementById: node },
     selectedKodexIntradayInterval: 5,
+    intradayNavigatorSessionCount: 20,
     technicalAnalysisSignatures: {},
     technicalAnalysisRequestedDates: {},
     kospiTechnicalHistory: [],

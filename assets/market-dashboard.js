@@ -200,7 +200,13 @@
         }
     }
 
+    function syncIntradayWindow() {
+        intradayNavigatorSessionCount = 4 * selectedKodexIntradayInterval;
+        intradayIndicatorWarmupSessionCount = intradayNavigatorSessionCount + 10;
+    }
+
     restoreTechnicalChartState();
+    syncIntradayWindow();
 
     function clear(node) {
         if (node && node.id && linkedChartViews[node.id]) delete linkedChartViews[node.id];
@@ -1096,6 +1102,10 @@
         if (summary) summary.textContent = technicalRangeStart <= 0 && technicalRangeEnd >= 100
             ? '전체 구간'
             : '선택 구간 ' + visible.length + '개 봉';
+        if (summary && selectedKodexChartMode === 'intraday' && visible.length) {
+            var sessions = new Set(visible.map(function (row) { return row.sessionDate || row.date; }));
+            summary.textContent = sessions.size + '거래일 · ' + visible.length + '개 봉';
+        }
     }
 
     function updateTechnicalRangeNavigator(rows) {
@@ -1561,6 +1571,9 @@
             button.addEventListener('click', function () {
                 clearLinkedChartSelection(false);
                 selectedKodexIntradayInterval = Number(button.getAttribute('data-kodex-interval')) || 5;
+                syncIntradayWindow();
+                technicalRangeStart = 0;
+                technicalRangeEnd = 100;
                 persistTechnicalChartState();
                 resetTechnicalChartHorizontalScroll();
                 renderSynchronizedTechnicalCharts();
@@ -1789,6 +1802,10 @@
     }
 
     function intradayDisplayRows(rows, day) {
+        if (day && day.displaySessionDates && day.displaySessionDates.length) {
+            var dates = new Set(day.displaySessionDates);
+            return rows.filter(function (row) { return dates.has(row.sessionDate || row.date || day.date); });
+        }
         if (window.MarketDashboardLive && typeof window.MarketDashboardLive.stableIntradayWindow === 'function') {
             return window.MarketDashboardLive.stableIntradayWindow(
                 rows || [], day && day.date, Number(day && day.displaySessionCount) || 0
@@ -2080,9 +2097,9 @@
         var liveDay = liveInstrument.liveIntradayDay || instrument.liveIntradayDay || null;
         var selectedEntry = indexRows.filter(function (row) { return row && row.date === selectedKodexIntradayDate; })[0] || null;
         var allowPrevious = Boolean(selectedEntry && selectedEntry.live && !selectedEntry.path);
-        var dates = indexRows.filter(function (row) { return Boolean(row && row.path); })
-            .map(function (row) { return row.date; }).filter(Boolean).slice(-12);
-        if (liveDay && dates.indexOf(liveDay.date) === -1) dates.push(liveDay.date);
+        var dates = indexRows.filter(function (row) { return Boolean(row && row.path && row.date <= selectedKodexIntradayDate); })
+            .map(function (row) { return row.date; }).filter(Boolean).slice(-intradayIndicatorWarmupSessionCount);
+        if (liveDay && liveDay.date <= selectedKodexIntradayDate && dates.indexOf(liveDay.date) === -1) dates.push(liveDay.date);
         if (!dates.length || !indexUrl || !liveMarketSource) {
             readout.textContent = '거래량 모멘텀 원자료를 불러오는 중입니다.';
             showCompositeMomentumStatus('거래량 모멘텀 계산 중');
@@ -3322,7 +3339,7 @@
         var rolling = windowEntries.length > 1;
         var kospiLive = latestLiveData && findById(latestLiveData.markets, 'KOSPI');
         var kospiWarmupDays = kospiLive && kospiLive.indicatorWarmupDays || [];
-        var kospiWarmupSignature = intradayWarmupSignature(kospiWarmupDays);
+        var kospiWarmupSignature = selectedKodexIntradayInterval + ':' + intradayWarmupSignature(kospiWarmupDays);
         var marketStatus = kospiLive && kospiLive.marketStatus || '';
         var includeCurrentSession = !selectedIsCurrent
             || marketStatus === 'OPEN'
@@ -3342,10 +3359,10 @@
             (olderDays || []).concat(days || []).filter(Boolean).forEach(function (day) {
                 primaryByDate[day.date] = day;
             });
-            var requiredDates = visibleEntries.map(function (entry) { return entry.date; }).filter(function (date) {
-                return date !== selectedDate || includeCurrentSession;
+            if (includeCurrentSession && !primaryByDate[selectedDate]) return null;
+            var availableEntries = visibleEntries.filter(function (entry) {
+                return primaryByDate[entry.date] || (!includeCurrentSession && entry.date === selectedDate);
             });
-            if (requiredDates.some(function (date) { return !primaryByDate[date]; })) return null;
             var previousDay = primaryByDate[previousEntry.date] || null;
             var currentDay = primaryByDate[selectedDate]
                 || kospiIntradayViewCache[selectedDate] && kospiIntradayViewCache[selectedDate].day
@@ -3358,7 +3375,7 @@
             );
             return previousDay ? setIntradayDisplaySessions(
                 window.MarketDashboardLive.buildRollingIntradayDays(combinedDays, selectedDate),
-                visibleEntries
+                availableEntries
             ) : null;
         }
 
@@ -3388,7 +3405,7 @@
         var cachedOlderDays = olderDates.map(function (date) {
             return kospiIntradayViewCache[date] && kospiIntradayViewCache[date].day || null;
         }).filter(Boolean);
-        var cached = cachedDays.every(Boolean) ? makeVisibleDay(cachedDays, cachedOlderDays) : null;
+        var cached = cachedDays.every(Boolean) && cachedOlderDays.length === olderDates.length ? makeVisibleDay(cachedDays, cachedOlderDays) : null;
         var forceRefresh = kospiIntradayForceRefresh;
         kospiIntradayForceRefresh = false;
         if (cached) {
@@ -3452,6 +3469,7 @@
                 );
             }
             var olderRequests = olderDates.map(function (date) {
+                if (kospiIntradayViewCache[date]) return Promise.resolve(kospiIntradayViewCache[date].day);
                 var request = archivedDates[date] ? fetchArchivedDay(date) : window.MarketDashboardLive.fetchKospiMinutePressureDays(
                     window.fetch.bind(window), sourceBaseUrl, [date],
                     { concurrencyLimit: 1, signal: controller && controller.signal }
@@ -4368,6 +4386,12 @@
         if (settings.showStochasticSlow) overlayRows = stochasticSlowRows(overlayRows, 20, 12, 12);
         if (svg.id === 'kodex-history-chart') overlayRows = rsiMfiRows(overlayRows);
         var displayRows = intradayDisplayRows(overlayRows, day);
+        if (svg.id === 'kodex-history-chart') {
+            var sessionCount = new Set(displayRows.map(function (row) { return row.sessionDate || row.date; })).size;
+            var span = document.getElementById('kodex-session-span');
+            if (span) span.textContent = interval + '분봉 · 전체 ' + sessionCount + '거래일'
+                + (sessionCount < intradayNavigatorSessionCount ? ' (보유 자료 기준)' : '');
+        }
         var symbol = svg.id === 'tqqq-history-chart' ? 'TQQQ' : 'KODEX';
         publishTechnicalAnalysisData(symbol, 'intraday', displayRows, { interval: interval, date: day && day.date });
         rememberTechnicalRangePreview(svg, displayRows, '0 0 1000 590', [{ key: 'close' }]);
@@ -4672,6 +4696,8 @@
         if (!svg || !summary || !readout) return;
         clear(svg);
         clear(summary);
+        var span = document.getElementById('kodex-session-span');
+        if (span) span.textContent = '';
         var indexRows = setKodexChartControls(instrument);
         var title = document.getElementById('kodex-history-title');
         svg.classList.toggle('is-intraday', selectedKodexChartMode === 'intraday');
