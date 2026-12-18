@@ -60,6 +60,7 @@
         const note = panel.querySelector('p');
         note.textContent = '';
         const caption = panel.querySelector('small');
+        delete panel.dataset.buyPrice;
         if (!info) {
             caption.textContent = '정규장 시가와 일봉 확인 대기 중 · 시가가 확인되면 매수 기준가를 표시합니다.';
             return;
@@ -75,12 +76,14 @@
         if (closed) {
             const close = session.value ?? session.close ?? (last.date === day ? last.close : null);
             if (half && Number.isFinite(close) && close > 0) {
-                buy.textContent = '다음 거래일 예상 돌파가 '+won(target(session,close));
+                panel.dataset.buyPrice = target(session,close);
+                buy.textContent = '다음 거래일 예상 돌파가 '+won(Number(panel.dataset.buyPrice));
                 rule.textContent = '종가 '+won(close)+'에 출발할 경우입니다. 개장하면 실제 시가로 다시 계산합니다.';
             } else if (!half) {
                 rule.textContent = '고가와 저가가 같아 다음 거래일 매수 신호가 없습니다.';
             }
         } else if (price) {
+            panel.dataset.buyPrice = price;
             rule.textContent += hit ? ' · 추가 매수 없음' : ' · 기준가에 처음 닿으면 매수';
         }
         sell.textContent = hit ? '다음 거래일 개장 시 전량 매도' : '매도 대기 물량 없음';
