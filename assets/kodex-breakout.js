@@ -38,6 +38,14 @@
         return { trades, curve, drawdown };
     }
     if (typeof module !== 'undefined') { module.exports = Object.assign(simulate, { plan, target }); return; }
+    window.kodexBreakoutPrices = function () {
+        const prices = new Map();
+        for (let i = 1; i < rows.length; i++) {
+            const price = target(rows[i-1], rows[i].open);
+            if (price) prices.set(rows[i].date, price);
+        }
+        return prices;
+    };
     const root = document.getElementById('breakout');
     if (!root) return;
     const get = selector => root.querySelector(selector);
