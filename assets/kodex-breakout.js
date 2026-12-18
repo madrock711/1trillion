@@ -1,7 +1,7 @@
 (function () {
     'use strict';
-    function target(prev, open) {
-        return prev.high > prev.low ? Math.ceil((open + (prev.high - prev.low) / 2) / 5) * 5 : null;
+    function target(prev) {
+        return Number.isFinite(prev.close) && prev.high > prev.low ? Math.ceil((prev.close + (prev.high - prev.low) / 2) / 5) * 5 : null;
     }
     function plan(data, quote, date) {
         const latest = data.at(-1);
@@ -11,11 +11,11 @@
         if (day < latest.date || day > date || (quote.marketStatus === 'OPEN' && day !== date)) return null;
         const prev = latest.date === day ? data.at(-2) : latest;
         if (!prev) return null;
-        const price = target(prev, quote.open);
+        const price = target(prev);
         const earlier = data[data.indexOf(prev)-1];
-        const old = earlier && target(earlier, prev.open);
+        const old = earlier && target(earlier);
         return { day, prev, price, hit: price !== null && quote.high >= price,
-            exit: old && prev.high >= old ? old : null, closed: quote.marketStatus === 'CLOSE' };
+            exit: old && prev.high >= old ? Math.max(old, prev.open) : null, closed: quote.marketStatus === 'CLOSE' };
     }
     function simulate(rows, start, end, cost) {
         const trades = [];
@@ -25,13 +25,14 @@
         for (let i = start; i < end; i++) {
             const prev = rows[i - 1], today = rows[i], next = rows[i + 1];
             const range = prev.high - prev.low;
-            const entry = target(prev, today.open);
-            if (range > 0 && today.high >= entry) {
+            const level = target(prev);
+            const entry = Math.max(level, today.open);
+            if (level && today.high >= entry) {
                 const net = next.open / entry * factor;
                 capital *= net;
                 peak = Math.max(peak, capital);
                 drawdown = Math.min(drawdown, capital / peak - 1);
-                trades.push([today.date, today.open, range, entry, next.date, next.open, net - 1, capital - 1]);
+                trades.push([today.date, prev.close, range, level, today.open, entry, next.date, next.open, net - 1, capital - 1]);
             }
             curve.push([capital - 1, next.open / rows[start].open * factor - 1]);
         }
@@ -40,8 +41,8 @@
     if (typeof module !== 'undefined') { module.exports = Object.assign(simulate, { plan, target }); return; }
     window.kodexBreakoutPrices = function () {
         const prices = new Map();
-        for (let i = 1; i < rows.length; i++) {
-            const price = target(rows[i-1], rows[i].open);
+        for (let i = 0; i < rows.length; i++) {
+            const price = target(rows[i]);
             if (price) prices.set(rows[i].date, price);
         }
         return prices;
@@ -59,52 +60,38 @@
     function showPlan() {
         const date = new Date(Date.now()+9*3600000).toISOString().slice(0,10);
         const last = rows.at(-1);
-        const session = last && last.date < date && (!quote || quote.marketStatus === 'PREOPEN')
-            ? { ...last, asOf: last.date+'T15:30:00+09:00', marketStatus: 'CLOSE' } : quote;
-        const info = plan(rows, session, date);
-        panel.querySelector('.half-grid').hidden = !info;
-        const label = panel.querySelector('label');
-        label.hidden = true;
+        const info = quote && plan(rows, quote, date);
+        const closed = info && info.closed;
+        // 당일 시세가 아직 없어도 직전 일봉으로 기준가를 먼저 표시한다.
+        const base = closed ? { high: quote.high, low: quote.low,
+            close: quote.value ?? (last.date === info.day ? last.close : null), date: info.day }
+            : info ? info.prev : last?.date === date ? rows.at(-2) : last;
+        panel.querySelector('.half-grid').hidden = !base;
         const note = panel.querySelector('p');
         note.textContent = '';
         const caption = panel.querySelector('small');
         delete panel.dataset.buyPrice;
-        if (!info) {
-            caption.textContent = '정규장 시가와 일봉 확인 대기 중 · 시가가 확인되면 매수 기준가를 표시합니다.';
+        if (!base) {
+            caption.textContent = '직전 거래일의 일봉을 확인하고 있습니다.';
             return;
         }
-        const { day, prev, price, hit, exit, closed } = info;
         const [buy,sell] = panel.querySelectorAll('b');
         const [rule,why] = panel.querySelectorAll('span');
-        caption.textContent = day+' · '+(session !== quote?'최근 일봉 기준 · 최신 시세 확인 전':closed?'정규장 마감':session.shortTimeLabel+' 기준')+(session.delayed?' · 지연 시세':'')+' · 모의 거래';
-        const base = closed ? session : prev;
-        const half = (base.high-base.low)/2;
-        buy.textContent = price ? day+' · '+won(price)+(hit?' 도달':closed?' 미도달':' 돌파 대기') : '매수 신호 없음';
-        rule.textContent = '당일 고가 '+won(session.high);
-        if (closed) {
-            const close = session.value ?? session.close ?? (last.date === day ? last.close : null);
-            if (half && Number.isFinite(close) && close > 0) {
-                panel.dataset.buyPrice = target(session,close);
-                buy.textContent = '다음 거래일 예상 돌파가 '+won(Number(panel.dataset.buyPrice));
-                rule.textContent = '종가 '+won(close)+'에 출발할 경우입니다. 개장하면 실제 시가로 다시 계산합니다.';
-            } else if (!half) {
-                rule.textContent = '고가와 저가가 같아 다음 거래일 매수 신호가 없습니다.';
-            }
-        } else if (price) {
-            panel.dataset.buyPrice = price;
-            rule.textContent += hit ? ' · 추가 매수 없음' : ' · 기준가에 처음 닿으면 매수';
-        }
-        sell.textContent = hit ? '다음 거래일 개장 시 전량 매도' : '매도 대기 물량 없음';
-        why.textContent = hit ? day+' 기준가 '+won(price)+' 도달 · 매수 가정 · 매도가는 다음 시가로 확정됩니다.' : day+' 기준 '+(price ? won(price)+' 미도달' : '매수 신호 없음')+' · 매수하면 다음 거래일 시가에 매도합니다.';
-        if (exit) note.textContent = prev.date+' 매수 '+won(exit)+' → '+day+' 시가 매도 '+won(session.open)+' · 비용 전 '+pct(session.open/exit-1);
-        if (closed && half) {
-            label.hidden = false;
-            const input = label.querySelector('input');
-            input.oninput = () => {
-                label.querySelector('output').textContent = input.value && input.validity.valid ? '예상 매수 기준가 '+won(target(base,input.valueAsNumber)) : '';
-            };
-            input.oninput();
-        }
+        const level = target(base);
+        const active = info && !closed;
+        caption.textContent = base.date+' 마감 기준 · 모의 거래'+(active?' · '+quote.shortTimeLabel+' 시세':'');
+        if (level) panel.dataset.buyPrice = level;
+        buy.textContent = level ? (active?'당일':'다음 거래일')+' 돌파가 '+won(level) : '매수 기준 없음';
+        rule.textContent = level ? '종가 '+won(base.close)+' + 고저 차의 절반 '+won((base.high-base.low)/2)+' · 5원 단위 올림' : '종가가 없거나 고가와 저가가 같습니다.';
+        sell.textContent = '매수한 다음 거래일 시가';
+        why.textContent = '매수 기준가는 개장 후에도 바뀌지 않습니다.';
+        if (!info) return;
+        const {day, prev, price, hit, exit} = info;
+        sell.textContent = hit ? '다음 거래일 시가에 전량 매도' : '매도 대기 물량 없음';
+        why.textContent = day+' '+(!price ? '신호 없음' : '기준가 '+won(price)+(hit
+            ? (quote.open > price ? ' · 시가 '+won(quote.open)+'에 매수 가정' : ' 도달 · 기준가 매수 가정')
+            : ' 미도달'));
+        if (exit) note.textContent = prev.date+' 매수 '+won(exit)+' → '+day+' 시가 매도 '+won(quote.open)+' · 비용 전 '+pct(quote.open/exit-1);
     }
     window.addEventListener('kodex-session-price', event => { quote = event.detail; showPlan(); });
     function plot(curve) {
@@ -137,14 +124,14 @@
         const {trades, curve, drawdown} = simulate(rows,a,b,cost.valueAsNumber);
         const [net,hold] = curve.at(-1);
         status.textContent = rows[a].date+' ~ '+rows[b].date+' · 편도 비용 '+cost.value+'% · '+trades.length+'회 거래';
-        const wins = trades.filter(t => t[6] > 0).length;
+        const wins = trades.filter(t => t[8] > 0).length;
         get('.bt-stats').textContent = '누적 '+pct(net)+'　단순 보유 '+pct(hold)+'　승률 '+(trades.length?pct(wins/trades.length):'—')+'　최대 낙폭 '+pct(drawdown);
         plot(curve);
         const body = get('tbody');
         body.replaceChildren();
         for (const trade of trades.reverse()) {
             const tr = body.insertRow();
-            trade.forEach((v,i) => tr.insertCell().textContent = i>=6 ? pct(v) : v.toLocaleString('ko-KR'));
+            trade.forEach((v,i) => tr.insertCell().textContent = i>=8 ? pct(v) : v.toLocaleString('ko-KR'));
         }
         get('.bt-list').hidden = !trades.length;
         result.hidden = false;
