@@ -1037,8 +1037,8 @@
     <script defer src="../assets/technical-analysis-engine.js?v=20261013-02"></script>
     <script defer src="../assets/market-private-config.js?v=20261105-nh-online-01"></script>
     <script defer src="../assets/price-cursor.js?v=1"></script>
-    <script defer src="../assets/market-dashboard.js?v=20261218-session"></script>
-    <script defer src="../assets/kodex-breakout.js?v=5"></script>
+    <script defer src="../assets/market-dashboard.js?v=20261218-fixed"></script>
+    <script defer src="../assets/kodex-breakout.js?v=6"></script>
     <script defer src="../assets/technical-workbench.js?v=20261218-cursor"></script>
 </head>
 <body>
@@ -1907,18 +1907,17 @@
                     </div>
                     <div class="kodex-history-summary" id="kodex-history-summary"></div>
                     <section id="half-plan" aria-label="0.5 법칙 매매 기준">
-                        <strong>0.5 법칙 · 매매 기준</strong>
+                        <strong>전일 종가 기준 · 0.5 돌파</strong>
                         <small>일봉과 정규장 시세를 확인하고 있습니다.</small>
                         <div class="half-grid">
                             <div>매수 기준<b></b><span></span></div>
                             <div>매도 기준<b></b><span></span></div>
                         </div>
                         <p></p>
-                        <label hidden>예상 시가로 계산 <input type="number" min="5" step="5" inputmode="numeric" placeholder="시가 입력 (원)"> <output></output></label>
                     </section>
                     <details id="breakout">
-                        <summary>0.5 법칙 백테스트 · KODEX 레버리지 일봉</summary>
-                        <p>오늘 시가 + (전일 고가 − 전일 저가) × 0.5에 도달하면 매수하고 다음 거래일 시가에 매도합니다. <a href="https://youtube.com/shorts/x5fBdDht5xU">원본 영상</a></p>
+                        <summary>전일 종가 기준 0.5 돌파 백테스트 · KODEX 레버리지 일봉</summary>
+                        <p>전일 종가 + (전일 고가 − 전일 저가) × 0.5에 도달하면 매수하고 다음 거래일 시가에 매도합니다. <a href="https://youtube.com/shorts/x5fBdDht5xU">영상의 시가 기준 공식</a>을 전일 종가 기준으로 바꿨습니다.</p>
                         <form>
                             <label>시작일<input type="date" name="start" required></label>
                             <label>종료일<input type="date" name="end" required></label>
@@ -1932,9 +1931,9 @@
                             <svg viewBox="0 0 640 160" role="img" aria-label="거래일 시가 기준 누적 수익률 비교"></svg>
                             <p>시작일 시가부터 종료일 시가까지 전액 재투자합니다. 종료일에는 매도만 합니다. 단순 보유에도 같은 매수·매도 비용을 적용합니다. 최대 낙폭은 매도 후 잔액 기준입니다.</p>
                             <div class="bt-list" tabindex="0">
-                                <table><thead><tr><th>매수일</th><th>시가</th><th>전일 고저 차</th><th>매수가</th><th>매도일</th><th>매도가</th><th>순수익률</th><th>누적</th></tr></thead><tbody></tbody></table>
+                                <table><thead><tr><th>매수일</th><th>전일 종가</th><th>전일 고저 차</th><th>돌파가</th><th>시가</th><th>매수가</th><th>매도일</th><th>매도가</th><th>순수익률</th><th>누적</th></tr></thead><tbody></tbody></table>
                             </div>
-                            <p>전일 고저 차가 0이면 건너뜁니다. 매수가는 5원 단위로 올림하고 고가가 닿으면 전량 체결된 것으로 봅니다. 밤사이 가격 변동은 포함하며 호가 공백과 분배금은 따로 계산하지 않습니다.</p>
+                            <p>전일 고저 차가 0이면 건너뜁니다. 돌파가는 5원 단위로 올립니다. 시가가 돌파가보다 높으면 시가에, 그 외에는 돌파가에 처음 닿을 때 전량 매수한 것으로 봅니다. 밤사이 가격 변동은 포함하며 호가 공백과 분배금은 따로 계산하지 않습니다.</p>
                         </div>
                     </details>
                 </section>
