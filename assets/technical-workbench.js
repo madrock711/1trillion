@@ -242,6 +242,7 @@
             chart.appendChild(svg('line', { x1: left, x2: right, y1: py, y2: py, 'class': 'tw-grid' }));
             chart.appendChild(svg('text', { x: right + 8, y: py + 4, 'class': 'tw-axis' }, number(inverseY(py))));
         }
+        window.bindPriceCursor(chart, left, right, top, bottom, function (py) { return number(inverseY(py)); });
         var defs = svg('defs'); var clip = svg('clipPath', { id: 'tw-price-clip' });
         clip.appendChild(svg('rect', { x: left, y: top, width: right - left, height: bottom - top })); defs.appendChild(clip); chart.appendChild(defs);
         var plot = svg('g', { 'clip-path': 'url(#tw-price-clip)' }); chart.appendChild(plot);

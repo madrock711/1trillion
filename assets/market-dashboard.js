@@ -2161,6 +2161,9 @@
             label.textContent = formatter(maxValue - (maxValue - minValue) * index / 4);
             svg.appendChild(label);
         }
+        window.bindPriceCursor(svg, left, right, top, bottom, function (y) {
+            return formatter(maxValue - (y - top) / (bottom - top) * (maxValue - minValue));
+        });
     }
 
     function kodexAnalysisLevels(instrumentOrLevels) {
