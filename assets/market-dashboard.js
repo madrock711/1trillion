@@ -2231,6 +2231,25 @@
         return price;
     }
 
+    function appendSessionBreakout(svg, marker, priceY, left, right) {
+        var y = priceY(marker.price);
+        var x = marker.x;
+        var title = marker.date + ' 돌파가 ' + formatPrice(marker.price, '원');
+        var group = makeSvg('g', { 'class': 'session-breakout', tabindex: '0', role: 'img', 'aria-label': title });
+        group.appendChild(makeSvg('circle', { cx: x, cy: y, r: 8, fill: 'transparent' }));
+        group.appendChild(makeSvg('polygon', {
+            points: x + ',' + y + ' ' + (x+8) + ',' + (y-5) + ' ' + (x+8) + ',' + (y+5)
+        }));
+        var tip = makeSvg('g', { 'class': 'session-breakout-tip',
+            transform: 'translate(' + Math.min(right-210, Math.max(left, x-105)) + ' 4)' });
+        tip.appendChild(makeSvg('rect', { width: 210, height: 24, rx: 4, fill: '#102126' }));
+        var text = makeSvg('text', { x: 105, y: 17, 'text-anchor': 'middle', fill: '#fff', 'font-size': 13 });
+        text.textContent = title;
+        tip.appendChild(text);
+        group.appendChild(tip);
+        svg.appendChild(group);
+    }
+
     function appendBuyMarker(svg, price, priceY, right) {
         if (!price) return;
         var y = priceY(price);
@@ -4390,6 +4409,17 @@
                 if (Number.isFinite(value)) priceValues.push(value);
             });
         });
+        var markers = [];
+        var breakoutPrices = svg.id === 'kodex-history-chart' && window.kodexBreakoutPrices
+            ? window.kodexBreakoutPrices() : null;
+        if (breakoutPrices) rows.forEach(function (row, index) {
+            if (!index || rowDate(rows[index-1]) === rowDate(row)) return;
+            var date = rowDate(rows[index-1]);
+            var price = breakoutPrices.get(date);
+            if (!price) return;
+            priceValues.push(price);
+            markers.push({ date: date, price: price, x: xFor(index) - xStep / 2 });
+        });
         var minPrice = Math.min.apply(Math, priceValues);
         var maxPrice = Math.max.apply(Math, priceValues);
         var priceSpread = Math.max(maxPrice - minPrice, Math.abs(maxPrice || 1) * 0.005);
@@ -4553,6 +4583,9 @@
             ariaLabel: function (row) { return formatHistoryDate(rowDate(row)) + ' ' + row.time; }
         });
 
+        markers.forEach(function (marker) {
+            appendSessionBreakout(svg, marker, priceY, margin.left, right);
+        });
         var latest = rows[rows.length - 1];
         updateReadout(latest);
         var currentRows = day.rolling ? rows.filter(function (row) { return rowDate(row) === day.date; }) : rows;

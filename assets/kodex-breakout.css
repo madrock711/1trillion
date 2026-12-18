@@ -24,3 +24,7 @@
 #half-plan, #kodex-history-chart { --half-buy-color:#62e6bc; }
 #kodex-history-chart .half-buy-marker { pointer-events:none; }
 #kodex-history-chart .half-buy-marker :is(text,polygon) { fill:var(--half-buy-color); font-size:13px; font-weight:800; }
+
+.session-breakout polygon { fill:var(--half-buy-color); stroke:#102126; stroke-width:1; }
+.session-breakout-tip { visibility:hidden; pointer-events:none; }
+.session-breakout:is(:hover,:focus-visible) .session-breakout-tip { visibility:visible; }
