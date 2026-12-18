@@ -70,12 +70,21 @@
         caption.textContent = day+' · '+(session !== quote?'최근 일봉 기준 · 최신 시세 확인 전':closed?'정규장 마감':session.shortTimeLabel+' 기준')+(session.delayed?' · 지연 시세':'')+' · 모의 거래';
         const base = closed ? session : prev;
         const half = (base.high-base.low)/2;
-        buy.textContent = !half ? '거래 없음' : closed ? '다음 거래일 시가 + '+won(half) : won(price)+(hit?' · 이미 도달':' · 돌파 대기');
-        rule.textContent = !half ? '고가와 저가가 같습니다.' : closed
-            ? '고가 '+won(base.high)+' − 저가 '+won(base.low)+'의 절반을 더해 5원 단위로 올립니다.'
-            : '시가 '+won(session.open)+' + '+won(half)+' · '+(hit?'추가 매수 없음':'처음 도달할 때만 매수');
+        buy.textContent = price ? day+' · '+won(price)+(hit?' 도달':closed?' 미도달':' 돌파 대기') : '매수 신호 없음';
+        rule.textContent = '당일 고가 '+won(session.high);
+        if (closed) {
+            const close = session.value ?? session.close ?? (last.date === day ? last.close : null);
+            if (half && Number.isFinite(close) && close > 0) {
+                buy.textContent = '다음 거래일 예상 돌파가 '+won(target(session,close));
+                rule.textContent = '종가 '+won(close)+'에 출발할 경우입니다. 개장하면 실제 시가로 다시 계산합니다.';
+            } else if (!half) {
+                rule.textContent = '고가와 저가가 같아 다음 거래일 매수 신호가 없습니다.';
+            }
+        } else if (price) {
+            rule.textContent += hit ? ' · 추가 매수 없음' : ' · 기준가에 처음 닿으면 매수';
+        }
         sell.textContent = hit ? '다음 거래일 개장 시 전량 매도' : '매도 대기 물량 없음';
-        why.textContent = hit ? day+'에 '+won(price)+' 매수 가정 · 매도가는 다음 시가로 확정됩니다.' : day+' 기준 '+(price ? won(price)+' 미도달' : '매수 신호 없음')+' · 매수하면 다음 거래일 시가에 매도합니다.';
+        why.textContent = hit ? day+' 기준가 '+won(price)+' 도달 · 매수 가정 · 매도가는 다음 시가로 확정됩니다.' : day+' 기준 '+(price ? won(price)+' 미도달' : '매수 신호 없음')+' · 매수하면 다음 거래일 시가에 매도합니다.';
         if (exit) note.textContent = prev.date+' 매수 '+won(exit)+' → '+day+' 시가 매도 '+won(session.open)+' · 비용 전 '+pct(session.open/exit-1);
         if (closed && half) {
             label.hidden = false;

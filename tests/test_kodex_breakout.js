@@ -23,3 +23,5 @@ assert.equal(simulate.plan(data,quote,'2026-12-19'),null);
 quote.marketStatus='CLOSE';
 assert.equal(simulate.plan(data,quote,'2026-12-19').closed,true);
 assert.equal(simulate.target(quote,105),115);
+
+assert.equal(simulate.target({high:55630, low:52805},53455),54870);
