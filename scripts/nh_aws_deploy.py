@@ -166,8 +166,8 @@ def prepare_change_set(sts, cloudformation, s3, subject_path, *, code_dir=CODE_D
     """패키지 업로드와 변경 세트 생성까지만 수행하고 실행은 하지 않는다."""
     resources = checked_bootstrap(sts, cloudformation)
     template = read_template(template_path)
-    subject = load_subject(subject_path)
     change_type = change_set_type(cloudformation, resources["CloudFormationRoleArn"])
+    subject = load_subject(subject_path) if change_type == 'CREATE' else None
     package, digest = package_code(code_dir)
     guarded = package_guard_enabled(package)
     bucket = resources["ArtifactBucketName"]
@@ -187,7 +187,8 @@ def prepare_change_set(sts, cloudformation, s3, subject_path, *, code_dir=CODE_D
     response = cloudformation.create_change_set(
         StackName=STACK_NAME, ChangeSetName=name, ChangeSetType=change_type,
         TemplateBody=template, RoleARN=resources["CloudFormationRoleArn"],
-        Parameters=[{"ParameterKey": key, "ParameterValue": value} for key, value in parameters.items()],
+        Parameters=[{"ParameterKey": key, "ParameterValue": value} if value is not None else
+                    {"ParameterKey": key, "UsePreviousValue": True} for key, value in parameters.items()],
         Tags=[{"Key": "Project", "Value": "yeonma-nh-private"}],
         ClientToken=secrets.token_hex(16))
     change_id = response.get("Id")

@@ -122,6 +122,31 @@ def _sessions(config):
     return SESSION_STORE
 
 
+def _hourly():
+    from datetime import datetime, timezone, timedelta
+    from urllib.request import Request, urlopen
+    import math
+    result = {}
+    for name, ticker in [('KOSPI', '%5EKS11'), ('KODEX', '122630.KS')]:
+        url = 'https://query1.finance.yahoo.com/v8/finance/chart/' + ticker + '?range=2y&interval=60m'
+        with urlopen(Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=5) as response:
+            chart = json.loads(response.read(2000000))['chart']['result'][0]
+        if chart['meta']['symbol'] != ticker.replace('%5E', '^'):
+            raise ValueError('unexpected symbol')
+        quote = chart['indicators']['quote'][0]
+        days = {}
+        for i, stamp in enumerate(chart['timestamp']):
+            t = datetime.fromtimestamp(stamp, timezone(timedelta(hours=9)))
+            prices = [quote[k][i] for k in ('open', 'high', 'low', 'close')]
+            if not 9 <= t.hour <= 15 or not all(v and math.isfinite(v) and v > 0 for v in prices):
+                continue
+            days.setdefault(t.date().isoformat(), []).append([t.hour, *prices, quote['volume'][i] or None])
+        if not days:
+            raise ValueError('empty history')
+        result[name] = {d: days[d] for d in sorted(days)[-250:]}
+    return result
+
+
 def _session_response(event, config, path, method, origin):
     expected = {SESSION_LOGIN: "POST", SESSION_LOGOUT: "POST", SESSION_STATE: "GET", SESSION_FLOW: "GET"}
     if method != expected[path]:
@@ -155,6 +180,8 @@ def _session_response(event, config, path, method, origin):
         return response
     if path == SESSION_STATE:
         return _response(200, session, origin)
+    if (event.get('queryStringParameters') or {}).get('history') == '60m':
+        return _response(200, _hourly(), origin)
     date = (event.get('queryStringParameters') or {}).get('date')
     if date is not None and (not isinstance(date, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date)):
         return _response(400, {'error': 'invalid date'}, origin)

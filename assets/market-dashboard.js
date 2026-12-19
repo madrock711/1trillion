@@ -1843,17 +1843,22 @@
     var hourlyRequest;
     function extendHourlyDay(day, interval, symbol) {
         if (!day || interval !== 60 || !day.displaySessionDates || day.displaySessionDates.length >= 240) return day;
+        if (!privateAuthSession || !privateAuthConfig()) return day;
         if (!hourlyHistory) {
             if (!hourlyRequest) {
-                hourlyRequest = fetch('../assets/data/korea-hourly.json?v=1').then(function (response) {
+                var owner = privateAuthSession;
+                hourlyRequest = fetch(privateAuthConfig().apiUrl + '?history=60m', {
+                    credentials: 'include', cache: 'no-store'
+                }).then(function (response) {
                     if (!response.ok) throw new Error('60분봉 조회 실패');
                     return response.json();
                 }).then(function (data) {
+                    if (owner !== privateAuthSession || !data.KOSPI || !data.KODEX) return;
                     hourlyHistory = data;
                     if (selectedKodexChartMode === 'intraday' && selectedKodexIntradayInterval === 60) {
                         renderSynchronizedTechnicalCharts();
                     }
-                }).catch(function () { hourlyRequest = null; });
+                }).catch(function () { if (owner === privateAuthSession) hourlyRequest = null; });
             }
             return day;
         }
@@ -3940,6 +3945,8 @@
     function resetPrivateAuth(message) {
         privateAuthAttempt += 1;
         privateAuthSession = null;
+        hourlyHistory = hourlyRequest = null;
+        if (typeof selectedKodexIntradayInterval !== 'undefined' && selectedKodexIntradayInterval === 60) renderSynchronizedTechnicalCharts();
         if (privateAuthExpiryTimer) window.clearTimeout(privateAuthExpiryTimer);
         privateAuthExpiryTimer = null;
         privateFlowState = { status: 'idle', tradeDate: '', fetchedAt: '', market: '', amount: [], quantity: [] };
@@ -4001,6 +4008,7 @@
         if (signOut) { signOut.hidden = false; signOut.disabled = false; }
         if (googleButton) googleButton.hidden = true;
         privateAuthMessage('구글 계정으로 로그인했습니다.');
+        if (typeof selectedKodexIntradayInterval !== 'undefined' && selectedKodexIntradayInterval === 60) renderSynchronizedTechnicalCharts();
         privateAuthExpiryTimer = window.setTimeout(function () {
             resetPrivateAuth('로그인이 만료됐습니다. 다시 로그인해 주세요.');
         }, Math.min(2147483647, Math.max(0, payload.expiresAt * 1000 - Date.now())));

@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync('assets/market-analysis-entry.js', 'utf8');
-const dashboard = fs.readFileSync('assets/market-dashboard.js', 'utf8');
+const dashboard = fs.readFileSync('assets/market-dashboard.js', 'utf8').replace(/\r\n/g, '\n');
 const clickBinding = dashboard.slice(dashboard.indexOf('    viewLinks.forEach(function (link) {\n        link.addEventListener'), dashboard.indexOf("    window.addEventListener('popstate'"));
 
 function scenario(initialView, mobile = false) {
