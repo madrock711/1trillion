@@ -12,6 +12,8 @@ const nodes = Object.fromEntries(['kodex-private-auth', 'kodex-private-signin', 
 let calls = [], status = 200, payload, pending;
 const session = () => ({ authenticated: true, expiresAt: Math.floor(Date.now() / 1000) + 604800, csrfToken: 'a'.repeat(64) });
 const ctx = { URL, Date, Number, Array, Boolean, Math, AbortController,
+    privateFlowByDate: new Map(), privateFlowRetryAt: new Map(), savedKodexFlow: 'off',
+    persistTechnicalChartState() {}, setKodexFlowSelection() {},
     privateAuthSession: null, privateAuthAttempt: 0, privateAuthExpiryTimer: null,
     privateFlowState: {}, privateFlowTimer: null, privateFlowRequestToken: 0, privateFlowController: null,
     selectedKodexFlow: 'off', selectedKodexChartMode: 'daily',
