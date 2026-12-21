@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-21T08:28:48.167072+09:00",
-  "source": "https://m.stock.naver.com/api/index/KOSPI/price?pageSize=50&page=1 (전일 확정 일봉 및 오늘 시장상태)",
-  "rawHash": "411499bfbc77ede45896ab056b92710fe32f6428cdbe3f56d57bf38da4c79f34",
+  "asOf": "2026-12-22T08:02:12.253259+09:00",
+  "source": "https://api.stock.naver.com/chart/domestic/index/KOSPI?periodType=dayCandle (전일 확정 일봉 및 오늘 시장상태)",
+  "rawHash": "0b9c145bb3cc3e17450fde18b0d5e127310998851abf960c6abeab46b30f8d1c",
   "sessions": [
     "2026-07-27",
     "2026-07-28",
@@ -104,6 +104,7 @@
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-22"
   ]
 }

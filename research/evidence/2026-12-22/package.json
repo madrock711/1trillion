@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-22",
+  "previousSessionDate": "2026-12-21",
+  "title": "기관이 끌어올린 코스피, 5,300선 지킬 힘은 어디서 올까",
+  "summary": "기관이 하루에 1조3천억 원어치를 사들여 코스피를 5,290선까지 끌어올렸다. 외국인 매도가 이어지는 사이 미국에선 반도체주가 나스닥 대형주보다 약했다.",
+  "image": "assets/images/articles/market-2026-12-22-server-1200x630.png",
+  "imageAlt": "서버 기판 위 AI 칩과 메모리 모듈 일러스트",
+  "bodyPath": "research/evidence/2026-12-22/article-body.html",
+  "reportTemplate": "research/evidence/2026-12-22/report-template.md",
+  "dashboardPath": "research/evidence/2026-12-22/dashboard-input.json",
+  "notesPath": "research/notes/2026-12-22.md",
+  "researchIndicatorsPath": "research/evidence/2026-12-22/collections/075854-797959/research-indicators.json",
+  "scenarios": {
+    "bull": {
+      "low": 5320,
+      "high": 5450,
+      "probability": 0.2
+    },
+    "base": {
+      "low": 5200,
+      "high": 5320,
+      "probability": 0.5
+    },
+    "bear": {
+      "low": 5050,
+      "high": 5200,
+      "probability": 0.3
+    }
+  },
+  "posture": {
+    "attack": 20,
+    "wait": 50,
+    "defense": 30
+  },
+  "pathEnvelope": {
+    "low": 4990,
+    "high": 5520,
+    "coverage": 0.9
+  },
+  "scenarioTriggers": {
+    "bull": {
+      "logic": "AND",
+      "observeBy": "2026-12-22T15:20:00+09:00",
+      "conditions": [
+        {
+          "id": "bull-price",
+          "metricId": "kospi_price",
+          "operator": "gt",
+          "threshold": 5320,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,320 상회"
+        },
+        {
+          "id": "bull-foreign",
+          "metricId": "foreign_cash",
+          "operator": "gt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "외국인 현물 순매수"
+        },
+        {
+          "id": "bull-program",
+          "metricId": "program_total",
+          "operator": "gt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "프로그램 순매수"
+        }
+      ]
+    },
+    "base": {
+      "logic": "AND",
+      "observeBy": "2026-12-22T15:20:00+09:00",
+      "conditions": [
+        {
+          "id": "base-floor",
+          "metricId": "kospi_price",
+          "operator": "gte",
+          "threshold": 5200,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,200 이상"
+        },
+        {
+          "id": "base-cap",
+          "metricId": "kospi_price",
+          "operator": "lte",
+          "threshold": 5320,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,320 이하"
+        },
+        {
+          "id": "base-foreign",
+          "metricId": "foreign_cash",
+          "operator": "gte",
+          "threshold": -10000,
+          "source": "Naver Finance KOSPI",
+          "description": "외국인 현물 순매도 10,000억원 이내"
+        }
+      ]
+    },
+    "bear": {
+      "logic": "AND",
+      "observeBy": "2026-12-22T15:20:00+09:00",
+      "conditions": [
+        {
+          "id": "bear-price",
+          "metricId": "kospi_price",
+          "operator": "lt",
+          "threshold": 5200,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,200 하회"
+        },
+        {
+          "id": "bear-foreign",
+          "metricId": "foreign_cash",
+          "operator": "lt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "외국인 현물 순매도"
+        },
+        {
+          "id": "bear-program",
+          "metricId": "program_total",
+          "operator": "lt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "프로그램 순매도"
+        }
+      ]
+    }
+  },
+  "marketRegime": "mixed",
+  "drivers": [
+    {
+      "id": "institution",
+      "rank": 1,
+      "claim": "기관 1조3천억원 순매수와 외국인 12거래일 매도",
+      "validationMetric": "기관·외국인 현물"
+    },
+    {
+      "id": "exports",
+      "rank": 2,
+      "claim": "미 하원 AI 칩 수출통제안 가결",
+      "validationMetric": "삼성전자·SK하이닉스"
+    },
+    {
+      "id": "chips",
+      "rank": 3,
+      "claim": "QQQ 보합권에서 SOXX와 SMH 하락",
+      "validationMetric": "SOXX·미국 지수선물"
+    }
+  ],
+  "stateText": "# KOSPI·KODEX 리서치 상태\n- 2026-12-22 장전. 21일 코스피 5,290.34, KODEX 56,720원. 외국인 4,757억원 순매도에도 기관 1조3,015억원 매수로 강세 구간. 기관 영향 과소평가.\n- 오늘 5,200~5,320. 공격 20·관망 50·방어 30. 23일 미국 PCE와 GDP.",
+  "charts": [
+    "charts/us_yield_spreads_long_term_2026-12-22.png",
+    "charts/us_yield_spreads_90d_2026-12-22.png"
+  ],
+  "files": [
+    "research/evidence/2026-12-22/article-body.html",
+    "research/evidence/2026-12-22/report-template.md",
+    "research/evidence/2026-12-22/dashboard-input.json",
+    "research/notes/2026-12-22.md",
+    "assets/images/articles/market-2026-12-22-server-1200x630.png",
+    "research/evidence/2026-12-22/package.json",
+    "research/evidence/2026-12-22/KOSDAQ-history.json",
+    "charts/us_yield_spreads_long_term_2026-12-22.png",
+    "charts/us_yield_spreads_90d_2026-12-22.png",
+    "research/evidence/2026-12-22/collections/075854-797959/000660.json",
+    "research/evidence/2026-12-22/collections/075854-797959/005930.json",
+    "research/evidence/2026-12-22/collections/075854-797959/122630.json",
+    "research/evidence/2026-12-22/collections/075854-797959/collection-status.json",
+    "research/evidence/2026-12-22/collections/075854-797959/FX.json",
+    "research/evidence/2026-12-22/collections/075854-797959/KOSPI-basic.json",
+    "research/evidence/2026-12-22/collections/075854-797959/KOSPI-history.json",
+    "research/evidence/2026-12-22/collections/075854-797959/KOSPI-integration.json",
+    "research/evidence/2026-12-22/collections/075854-797959/KOSPI.json",
+    "research/evidence/2026-12-22/collections/075854-797959/NXT.json",
+    "research/evidence/2026-12-22/collections/075854-797959/research-indicators.json",
+    "research/evidence/2026-12-22/collections/075854-797959/yahoo-AMD.json",
+    "research/evidence/2026-12-22/collections/075854-797959/yahoo-AVGO.json",
+    "research/evidence/2026-12-22/collections/075854-797959/yahoo-BZF.json",
+    "research/evidence/2026-12-22/collections/075854-797959/yahoo-CLF.json",
+    "research/evidence/2026-12-22/collections/075854-797959/yahoo-ESF.json",
+    "research/evidence/2026-12-22/collections/075854-797959/yahoo-MU.json",
+    "research/evidence/2026-12-22/collections/075854-797959/yahoo-NQF.json",
+    "research/evidence/2026-12-22/collections/075854-797959/yahoo-NVDA.json",
+    "research/evidence/2026-12-22/collections/075854-797959/yahoo-QQQ.json",
+    "research/evidence/2026-12-22/collections/075854-797959/yahoo-SMH.json",
+    "research/evidence/2026-12-22/collections/075854-797959/yahoo-SOXX.json",
+    "research/evidence/2026-12-22/collections/075854-797959/yahoo-TQQQ.json",
+    "research/evaluation/actuals/2026-12-21.json",
+    "research/evaluation/outcomes/2026-12-21-082848-same-close.json",
+    "docs/현재작업중.md",
+    "research/evidence/2026-12-22/afterhours.json"
+  ]
+}
