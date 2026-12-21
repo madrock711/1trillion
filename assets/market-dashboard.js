@@ -2290,16 +2290,16 @@
     function appendSessionBreakout(svg, marker, priceY, left, right) {
         var y = priceY(marker.price);
         var x = marker.x;
-        var title = marker.date + ' 마감 → 다음 장 ' + formatPrice(marker.price, '원');
+        var title = marker.date + ' 돌파가 ' + formatPrice(marker.price, '원');
         var group = makeSvg('g', { 'class': 'session-breakout', tabindex: '0', role: 'img', 'aria-label': title });
         group.appendChild(makeSvg('circle', { cx: x, cy: y, r: 8, fill: 'transparent' }));
         group.appendChild(makeSvg('polygon', {
             points: x + ',' + y + ' ' + (x+8) + ',' + (y-5) + ' ' + (x+8) + ',' + (y+5)
         }));
         var tip = makeSvg('g', { 'class': 'session-breakout-tip',
-            transform: 'translate(' + Math.min(right-260, Math.max(left, x-130)) + ' 4)' });
-        tip.appendChild(makeSvg('rect', { width: 260, height: 24, rx: 4, fill: '#102126' }));
-        var text = makeSvg('text', { x: 130, y: 17, 'text-anchor': 'middle', fill: '#fff', 'font-size': 13 });
+            transform: 'translate(' + Math.min(right-210, Math.max(left, x-105)) + ' 4)' });
+        tip.appendChild(makeSvg('rect', { width: 210, height: 24, rx: 4, fill: '#102126' }));
+        var text = makeSvg('text', { x: 105, y: 17, 'text-anchor': 'middle', fill: '#fff', 'font-size': 13 });
         text.textContent = title;
         tip.appendChild(text);
         group.appendChild(tip);
