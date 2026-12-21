@@ -16,6 +16,18 @@ SPEC.loader.exec_module(MODULE)
 
 
 class KospiIntradayArchiveTests(unittest.TestCase):
+    def test_new_year_late_open_only(self):
+        date = "2027-01-04"
+        opening = datetime.fromisoformat(date + "T10:00:00")
+        minutes = [opening + timedelta(minutes=i) for i in range(-1, 332)]
+        rows = [dict(localDateTime=t.strftime("%Y%m%d%H%M%S"), openPrice=100, highPrice=101,
+                     lowPrice=100, currentPrice=101, accumulatedTradingVolume=100) for t in minutes]
+        normalized = MODULE.normalize_minute_rows(rows, date)
+        self.assertEqual((normalized[0]["time"], normalized[-1]["time"]), ("10:00", "15:30"))
+        url = MODULE.minute_url(date)
+        self.assertIn("startDateTime=202701041000", url)
+        self.assertIn("endDateTime=202701041530", url)
+
     def test_csat_session_rejects_normal_close_and_keeps_extended_bars(self):
         date = "2026-11-19"
         opening = datetime.fromisoformat(date + "T10:00:00")

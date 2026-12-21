@@ -170,8 +170,8 @@ assert.ok(dashboard.includes('kospiWarmupSignature !== kospiIntradayRequestWarmu
 assert.ok(dashboard.includes('renderKospiIntradayChart();'), '보강된 선행 분봉으로 KOSPI 차트를 다시 그려야 한다.');
 assert.ok(dashboard.includes('item.indicatorWarmupDays = previous.indicatorWarmupDays'), '일시적인 갱신 실패가 이미 받은 선행 분봉을 지우면 안 된다.');
 assert.ok(css.includes('.intraday-session-divider'), '두 거래일의 경계를 차트에서 구분해야 한다.');
-assert.ok(html.includes('market-live-data.js?v=20261203-archive-momentum'), '임시 거래시간 수정은 이전 live-data 캐시를 우회해야 한다.');
-assert.ok(html.includes('market-dashboard.js?v=20261219-private-hourly'));
+assert.ok(html.includes('market-live-data.js?v=20261221-krx-open'), '임시 거래시간 수정은 이전 live-data 캐시를 우회해야 한다.');
+assert.ok(html.includes('market-dashboard.js?v=20261221-open'));
 assert.ok(html.includes('data-kospi-intraday-source="../assets/data/kospi-intraday-index.json"'), 'KOSPI 완료 세션은 정적 보존 색인을 사용해야 한다.');
 assert.ok(dashboard.includes('fetchKospiIntradayArchiveDay('), '완료된 KOSPI 세션은 반복 원격 조회 대신 저장본을 사용해야 한다.');
 assert.ok(dashboard.includes('return request.catch(function (error)'), '저장본이 없는 오래된 선행 거래일 한 건의 실패가 전체 KOSPI 렌더를 취소하면 안 된다.');
@@ -205,7 +205,30 @@ async function testCsatIntradaySession() {
     assert.strictEqual(kodex.sourceLastAt, date + 'T16:30:00+09:00');
 }
 
-testCsatIntradaySession().then(() => {
+async function testNewYearSession() {
+    const date = '2027-01-04';
+    assert.deepStrictEqual(live.krxSessionHours('2027-01-05'), {open:'09:00', auction:'15:20', close:'15:30'});
+    const rows = ['1000','1100','1519','1520','1530'].map((time, i) => ({
+        localDateTime: '20270104' + time + '00', openPrice: 100+i*i, highPrice: 100+i*i,
+        lowPrice: 100+i*i, currentPrice: 100+i*i, accumulatedTradingVolume: 100
+    }));
+    const early = {...rows[0], localDateTime:'20270104095900'};
+    assert.throws(() => live.normalizeKodexLiveIntradayDay([early, ...rows], date, 1, 300), /유효하지/);
+    const [kospi] = await live.fetchKospiMinutePressureDays(async href => {
+        const params = new URL(href).searchParams;
+        assert.strictEqual(params.get('startDateTime'), '202701041000');
+        assert.strictEqual(params.get('endDateTime'), '202701041530');
+        return {ok:true, json:async () => [early, ...rows]};
+    }, 'https://example.test/', [date]);
+    for (const day of [kospi, live.normalizeKodexLiveIntradayDay(rows, date, 1, 300)]) {
+        assert.strictEqual(day.bars[0].time, '10:00');
+        assert.strictEqual(day.bars[2].neutral, false);
+        assert.strictEqual(day.bars[3].neutral, true);
+        assert.strictEqual(day.sourceLastAt, date + 'T15:30:00+09:00');
+    }
+}
+
+Promise.all([testCsatIntradaySession(), testNewYearSession()]).then(() => {
     console.log('Intraday current-session continuity tests passed.');
 }).catch((error) => {
     console.error(error);

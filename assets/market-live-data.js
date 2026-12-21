@@ -319,7 +319,10 @@
 
     function krxSessionHours(date) {
         // KRX temporary CSAT schedule: KIND notice 20261105000216.
-        return normalizeIsoDate(date) === '2026-11-19'
+        var day = normalizeIsoDate(date);
+        // KRX 2026-12-17 announcement: only the opening is delayed.
+        if (day === '2027-01-04') return { open: '10:00', auction: '15:20', close: '15:30' };
+        return day === '2026-11-19'
             ? { open: '10:00', auction: '16:20', close: '16:30' }
             : { open: '09:00', auction: '15:20', close: '15:30' };
     }

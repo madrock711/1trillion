@@ -8,7 +8,10 @@ from datetime import datetime, timezone, timedelta
 
 # KRX temporary CSAT schedule: KIND notice 20261105000216.
 REGULAR_HOURS = ('09:00:00', '15:30:00')
-SESSION_OVERRIDES = {'2026-11-19': ('10:00:00', '16:30:00')}
+SESSION_OVERRIDES = {
+    '2026-11-19': ('10:00:00', '16:30:00'),
+    '2027-01-04': ('10:00:00', REGULAR_HOURS[1]),  # KRX 2026-12-17, KIF 371144
+}
 
 
 def covers_regular_close(data, close):

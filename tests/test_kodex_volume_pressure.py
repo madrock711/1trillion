@@ -27,6 +27,20 @@ def bar(date, time, close, volume):
 
 
 class KodexVolumePressureTests(unittest.TestCase):
+    def test_new_year_late_open_only(self):
+        date = "2027-01-04"
+        opening = datetime.fromisoformat(date + "T10:00:00")
+        minutes = [opening + timedelta(minutes=i) for i in range(-1, 332)]
+        bars = [bar(date, t.strftime("%H%M"), 100+i, 100) for i,t in enumerate(minutes[1:-1])]
+        self.assertTrue(MODULE.is_complete_session(bars))
+        self.assertFalse(MODULE.is_complete_session(bars[:-1]))
+        rows = MODULE.estimate_minute_rows(bars, 1)
+        self.assertFalse(rows[319]["neutral"])
+        self.assertTrue(rows[320]["neutral"])
+        url = MODULE.minute_request_url(date)
+        self.assertIn("startDateTime=202701041000", url)
+        self.assertIn("endDateTime=202701041530", url)
+
     def test_csat_session_requires_1630_and_shifts_auction(self):
         date = "2026-11-19"
         opening = datetime.fromisoformat(date + "T10:00:00")
