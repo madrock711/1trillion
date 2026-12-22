@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "headline": "이틀 내리 5,150선 부근에서 멈춘 코스피, 오늘도 버틸까",
+  "summary": "외국인이 13거래일째 주식을 팔았고 뉴욕에선 반도체주가 급락했다. 코스피가 5,200을 되찾으려면 삼성전자와 SK하이닉스에 쏟아지는 매물부터 줄어야 한다.",
+  "markets": [
+    {
+      "id": "KOSPI",
+      "label": "KOSPI",
+      "symbol": "K",
+      "flows": []
+    },
+    {
+      "id": "KOSDAQ",
+      "label": "KOSDAQ",
+      "symbol": "Q",
+      "flows": [],
+      "stateLabel": "전일 종가",
+      "value": 744.27,
+      "previousClose": 759.19,
+      "changePercent": -1.97,
+      "open": 759.56,
+      "high": 759.99,
+      "low": 741.34,
+      "asOfLabel": "12/22 정규장",
+      "asOf": "2026-12-22T15:30:00+09:00"
+    }
+  ],
+  "stance": {
+    "label": "5,150선 방어와 외국인 매도 둔화",
+    "note": "외국인 현물과 프로그램 매매 방향을 함께 봅니다.",
+    "attack": 15,
+    "wait": 45,
+    "defense": 40
+  },
+  "checkpoints": [],
+  "changes": [
+    {
+      "label": "코스피 종가",
+      "before": "5,290.34",
+      "after": "5,173.41",
+      "meaning": "-2.21%"
+    },
+    {
+      "label": "KODEX 레버리지 종가",
+      "before": "56,720원",
+      "after": "53,600원",
+      "meaning": "-5.50%"
+    }
+  ],
+  "factors": [
+    {
+      "label": "미국 반도체",
+      "metric": "SOXX -4.68%",
+      "detail": "12월 22일 미국 정규장",
+      "tone": "negative"
+    },
+    {
+      "label": "외국인 현물",
+      "metric": "1조원 이상 순매도",
+      "detail": "12월 22일 한국 정규장",
+      "tone": "negative"
+    },
+    {
+      "label": "미 국채 금리차",
+      "metric": "+0.17%p",
+      "detail": "12월 22일 10년물과 2년물 금리차",
+      "tone": "neutral"
+    }
+  ],
+  "flows": {},
+  "memory": [
+    {
+      "label": "마이크론 순자본지출",
+      "value": "117억3천만 달러",
+      "change": "2027회계연도 1분기"
+    },
+    {
+      "label": "DDR5 현물",
+      "value": "주간 -5.28%",
+      "change": "12/16 트렌드포스"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "open",
+      "label": "09:30 코스피 5,150선과 외국인 매도 규모"
+    },
+    {
+      "id": "fx",
+      "label": "달러/원과 삼성전자·SK하이닉스 동반 흐름"
+    },
+    {
+      "id": "late",
+      "label": "14:00 프로그램 수급과 상승 종목 수"
+    }
+  ],
+  "sources": [
+    {
+      "label": "코스피",
+      "href": "https://api.stock.naver.com/chart/domestic/index/KOSPI?periodType=dayCandle"
+    },
+    {
+      "label": "KODEX 레버리지",
+      "href": "https://m.stock.naver.com/api/stock/122630/price?pageSize=10&page=1"
+    },
+    {
+      "label": "아이뉴스24",
+      "href": "https://www.inews24.com/view/9990976"
+    },
+    {
+      "label": "AP 뉴욕증시",
+      "href": "https://apnews.com/article/c6868dc9f41bfd4c81ebe09fdf5faa8b"
+    },
+    {
+      "label": "마이크론 실적",
+      "href": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx"
+    },
+    {
+      "label": "트렌드포스",
+      "href": "https://www.trendforce.com/news/2026/12/16/insights-memory-spot-price-update-ddr5-prices-fall-5-28-nand-price-declines-expected-to-moderate/"
+    },
+    {
+      "label": "미 경제분석국",
+      "href": "https://www.bea.gov/news/schedule"
+    },
+    {
+      "label": "미 국채",
+      "href": "https://home.treasury.gov/"
+    },
+    {
+      "label": "10년·2년",
+      "href": "https://fred.stlouisfed.org/series/T10Y2Y"
+    },
+    {
+      "label": "10년·3개월",
+      "href": "https://fred.stlouisfed.org/series/T10Y3M"
+    },
+    {
+      "label": "QQQ",
+      "href": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?range=5d&interval=1d&includePrePost=true"
+    },
+    {
+      "label": "TQQQ",
+      "href": "https://query1.finance.yahoo.com/v8/finance/chart/TQQQ?range=5d&interval=1d&includePrePost=true"
+    },
+    {
+      "label": "SOXX",
+      "href": "https://query1.finance.yahoo.com/v8/finance/chart/SOXX?range=5d&interval=1d&includePrePost=true"
+    },
+    {
+      "label": "SMH",
+      "href": "https://query1.finance.yahoo.com/v8/finance/chart/SMH?range=5d&interval=1d&includePrePost=true"
+    },
+    {
+      "label": "NVDA",
+      "href": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?range=5d&interval=1d&includePrePost=true"
+    },
+    {
+      "label": "AMD",
+      "href": "https://query1.finance.yahoo.com/v8/finance/chart/AMD?range=5d&interval=1d&includePrePost=true"
+    },
+    {
+      "label": "MU",
+      "href": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=5d&interval=1d&includePrePost=true"
+    },
+    {
+      "label": "AVGO",
+      "href": "https://query1.finance.yahoo.com/v8/finance/chart/AVGO?range=5d&interval=1d&includePrePost=true"
+    },
+    {
+      "label": "CLF",
+      "href": "https://query1.finance.yahoo.com/v8/finance/chart/CL=F?range=5d&interval=1d&includePrePost=true"
+    },
+    {
+      "label": "BZF",
+      "href": "https://query1.finance.yahoo.com/v8/finance/chart/BZ=F?range=5d&interval=1d&includePrePost=true"
+    },
+    {
+      "label": "삼성전자",
+      "href": "https://m.stock.naver.com/api/stock/005930/price?pageSize=10&page=1"
+    },
+    {
+      "label": "SK하이닉스",
+      "href": "https://m.stock.naver.com/api/stock/000660/price?pageSize=10&page=1"
+    },
+    {
+      "label": "월요일 수급",
+      "href": "https://www.hpmplab.com/articles/market-2026-12-22.html"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "bull",
+      "label": "강세 · 15%",
+      "range": "KOSPI 5,240.01~5,380",
+      "summary": "외국인과 프로그램이 함께 순매수하면서 5,240을 넘습니다.",
+      "invalidation": "가격 또는 수급이 아래 조건을 벗어납니다.",
+      "conditions": [
+        "코스피 5,240 상회",
+        "외국인 현물 순매수",
+        "프로그램 순매수"
+      ]
+    },
+    {
+      "id": "base",
+      "label": "기본 · 45%",
+      "range": "KOSPI 5,150~5,240",
+      "summary": "5,150을 지키고 외국인 순매도가 1조 원 이내에 그칩니다.",
+      "invalidation": "가격 또는 수급이 아래 조건을 벗어납니다.",
+      "conditions": [
+        "코스피 5,150 이상",
+        "코스피 5,240 이하",
+        "외국인 현물 순매도 10,000억원 이내"
+      ]
+    },
+    {
+      "id": "bear",
+      "label": "약세 · 40%",
+      "range": "KOSPI 4,980~5,149.99",
+      "summary": "외국인과 프로그램 매도가 겹치며 5,150을 밑돕니다.",
+      "invalidation": "가격 또는 수급이 아래 조건을 벗어납니다.",
+      "conditions": [
+        "코스피 5,150 하회",
+        "외국인 현물 순매도",
+        "프로그램 순매도"
+      ]
+    }
+  ],
+  "technical": {
+    "note": "12월 22일 정규장 가격과 12월 23일 기준선",
+    "instruments": [
+      {
+        "id": "KOSPI",
+        "label": "KOSPI",
+        "unit": "pt",
+        "points": [],
+        "levels": [
+          {
+            "label": "1차 지지",
+            "value": 5152.49
+          },
+          {
+            "label": "반등 기준",
+            "value": 5173.41
+          },
+          {
+            "label": "저항",
+            "value": 5289.79
+          }
+        ],
+        "interpretation": "전일 거래 범위와 종가를 기준으로 수급을 확인합니다.",
+        "asOf": "2026-12-22T15:30:00+09:00",
+        "asOfLabel": "12/22 정규장"
+      },
+      {
+        "id": "KODEX",
+        "label": "KODEX 레버리지",
+        "unit": "원",
+        "points": [],
+        "levels": [
+          {
+            "label": "1차 지지",
+            "value": 53205
+          },
+          {
+            "label": "반등 기준",
+            "value": 53600
+          },
+          {
+            "label": "저항",
+            "value": 56770
+          }
+        ],
+        "interpretation": "전일 거래 범위와 종가를 기준으로 수급을 확인합니다.",
+        "asOf": "2026-12-22T15:30:00+09:00",
+        "asOfLabel": "12/22 정규장"
+      }
+    ]
+  },
+  "strategyLevels": [
+    {
+      "asset": "KOSPI",
+      "support": "5,152.49",
+      "pivot": "5,173.41",
+      "resistance": "5,289.79"
+    },
+    {
+      "asset": "KODEX 레버리지",
+      "support": "53,205",
+      "pivot": "53,600",
+      "resistance": "56,770"
+    }
+  ],
+  "events": [
+    {
+      "time": "12/23 09:00 KST",
+      "name": "한국 정규장 개장",
+      "path": "삼성전자와 SK하이닉스 수급"
+    },
+    {
+      "time": "12/23 14:00 KST",
+      "name": "오후 수급 점검",
+      "path": "외국인·프로그램 매도 규모"
+    },
+    {
+      "time": "12/23 15:20 KST",
+      "name": "종가 동시호가 진입",
+      "path": "코스피와 외국인·프로그램 매매"
+    },
+    {
+      "time": "12/23 22:30 KST",
+      "name": "미국 개인소비지출·GDP",
+      "path": "미 국채금리와 달러"
+    }
+  ]
+}
