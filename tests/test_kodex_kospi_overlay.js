@@ -23,7 +23,7 @@ const cache = {
 const context = {
     kospiIntradayViewCache: cache, selectedKodexChartMode: 'intraday', Number,
     selectedKodexFlow: 'amount', displayedKodexFlowSource: 'naver',
-    selectedKodexIntradayDate: '', privateFlowByDate: new Map(),
+    selectedKodexIntradayDate: '', privateFlowByDate: new Map(), privateFlowVisibleDates: [],
     privateFlowState: { status: 'ready', tradeDate: '', fetchedAt: '2026-11-04T02:00:00Z', market: '통합', amount: [], quantity: [] },
     window: { location: { hostname: '127.0.0.1' }, MarketDashboardLive: require('../assets/market-live-data.js') },
     document: { getElementById(id) { return ({ 'kodex-flow-status': status, 'kodex-flow-legend': legend, 'kodex-flow-legend-unit': unit, 'kodex-flow-raw': raw })[id]; } },

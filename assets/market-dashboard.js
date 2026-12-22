@@ -4179,7 +4179,12 @@
         privateFlowByDate.delete(state.tradeDate);
         privateFlowByDate.set(state.tradeDate, state);
         if (privateFlowByDate.size > 12) {
-            privateFlowByDate.delete(privateFlowByDate.keys().next().value);
+            // A 15-minute view can span 60 sessions. Evict only off-screen dates.
+            var visible = new Set(privateFlowVisibleDates);
+            for (var key of privateFlowByDate.keys()) {
+                if (!visible.has(key)) privateFlowByDate.delete(key);
+                if (privateFlowByDate.size <= 12) break;
+            }
         }
     }
 
@@ -4198,10 +4203,27 @@
         }
         var request = privateFlowRequestToken;
         var local = isLocalPrivateFlowHost();
+        var controllers = new Set();
+        var repaint = null;
+        privateFlowController = {
+            abort: function () {
+                controllers.forEach(function (controller) { controller.abort(); });
+                if (repaint !== null) window.clearTimeout(repaint);
+            }
+        };
+        function queueRepaint() {
+            if (repaint !== null) return;
+            repaint = window.setTimeout(function () {
+                repaint = null;
+                if (request !== privateFlowRequestToken) return;
+                if (kodexIntradayRangePreview && kodexIntradayRangePreview.day) refreshKodexFlowOverlay();
+                else updateKodexFlowState(selectedKodexFlow, [], {});
+            }, 120);
+        }
         function fetchDate(date) {
             if (request !== privateFlowRequestToken) return Promise.resolve();
-            privateFlowController = typeof AbortController === 'function' ? new AbortController() : null;
-            var controller = privateFlowController;
+            var controller = typeof AbortController === 'function' ? new AbortController() : null;
+            if (controller) controllers.add(controller);
             var timeout = window.setTimeout(function () { if (controller) controller.abort(); }, 15000);
             var flowUrl = local ? '/api/private/nh/flow' : privateAuthConfig().apiUrl + '?date=' + encodeURIComponent(date);
             if (local || date === selectedKodexIntradayDate) privateFlowState.status = 'loading';
@@ -4240,10 +4262,8 @@
                 }
             }).finally(function () {
                 window.clearTimeout(timeout);
-                if (request !== privateFlowRequestToken) return;
-                privateFlowController = null;
-                if (kodexIntradayRangePreview && kodexIntradayRangePreview.day) refreshKodexFlowOverlay();
-                else updateKodexFlowState(selectedKodexFlow, [], {});
+                controllers.delete(controller);
+                if (request === privateFlowRequestToken) queueRepaint();
             });
         }
 
@@ -4263,9 +4283,15 @@
             if (!dates.length && !privateFlowVisibleDates.some(function (date) {
                 return privateFlowRetryAt.has(date);
             })) return;
-            dates.reduce(function (pending, date) {
-                return pending.then(function () { return fetchDate(date); });
-            }, Promise.resolve()).finally(function () {
+            // Start recent archive reads alongside the slower live session.
+            var index = 0;
+            function nextDate() {
+                if (request !== privateFlowRequestToken || index >= dates.length) return;
+                return fetchDate(dates[index++]).then(nextDate);
+            }
+            var workers = [];
+            for (var i = 0; i < Math.min(4, dates.length); i++) workers.push(nextDate());
+            Promise.all(workers).finally(function () {
                 if (request === privateFlowRequestToken) privateFlowTimer = window.setTimeout(run, 30000);
             });
         }
