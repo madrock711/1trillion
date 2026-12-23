@@ -169,7 +169,7 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(2,data['mainEntity']['numberOfItems'])
 
     def test_nxt_uses_response_completion_and_rejects_stale(self):
-        row={'itemCode':'005930','marketStatus':'OPEN','localTradedAt':'2026-11-05T08:40:01+09:00','closePrice':'211,000','lowPrice':'210,000','highPrice':'212,000'}
+        row={'itemCode':'005930','marketSessionType':'preMarket','marketStatus':'OPEN','localTradedAt':'2026-11-05T08:40:01+09:00','closePrice':'211,000','lowPrice':'210,000','highPrice':'212,000'}
         self.assertTrue(module.valid_nxt(row,'2026-11-05','2026-11-05T08:40:02+09:00'))
         self.assertFalse(module.valid_nxt(row,'2026-11-05','2026-11-05T08:46:02+09:00'))
         self.assertFalse(module.valid_nxt(row,'2026-11-05','2026-11-05T08:40:00+09:00'))
@@ -193,6 +193,61 @@ class PublicationTests(unittest.TestCase):
         with self.assertRaises(RuntimeError): publisher.publish()
         self.assertNotIn('contentPushed',publisher.s)
         self.assertNotIn('finalCommit',publisher.s)
+
+
+class VenueTests(unittest.TestCase):
+    def setUp(self):
+        self.ev = {k: dict(url=v, status='collected', fetchedAt='2026-12-23T08:00:02+09:00')
+                   for k,v in module.sources(True).items()}
+        self.ev['KOSPI-history']['data'] = {'priceInfos':[{'localDate':'20261221'}, {'localDate':'20261222'}]}
+        for code, before, close in [('005930',185600,178900), ('000660',1247000,1182000)]:
+            self.ev['KIND-'+code]['data'] = dict(asOf='2026-12-22 15:30:10',previous=before,current=close)
+            self.ev['KRX-'+code]['data'] = {'chart': {'result': [{
+                'meta':dict(symbol=code+'.KS',exchangeName='KSC',currency='KRW',dataGranularity='1d'),
+                'timestamp':[dt.datetime(2026,12,i,9,tzinfo=module.TZ).timestamp() for i in (21,22)],
+                'indicators':{'quote':[{'close':[before,close]}]}
+            }]}}
+        self.nxt = dict(itemCode='005930',marketStatus='OPEN',marketSessionType='preMarket',
+                        localTradedAt='2026-12-23T08:00:01+09:00',closePrice='179,400',lowPrice='179,000',highPrice='180,000')
+        self.ev['NXT']['data'] = {'datas':[self.nxt]}
+
+    def rows(self):
+        return module.chip_rows(self.ev,'2026-12-22','2026-12-23')
+
+    def test_dec22_prices_and_returns(self):
+        regular, nxt, links = self.rows()
+        self.assertEqual([x[1] for x in regular],['178,900원 (-3.61%)','1,182,000원 (-5.21%)'])
+        self.assertEqual(regular[0][2],'2026-12-22T15:30:00+09:00')
+        self.assertEqual(nxt[0][:2], ['삼성전자 NXT 프리마켓','179,400원'])
+        self.assertIn('kind.krx.co.kr',links[0][1])
+
+    def test_mixed_or_stale_venue_cannot_supply_close(self):
+        self.ev['KIND-005930']['data']['current'] = 177600
+        self.ev['KIND-000660']['data']['asOf'] = '2026-12-22 15:29:00'
+        regular,nxt,_ = self.rows()
+        self.assertFalse(regular)
+        self.assertEqual(len(nxt),1)
+
+    def test_wrong_exchange_or_symbol_and_unavailable_nxt(self):
+        for code in module.CHIPS:
+            self.ev['KRX-'+code]['data']['chart']['result'][0]['meta']['exchangeName'] = 'NXT'
+        self.ev['NXT']['status'] = 'failed'
+        self.assertEqual(self.rows(), ([], [], []))
+
+    def test_wrong_session_or_time(self):
+        for session in ('afterMarket','mainMarket',None):
+            self.nxt['marketSessionType'] = session
+            self.assertFalse(self.rows()[1])
+        self.nxt.update(marketSessionType='afterMarket', localTradedAt='2026-12-23T19:59:00+09:00')
+        self.ev['NXT']['fetchedAt']='2026-12-23T19:59:01+09:00'
+        self.assertIn('애프터마켓',self.rows()[1][0][0])
+
+    def test_reject_unchecked_copy(self):
+        for text in ['삼성전자는 4.31%, SK하이닉스는 6.17% 내렸다.', '삼성전자 <b>177,600원</b>',
+                     'SK하이닉스 −6.17%', 'NXT 20시 177600원', 'https://m.stock.naver.com/api/stock/005930/price']:
+            with self.assertRaises(ValueError):
+                module.validate_copy(text)
+        module.validate_copy('삼성전자와 SK하이닉스가 하락했다. SOXX는 4.68% 내렸다. {{fastTable}}')
 
 
 if __name__=='__main__': unittest.main()

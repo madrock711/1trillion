@@ -15,7 +15,8 @@ import sys
 import time
 import urllib.request
 
-from collect_market_evidence import collect, sources, TZ
+from collect_market_evidence import collect, sources, TZ, CHIPS
+from market_chip_quotes import krx_close, validate_copy
 from market_news_sentiment_chart import (
     news_sentiment_figure,
     news_market_comparison,
@@ -118,10 +119,40 @@ def valid_nxt(row, date, fetched):
         at = dt.datetime.fromisoformat(row['localTradedAt'])
         end = dt.datetime.fromisoformat(fetched)
         price, low, high = [num(row[k]) for k in ['closePrice', 'lowPrice', 'highPrice']]
-        return (row['itemCode'] in {'005930','000660'} and row['marketStatus'] == 'OPEN'
+        session = row.get('marketSessionType')
+        if not at.tzinfo or not end.tzinfo:
+            return False
+        clock = at.astimezone(TZ).time()
+        return (row['itemCode'] in CHIPS and row['marketStatus'] == 'OPEN'
+                and ((session == 'preMarket' and dt.time(8) <= clock < dt.time(8,50))
+                     or (session == 'afterMarket' and dt.time(15,40) <= clock <= dt.time(20)))
+                and low > 0 and high < float('inf') and price.is_integer()
                 and at.astimezone(TZ).date().isoformat() == date
                 and 0 <= (end-at).total_seconds() <= 300 and low <= price <= high)
     except (KeyError, ValueError, TypeError): return False
+
+
+def chip_rows(ev, previous, date):
+    rows, links = [], []
+    for code in CHIPS:
+        try:
+            rows.append(krx_close(ev, code, previous, date))
+        except (KeyError, TypeError, IndexError, ValueError, OverflowError) as error:
+            print(f'{code} KRX 제외: {error}')
+            continue
+        links.append((CHIPS[code]+' KRX', ev['KIND-'+code]['url']))
+    source = ev['NXT']
+    nxt = []
+    if (source['url'] == sources(True)['NXT'] and source['status'] == 'collected'
+            and isinstance(source.get('data'), dict) and isinstance(source['data'].get('datas'), list)):
+        for row in source['data']['datas']:
+            if not isinstance(row, dict) or not valid_nxt(row, date, source['fetchedAt']):
+                continue
+            session = '프리마켓' if row['marketSessionType'] == 'preMarket' else '애프터마켓'
+            nxt.append([CHIPS[row['itemCode']]+' NXT '+session, f"{num(row['closePrice']):,.0f}원",row['localTradedAt']])
+    if nxt:
+        links.append(('NXT 시세', source['url']))
+    return rows, nxt, links
 
 
 class Publisher:
@@ -177,6 +208,23 @@ class Publisher:
         if staged: raise ValueError('기존 스테이징 변경 보존: 발행 시작 전 별도 처리 필요')
         for key in ['bodyPath','reportTemplate','dashboardPath','image','notesPath']:
             if not (ROOT/self.p[key]).is_file(): raise ValueError('필수 입력 없음: '+key)
+        for key in ('bodyPath', 'reportTemplate'):
+            text = read(self.p[key])
+            if text.count('{{fastTable}}') != 1:
+                raise ValueError(key+'에 {{fastTable}} 한 개 필요')
+            validate_copy(text)
+        for field in ('title', 'summary'):
+            validate_copy(self.p[field])
+        def check_fields(value):
+            if isinstance(value, str):
+                validate_copy(value)
+            elif isinstance(value, dict):
+                for item in value.values():
+                    check_fields(item)
+            elif isinstance(value, list):
+                for item in value:
+                    check_fields(item)
+        check_fields(load(self.p['dashboardPath']))
         if sum(self.p['posture'].values()) != 100: raise ValueError('대응 합계 오류')
         if abs(sum(v['probability'] for v in self.p['scenarios'].values())-1) > 1e-9:
             raise ValueError('시나리오 확률 합계 오류')
@@ -190,7 +238,8 @@ class Publisher:
         output = ROOT/self.dir/'collections'/dt.datetime.now(TZ).strftime('final-%H%M%S-%f')
         output.mkdir(parents=True)
         manifest = collect(sources(final=True), output)
-        if manifest['failed']: raise RuntimeError('최종조회 실패: '+','.join(manifest['failed']))
+        required = [key for key in manifest['failed'] if not key.startswith(('KIND-', 'KRX-')) and key != 'NXT']
+        if required: raise RuntimeError('최종조회 실패: '+','.join(required))
         ev = {key:json.loads((output/(key+'.json')).read_text(encoding='utf-8')) for key in manifest['sources']}
         self.s['quoteDir'] = str(output.relative_to(ROOT)).replace('\\','/')
         self.s['cutoff'] = max(x['fetchedAt'] for x in ev.values())
@@ -252,8 +301,8 @@ class Publisher:
         rows = [['KOSPI '+('장중' if current else '전일 종가'), kp['closePrice'], kb['localTradedAt'] if current else p['previousSessionDate']+'T15:30:00+09:00']]
         le = next(x for x in ev['122630']['data'] if x['localTradedAt'] == (date if current else p['previousSessionDate']))
         rows.append(['KODEX '+('장중' if current else '전일 종가'), le['closePrice']+'원', cutoff if current else p['previousSessionDate']+'T15:30:00+09:00'])
-        nxt = [r for r in ev['NXT']['data'].get('datas',[]) if valid_nxt(r,date,ev['NXT']['fetchedAt'])]
-        rows += [[r['stockName']+' NXT', r['closePrice']+'원',r['localTradedAt']] for r in nxt]
+        regular, nxt, links = chip_rows(ev, p['previousSessionDate'], date)
+        rows.extend(regular + nxt)
         fx = ev['FX']['data']['exchangeInfo']
         if not fx['localTradedAt'].startswith(date): raise ValueError('환율 거래일 불일치')
         rows.append(['USD/KRW 하나은행 고시',fx['closePrice']+'원',fx['localTradedAt']])
@@ -263,6 +312,9 @@ class Publisher:
             rows.append([symbol+' 최근 거래', f"{meta['regularMarketPrice']:,.2f}", source_at])
         table = '<div class="article-table-wrap"><table class="article-data-table"><thead><tr><th>항목</th><th>값</th><th>원천 기준 시각</th></tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+html.escape(v)+'</td>' for v in row)+'</tr>' for row in rows)+'</tbody></table></div>'
         markdown = '|항목|값|원천 기준 시각|\n|---|---:|---|\n'+'\n'.join('|'+ '|'.join(row)+'|' for row in rows)
+        if links:
+            table += '<p>' + ' · '.join(f'<a href="{html.escape(url)}">{name}</a>' for name,url in links) + '</p>'
+            markdown += '\n\n' + ' · '.join(f'[{name}]({url})' for name,url in links)
         rp = f'reports/{date}.md'; ap = f'articles/market-{date}.html'
         if (ROOT/rp).exists() and not self.s.get('sealed'): raise ValueError('기존 일별 보고서 덮어쓰기 금지')
         previous_close = dt.date.fromisoformat(p['previousSessionDate']), num(prev['closePrice'])
@@ -288,6 +340,9 @@ class Publisher:
         self.artifact(ap,article)
         self.update_indexes(issued, news_sentiment=sentiment_figure)
         dash = load(p['dashboardPath'])
+        for name,url in links:
+            if not any(x.get('href') == url for x in dash.get('sources', [])):
+                dash.setdefault('sources', []).append({'label':name,'href':url})
         sid = date.replace('-','')+'-'+issued[11:16].replace(':','')
         dash.update(snapshotId=sid,generatedAt=issued,asOf=cutoff,asOfDisplay=cutoff,marketState='한국 '+label,sourceLabel=f'미국 {p["previousSessionDate"]} 정규장 · 한국 {date} '+label,
                     headline=p['title'],summary=p['summary'],latestArticle={'title':p['title'],'href':Path(ap).name})

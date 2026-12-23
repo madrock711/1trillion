@@ -110,3 +110,9 @@
 - 공개주식 매각을 펀드 폐쇄·파산으로 확대 해석하지 않았는가
 - MOU·협상·장기공급계약·공시 매출액을 정확히 구분했는가
 - 오늘의 제목과 첫 분석이 이슈 레이더 최상위 사건을 반영하는가
+
+## 삼성전자·SK하이닉스 시장별 시세
+
+- 전 거래일 KRX 종가와 등락률은 수집 결과의 `krxCloses`에서 확인한다. [삼성전자 KIND](https://kind.krx.co.kr/common/stockprices.do?isurCd=00593&method=searchStockPricesMain)와 [SK하이닉스 KIND](https://kind.krx.co.kr/common/stockprices.do?isurCd=00066&method=searchStockPricesMain)의 해당 거래일 마감값 또는 다음 거래일 전일가를 Yahoo Finance KSC 일봉(.KS)의 수정 전 종가와 대조한다. 등락률은 연속한 두 KRX 거래일의 종가로 계산한다.
+- 거래시장 미지정 일별 가격은 KRX 종가로 인용하지 않는다. [NXT 거래시간](https://www.nextrade.co.kr/transactionSys/content.do)과 응답의 세션명·상태·가격 범위·원천 시각을 검사하고 프리마켓과 애프터마켓을 분리한다. 확인되지 않은 가격은 제외한다.
+- 기사와 보고서에는 각각 `{{fastTable}}`을 한 번 넣는다. 두 종목의 가격·등락률과 NXT 가격은 직접 쓰지 않는다. 최종조회로 표와 대시보드에 검증값 및 링크가 추가된다. 검증 실패 시 해당 수치에 근거한 해석도 제외한다.

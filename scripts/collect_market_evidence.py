@@ -4,10 +4,24 @@ import concurrent.futures
 import datetime as dt
 import hashlib
 import json
+import re
 from pathlib import Path
 import urllib.request
 
 TZ = dt.timezone(dt.timedelta(hours=9))
+CHIPS = {"005930": "삼성전자", "000660": "SK하이닉스"}
+
+
+def kind_quote(raw):
+    text = " ".join(re.sub(r"<[^>]+>", " ", raw.decode("utf-8")).split())
+    def field(pattern):
+        match = re.search(pattern, text)
+        if not match:
+            raise ValueError("KIND 시세 항목 누락")
+        return match[1]
+    return {"asOf": field(r"(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) 기준"),
+            "current": int(field(r"현재가 ([\d,]+)").replace(",", "")),
+            "previous": int(field(r"전일가 ([\d,]+)").replace(",", ""))}
 
 
 def sources(final=False):
@@ -19,8 +33,10 @@ def sources(final=False):
         "FX": "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW",
         "NXT": "https://stock.naver.com/api/polling/domestic/NXT/stock?itemCodes=005930,000660",
     }
-    for code in ("122630", "005930", "000660"):
-        urls[code] = f"https://m.stock.naver.com/api/stock/{code}/price?pageSize=10&page=1"
+    urls["122630"] = "https://m.stock.naver.com/api/stock/122630/price?pageSize=10&page=1"
+    for code in CHIPS:
+        urls["KIND-"+code] = f"https://kind.krx.co.kr/common/stockprices.do?isurCd={code[:-1]}&method=searchStockPricesMain"
+        urls["KRX-"+code] = f"https://query1.finance.yahoo.com/v8/finance/chart/{code}.KS?range=5d&interval=1d"
     symbols = ("NQ=F", "ES=F", "BZ=F", "CL=F")
     if not final:
         symbols += ("QQQ", "TQQQ", "SOXX", "SMH", "NVDA", "AMD", "MU", "AVGO")
@@ -36,7 +52,8 @@ def fetch_one(item, output):
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=25) as response:
             raw = response.read()
-            record.update(httpStatus=response.status, rawHash=hashlib.sha256(raw).hexdigest(), data=json.loads(raw))
+            record.update(httpStatus=response.status, rawHash=hashlib.sha256(raw).hexdigest())
+            record["data"] = kind_quote(raw) if key.startswith("KIND-") else json.loads(raw)
         if record["data"] is None or (isinstance(record["data"], dict) and record["data"].get("chart", {}).get("error")):
             raise ValueError("원천이 빈 값 또는 오류 응답을 반환함")
         record["status"] = "collected"
@@ -80,6 +97,20 @@ def main():
                 indicator_task = pool.submit(collect_indicators, output)
                 manifest = collect(sources(), output)
                 indicators = indicator_task.result()
+            from market_chip_quotes import krx_close
+            ev = {key: json.loads((output / (key + ".json")).read_bytes())
+                  for key in manifest["sources"] if key.startswith(("KIND-", "KRX-", "KOSPI-history"))}
+            summary["krxCloses"] = {}
+            for code in CHIPS:
+                try:
+                    today = now.date().isoformat()
+                    previous = max(dt.date.fromisoformat(row["localDate"]).isoformat()
+                                   for row in ev["KOSPI-history"]["data"]["priceInfos"]
+                                   if row["localDate"] < today.replace("-", ""))
+                    quote = krx_close(ev, code, previous, today)
+                    summary["krxCloses"][code] = {"status": "verified", "row": quote}
+                except (KeyError, IndexError, TypeError, ValueError, OverflowError) as error:
+                    summary["krxCloses"][code] = {"status": "unavailable", "error": str(error)}
         manifest["finishedAt"] = dt.datetime.now(TZ).isoformat()
         summary["researchIndicators"] = {
             "path": FILENAME,

@@ -42,9 +42,21 @@ class CollectionTest(unittest.TestCase):
 
     def test_final_query_keeps_fx_nxt_and_futures(self):
         urls = collector.sources(final=True)
-        self.assertTrue({'FX','NXT','yahoo-NQF','yahoo-ESF','005930','000660'} <= urls.keys())
+        self.assertTrue({'FX','NXT','yahoo-NQF','yahoo-ESF','KIND-005930','KIND-000660','KRX-005930','KRX-000660'} <= urls.keys())
         self.assertNotIn('yahoo-QQQ', urls)
         self.assertIn('interval=5m', urls['yahoo-NQF'])
+
+        for code in collector.CHIPS:
+            self.assertNotIn(code, urls)
+            self.assertIn('kind.krx.co.kr/', urls['KIND-'+code])
+            self.assertIn(code+'.KS', urls['KRX-'+code])
+
+    def test_kind_fields_must_include_market_timestamp(self):
+        raw = '<td>현재가</td> 178,900 전일가 185600 * 2026-12-22 15:30:10 기준'
+        self.assertEqual(collector.kind_quote(raw.encode()), {
+            'current':178900, 'previous':185600, 'asOf':'2026-12-22 15:30:10'})
+        with self.assertRaises(ValueError):
+            collector.kind_quote(raw.split('*')[0].encode())
 
     def test_weekly_comparison_and_trailing_complete_months(self):
         start = dt.date(2026, 6, 1)
