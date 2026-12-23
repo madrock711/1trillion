@@ -37,14 +37,19 @@ def krx_close(ev, code, previous, date):
         prices[day] = int(price)
     before, close = prices[days[-2]], prices[previous]
     kind = get('KIND-'+code)
-    at = dt.datetime.fromisoformat(kind['asOf']).replace(tzinfo=TZ)
     stamp = dt.datetime.combine(dt.date.fromisoformat(previous), krx_session_hours(previous).close, TZ)
-    if at < stamp or at > dt.datetime.fromisoformat(ev['KIND-'+code]['fetchedAt']):
-        raise ValueError('KIND 시세 시각 불일치')
-    if at.date().isoformat() == previous:
-        matches = (kind['current'], kind['previous']) == (close, before)
+    fetched = dt.datetime.fromisoformat(ev['KIND-'+code]['fetchedAt']).astimezone(TZ)
+    if 'preopenDate' in kind:
+        matches = (kind['preopenDate'] == date == fetched.date().isoformat()
+                   and fetched.time() < krx_session_hours(date).open and kind['previous'] == close)
     else:
-        matches = at.date().isoformat() == date and kind['previous'] == close
+        at = dt.datetime.fromisoformat(kind['asOf']).replace(tzinfo=TZ)
+        if at < stamp or at > fetched:
+            raise ValueError('KIND 시세 시각 불일치')
+        if at.date().isoformat() == previous:
+            matches = (kind['current'], kind['previous']) == (close, before)
+        else:
+            matches = at.date().isoformat() == date and kind['previous'] == close
     if not matches:
         raise ValueError('KIND 정규장 종가 불일치')
     pct = (Decimal(close-before)*100/before).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)

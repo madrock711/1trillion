@@ -19,9 +19,17 @@ def kind_quote(raw):
         if not match:
             raise ValueError("KIND 시세 항목 누락")
         return match[1]
+    current = int(field(r"현재가 ([\d,]+)").replace(",", ""))
+    previous = int(field(r"전일가 ([\d,]+)").replace(",", ""))
+    # Before opening KIND labels the date without a timestamp. Only 전일가 is usable.
+    pending = re.search(r"(\d{4}-\d\d-\d\d) 종가 기준", text)
+    if pending:
+        if (current != previous or not re.search(r"거래량\(주\) 0 시가 0 ", text)
+                or not re.search(r"전일대비 0 전일가 ", text)):
+            raise ValueError("KIND 장전 상태 불일치")
+        return {"preopenDate": pending[1], "previous": previous}
     return {"asOf": field(r"(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) 기준"),
-            "current": int(field(r"현재가 ([\d,]+)").replace(",", "")),
-            "previous": int(field(r"전일가 ([\d,]+)").replace(",", ""))}
+            "current": current, "previous": previous}
 
 
 def sources(final=False):

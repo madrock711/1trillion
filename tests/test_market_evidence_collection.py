@@ -51,6 +51,12 @@ class CollectionTest(unittest.TestCase):
             self.assertIn('kind.krx.co.kr/', urls['KIND-'+code])
             self.assertIn(code+'.KS', urls['KRX-'+code])
 
+    def test_kind_preopen_only_uses_previous(self):
+        raw = '현재가 180800 전일대비 0 전일가 180800 거래량(주) 0 시가 0 * 2026-12-24 종가 기준'
+        self.assertEqual(collector.kind_quote(raw.encode()), {'preopenDate':'2026-12-24','previous':180800})
+        with self.assertRaises(ValueError):
+            collector.kind_quote(raw.replace('시가 0','시가 180800').encode())
+
     def test_kind_fields_must_include_market_timestamp(self):
         raw = '<td>현재가</td> 178,900 전일가 185600 * 2026-12-22 15:30:10 기준'
         self.assertEqual(collector.kind_quote(raw.encode()), {

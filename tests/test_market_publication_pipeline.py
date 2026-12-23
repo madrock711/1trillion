@@ -234,6 +234,13 @@ class VenueTests(unittest.TestCase):
         self.ev['NXT']['status'] = 'failed'
         self.assertEqual(self.rows(), ([], [], []))
 
+    def test_kind_preopen_must_be_today_before_open(self):
+        source = self.ev['KIND-005930']
+        source['data'] = dict(preopenDate='2026-12-23', previous=178900)
+        self.assertEqual(len(self.rows()[0]), 2)
+        source['fetchedAt'] = '2026-12-23T09:00:01+09:00'
+        self.assertEqual(len(self.rows()[0]), 1)
+
     def test_wrong_session_or_time(self):
         for session in ('afterMarket','mainMarket',None):
             self.nxt['marketSessionType'] = session

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "forecastId": "2026-12-24-080140-same-close",
+  "visibility": "public",
+  "reportPath": "reports/2026-12-24.md",
+  "reportSha256": "e8da6c045d459116650f10af89cc896b13f86234b4782f172ae7e69b3e481c52",
+  "issuedAt": "2026-12-24T08:01:40.097639+09:00",
+  "dataCutoffAt": "2026-12-24T08:01:39.882850+09:00",
+  "marketState": "preopen",
+  "marketRegime": "mixed",
+  "evaluationBucket": "preopen",
+  "target": {
+    "sessionDate": "2026-12-24",
+    "horizon": "session_close",
+    "instrument": "KOSPI",
+    "leadSessions": 0,
+    "previousSessionDate": "2026-12-23"
+  },
+  "reference": {
+    "price": 5223.44,
+    "asOf": "2026-12-23T15:30:00+09:00",
+    "kind": "previous_close"
+  },
+  "scenarios": {
+    "bull": {
+      "low": 5320,
+      "high": 5460,
+      "probability": 0.3
+    },
+    "base": {
+      "low": 5180,
+      "high": 5320,
+      "probability": 0.5
+    },
+    "bear": {
+      "low": 5020,
+      "high": 5180,
+      "probability": 0.2
+    }
+  },
+  "closeEnvelopeCoverage": 0.9,
+  "pathEnvelope": {
+    "low": 4970,
+    "high": 5510,
+    "coverage": 0.9
+  },
+  "drivers": [
+    {
+      "id": "flows",
+      "rank": 1,
+      "claim": "외국인 순매수 전환과 기관 매수 우위",
+      "validationMetric": "기관·외국인 현물"
+    },
+    {
+      "id": "chips",
+      "rank": 2,
+      "claim": "엔비디아 반등과 마이크론 약세",
+      "validationMetric": "삼성전자·SK하이닉스"
+    },
+    {
+      "id": "memory",
+      "rank": 3,
+      "claim": "DDR5 현물 재고 부담",
+      "validationMetric": "DDR5 현물가"
+    }
+  ],
+  "scenarioTriggers": {
+    "bull": {
+      "logic": "AND",
+      "observeBy": "2026-12-24T15:20:00+09:00",
+      "conditions": [
+        {
+          "id": "bull-price",
+          "metricId": "kospi_price",
+          "operator": "gt",
+          "threshold": 5320,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,320 상회"
+        },
+        {
+          "id": "bull-foreign",
+          "metricId": "foreign_cash",
+          "operator": "gt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "외국인 현물 순매수"
+        },
+        {
+          "id": "bull-program",
+          "metricId": "program_total",
+          "operator": "gt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "프로그램 순매수"
+        }
+      ]
+    },
+    "base": {
+      "logic": "AND",
+      "observeBy": "2026-12-24T15:20:00+09:00",
+      "conditions": [
+        {
+          "id": "base-floor",
+          "metricId": "kospi_price",
+          "operator": "gte",
+          "threshold": 5180,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,180 이상"
+        },
+        {
+          "id": "base-cap",
+          "metricId": "kospi_price",
+          "operator": "lte",
+          "threshold": 5320,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,320 이하"
+        },
+        {
+          "id": "base-foreign",
+          "metricId": "foreign_cash",
+          "operator": "gte",
+          "threshold": -10000,
+          "source": "Naver Finance KOSPI",
+          "description": "외국인 현물 순매도 10,000억원 이내"
+        }
+      ]
+    },
+    "bear": {
+      "logic": "AND",
+      "observeBy": "2026-12-24T15:20:00+09:00",
+      "conditions": [
+        {
+          "id": "bear-price",
+          "metricId": "kospi_price",
+          "operator": "lt",
+          "threshold": 5180,
+          "source": "Naver Finance KOSPI",
+          "description": "코스피 5,180 하회"
+        },
+        {
+          "id": "bear-foreign",
+          "metricId": "foreign_cash",
+          "operator": "lt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "외국인 현물 순매도"
+        },
+        {
+          "id": "bear-program",
+          "metricId": "program_total",
+          "operator": "lt",
+          "threshold": 0,
+          "source": "Naver Finance KOSPI",
+          "description": "프로그램 순매도"
+        }
+      ]
+    }
+  },
+  "hypothesisTrials": [],
+  "posture": {
+    "attack": 30,
+    "wait": 50,
+    "defense": 20
+  },
+  "supersedes": null,
+  "contentHash": "bc20a3ad65b28baddc281dce475826740a37ebad2937e826687e0f806480c839"
+}
