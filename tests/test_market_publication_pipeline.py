@@ -19,6 +19,15 @@ from market_news_sentiment_chart import CORRELATION_WEEKS, market_closes, rollin
 
 
 class PublicationTests(unittest.TestCase):
+    def test_private_evidence_never_staged(self):
+        self.assertEqual(module.public_files([
+            'research/evidence/day/collections/final/yahoo-NQF.json',
+            r'research\evidence\day\afterhours.json',
+            'research/evidence/day/package.json',
+            'articles/market.html']), ['articles/market.html'])
+        with self.assertRaises(ValueError):
+            module.public_files(['research/*'])
+
     def test_indicator_evidence_explicitly_comes_from_the_day_collection(self):
         publisher = module.Publisher.__new__(module.Publisher)
         publisher.dir = Path('research/evidence/2026-11-22')

@@ -155,6 +155,19 @@ def chip_rows(ev, previous, date):
     return rows, nxt, links
 
 
+def public_files(files):
+    result = []
+    for name in files:
+        path = (ROOT / str(name).replace(chr(92), '/')).resolve().relative_to(ROOT.resolve()).as_posix()
+        key = path.casefold()
+        if key == 'research/evidence' or key.startswith('research/evidence/'):
+            continue
+        if key in ('.', 'research') or not path or any(c in path for c in '*?[:'):
+            raise ValueError('개별 공개 파일만 허용')
+        result.append(path)
+    return list(dict.fromkeys(result))
+
+
 class Publisher:
     def __init__(self, package):
         self.package_path = Path(package).resolve()
@@ -378,7 +391,7 @@ class Publisher:
         module.validate_forecast(forecast,ROOT/fp,ROOT)
         write('STATE.md',p['stateText']+f'\n- 작성 {issued}, 데이터 최종 확인 {cutoff}, 한국 {label}.\n- reports/{date}.md · {sp} · {fp}.\n')
         self.s.update(sealed={'forecastId':fid,'forecastPath':fp,'snapshot':sp,'article':ap,'issuedAt':issued,'cutoff':cutoff,'newsSentimentChart':sentiment_chart},
-                      files=list(dict.fromkeys(p['files']+indicator_files+[str(path.relative_to(ROOT)).replace('\\','/') for path in (ROOT/self.s['quoteDir']).glob('*.json')]+[rp,ap,sp,fp,'assets/data/market-dashboard-latest.json','research/evaluation/trading-sessions.json','STATE.md','index.html','articles/index.html','articles/market.html','sitemap.xml'])))
+                      files=public_files(p['files']+indicator_files+[rp,ap,sp,fp,'assets/data/market-dashboard-latest.json','research/evaluation/trading-sessions.json','STATE.md','index.html','articles/index.html','articles/market.html','sitemap.xml']))
         self.stage('sealed', forecastId=fid)
 
     def render_article(self, body, issued, cutoff, label, published=None):
@@ -435,6 +448,9 @@ class Publisher:
         write('sitemap.xml',sitemap)
 
     def commit(self, files, phase):
+        files = public_files(files)
+        if not files or any(not (ROOT / name).is_file() for name in files):
+            raise ValueError('공개 파일 목록 확인 필요')
         allowed=set(files)
         staged=self.run(['git','-c','core.quotePath=false','diff','--cached','--name-only']).stdout.splitlines()
         if set(staged)-allowed: raise ValueError('다른 작업의 스테이징 변경 있음')
