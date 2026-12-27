@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "headline": "외국인이 돌아온 첫날, 코스피는 왜 5,300을 내줬나",
-  "summary": "외국인이 14거래일 만에 순매수로 돌아섰지만 순매수액은 206억 원에 그쳤다. 미국 반도체주가 반등한 오늘은 기관에 이어 외국인도 매수 규모를 키우는지가 관건이다.",
+  "headline": "배당 막차 타는 날, 코스피 5,300을 넘길 매수세는 어디서 올까",
+  "summary": "기관이 이틀간 2조 5천억 원 가까이 사들였지만 코스피는 5,300 아래에서 마쳤다. 연말 배당을 받을 수 있는 마지막 매수일인 오늘, 외국인이 다시 주식을 사는지 살필 때다.",
   "markets": [
     {
       "id": "KOSPI",
       "label": "KOSPI",
       "symbol": "K",
       "flows": [],
-      "value": 5223.44,
-      "changePercent": 0.97,
-      "previousClose": 5173.41,
-      "open": 5200.64,
-      "high": 5312.77,
-      "low": 5177.49,
-      "asOf": "2026-12-23T15:30:00+09:00",
-      "asOfLabel": "2026-12-23T15:30:00+09:00",
+      "value": 5246.43,
+      "changePercent": 0.44,
+      "previousClose": 5223.44,
+      "open": 5293.32,
+      "high": 5297.6,
+      "low": 5230.48,
+      "asOf": "2026-12-24T15:30:00+09:00",
+      "asOfLabel": "2026-12-24T15:30:00+09:00",
       "stateLabel": "전일 종가"
     },
     {
@@ -24,22 +24,22 @@
       "symbol": "Q",
       "flows": [],
       "stateLabel": "전일 종가",
-      "value": 740.53,
-      "previousClose": 744.27,
-      "changePercent": -0.5,
-      "open": 745.65,
-      "high": 747.13,
-      "low": 732.85,
-      "asOfLabel": "12/23 정규장",
-      "asOf": "2026-12-23T15:30:00+09:00"
+      "value": 737.23,
+      "previousClose": 740.53,
+      "changePercent": -0.45,
+      "open": 746.56,
+      "high": 748.84,
+      "low": 733.91,
+      "asOfLabel": "12/24 정규장",
+      "asOf": "2026-12-24T15:30:00+09:00"
     }
   ],
   "stance": {
-    "label": "5,200선 지지와 외국인 순매수 확대",
+    "label": "5,230 지지와 외국인 매수 전환",
     "note": "외국인 현물과 프로그램 매매 방향을 함께 봅니다.",
-    "attack": 30,
+    "attack": 25,
     "wait": 50,
-    "defense": 20
+    "defense": 25
   },
   "checkpoints": [
     {
@@ -50,44 +50,44 @@
     },
     {
       "label": "삼성전자 KRX 정규장 종가",
-      "value": "180,800원 (+1.06%)",
-      "detail": "2026-12-23T15:30:00+09:00",
+      "value": "183,700원 (+1.60%)",
+      "detail": "2026-12-24T15:30:00+09:00",
       "tone": "neutral"
     },
     {
       "label": "SK하이닉스 KRX 정규장 종가",
-      "value": "1,177,000원 (-0.42%)",
-      "detail": "2026-12-23T15:30:00+09:00",
+      "value": "1,178,000원 (+0.08%)",
+      "detail": "2026-12-24T15:30:00+09:00",
       "tone": "neutral"
     },
     {
       "label": "USD/KRW 하나은행 고시",
-      "value": "1,338.50원",
-      "detail": "2026-12-24T07:15:29+09:00",
+      "value": "1,340.00원",
+      "detail": "2026-12-28T07:53:18+09:00",
       "tone": "neutral"
     },
     {
       "label": "NQF 최근 거래",
-      "value": "28,198.50",
-      "detail": "2026-12-24T06:59:58+09:00",
+      "value": "28,246.50",
+      "detail": "2026-12-25T03:14:59+09:00",
       "tone": "neutral"
     },
     {
       "label": "ESF 최근 거래",
-      "value": "7,453.25",
-      "detail": "2026-12-24T06:59:58+09:00",
+      "value": "7,490.25",
+      "detail": "2026-12-25T03:14:59+09:00",
       "tone": "neutral"
     },
     {
       "label": "BZF 최근 거래",
-      "value": "88.30",
-      "detail": "2026-12-24T06:59:58+09:00",
+      "value": "87.94",
+      "detail": "2026-12-25T03:43:37+09:00",
       "tone": "neutral"
     },
     {
       "label": "CLF 최근 거래",
-      "value": "81.18",
-      "detail": "2026-12-24T06:59:58+09:00",
+      "value": "80.63",
+      "detail": "2026-12-25T03:44:59+09:00",
       "tone": "neutral"
     },
     {
@@ -112,54 +112,54 @@
   "changes": [
     {
       "label": "코스피 종가",
-      "before": "5,173.41",
-      "after": "5,223.44",
-      "meaning": "+0.97%"
+      "before": "5,223.44",
+      "after": "5,246.43",
+      "meaning": "+0.44%"
     },
     {
       "label": "KODEX 레버리지 종가",
-      "before": "53,600원",
-      "after": "54,310원",
-      "meaning": "+1.32%"
+      "before": "54,310원",
+      "after": "55,385원",
+      "meaning": "+1.98%"
     }
   ],
   "factors": [
     {
       "label": "미국 반도체",
-      "metric": "SOXX +1.79%",
-      "detail": "12월 23일 미국 정규장",
-      "tone": "positive"
+      "metric": "SOXX -0.96%",
+      "detail": "12월 24일 미국 정규장",
+      "tone": "negative"
     },
     {
       "label": "외국인 현물",
-      "metric": "206억원 순매수",
-      "detail": "12월 23일 한국 정규장",
-      "tone": "positive"
+      "metric": "3,987억원 순매도",
+      "detail": "12월 24일 한국 정규장",
+      "tone": "negative"
     },
     {
       "label": "미 국채 금리차",
-      "metric": "+0.17%p",
-      "detail": "12월 23일 10년물과 2년물 금리차",
+      "metric": "+0.19%p",
+      "detail": "12월 24일 10년물과 2년물 금리차",
       "tone": "neutral"
     }
   ],
   "flows": {},
   "memory": [
     {
-      "label": "DDR5 2Gx8 현물",
-      "value": "12월 초 대비 -16%",
-      "change": "12/23 트렌드포스"
+      "label": "DDR5 16Gb 현물",
+      "value": "49.167달러",
+      "change": "12/24 -0.67%"
     },
     {
       "label": "마이크론",
-      "value": "771.03달러",
-      "change": "12/23 정규장 -0.37%"
+      "value": "760.19달러",
+      "change": "12/24 정규장 -1.41%"
     }
   ],
   "checklist": [
     {
       "id": "open",
-      "label": "09:30 코스피 5,200선과 외국인 매수 규모"
+      "label": "09:30 코스피 5,230과 외국인 수급"
     },
     {
       "id": "fx",
@@ -184,28 +184,16 @@
       "href": "https://m.stock.naver.com/api/index/KOSPI/integration"
     },
     {
-      "label": "전자신문",
-      "href": "https://www.etnews.com/20261223000460"
+      "label": "배당 일정",
+      "href": "https://www.mt.co.kr/stock/2026/12/24/2026122416154987730"
     },
     {
-      "label": "AP 뉴욕증시",
-      "href": "https://apnews.com/article/17a566bf5272a1f013615c61d20430b2"
-    },
-    {
-      "label": "악시오스",
-      "href": "https://www.axios.com/2026/12/23/trump-china-chips-veto"
+      "label": "AP",
+      "href": "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d"
     },
     {
       "label": "트렌드포스",
-      "href": "https://www.trendforce.com/news/2026/12/23/insights-memory-spot-price-update-dram-selling-pressure-mounts-as-ddr5-2gx8-prices-slide-16-since-early-december/"
-    },
-    {
-      "label": "미국 소비물가",
-      "href": "https://www.bea.gov/data/personal-consumption-expenditures-price-index"
-    },
-    {
-      "label": "미국 성장률",
-      "href": "https://www.bea.gov/index.php/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd"
+      "href": "https://www.trendforce.com/price/dram/lpddr_spot"
     },
     {
       "label": "뉴욕증권거래소",
@@ -279,12 +267,12 @@
   "scenarios": [
     {
       "id": "bull",
-      "label": "강세 · 30%",
-      "range": "KOSPI 5,320.01~5,460",
-      "summary": "외국인과 프로그램이 함께 순매수하면서 5,320을 넘습니다.",
+      "label": "강세 · 25%",
+      "range": "KOSPI 5,300.01~5,420",
+      "summary": "외국인과 프로그램이 함께 순매수하면서 5,300을 넘습니다.",
       "invalidation": "가격 또는 수급이 아래 조건을 벗어납니다.",
       "conditions": [
-        "코스피 5,320 상회",
+        "코스피 5,300 상회",
         "외국인 현물 순매수",
         "프로그램 순매수"
       ]
@@ -292,30 +280,30 @@
     {
       "id": "base",
       "label": "기본 · 50%",
-      "range": "KOSPI 5,180~5,320",
-      "summary": "5,180을 지키고 외국인 순매도가 1조 원 이내에 그칩니다.",
+      "range": "KOSPI 5,200~5,300",
+      "summary": "5,200을 지키고 외국인 순매도가 1조 원 이내에 그칩니다.",
       "invalidation": "가격 또는 수급이 아래 조건을 벗어납니다.",
       "conditions": [
-        "코스피 5,180 이상",
-        "코스피 5,320 이하",
+        "코스피 5,200 이상",
+        "코스피 5,300 이하",
         "외국인 현물 순매도 10,000억원 이내"
       ]
     },
     {
       "id": "bear",
-      "label": "약세 · 20%",
-      "range": "KOSPI 5,020~5,179.99",
-      "summary": "외국인과 프로그램 매도가 겹치며 5,180을 밑돕니다.",
+      "label": "약세 · 25%",
+      "range": "KOSPI 5,070~5,199.99",
+      "summary": "외국인과 프로그램 매도가 겹치며 5,200을 밑돕니다.",
       "invalidation": "가격 또는 수급이 아래 조건을 벗어납니다.",
       "conditions": [
-        "코스피 5,180 하회",
+        "코스피 5,200 하회",
         "외국인 현물 순매도",
         "프로그램 순매도"
       ]
     }
   ],
   "technical": {
-    "note": "12월 23일 정규장 가격과 12월 24일 기준선",
+    "note": "12월 24일 정규장 가격과 28일 기준선",
     "instruments": [
       {
         "id": "KOSPI",
@@ -324,37 +312,37 @@
         "points": [
           {
             "label": "시가",
-            "value": 5200.64
+            "value": 5293.32
           },
           {
             "label": "고가",
-            "value": 5312.77
+            "value": 5297.6
           },
           {
             "label": "저가",
-            "value": 5177.49
+            "value": 5230.48
           },
           {
             "label": "종가",
-            "value": 5223.44
+            "value": 5246.43
           }
         ],
         "levels": [
           {
             "label": "1차 지지",
-            "value": 5177.49
+            "value": 5230.48
           },
           {
             "label": "반등 기준",
-            "value": 5223.44
+            "value": 5246.43
           },
           {
             "label": "저항",
-            "value": 5312.77
+            "value": 5297.6
           }
         ],
         "interpretation": "전일 거래 범위와 종가를 기준으로 수급을 확인합니다.",
-        "asOf": "2026-12-23T15:30:00+09:00",
+        "asOf": "2026-12-24T15:30:00+09:00",
         "asOfLabel": "장전 기준"
       },
       {
@@ -364,37 +352,37 @@
         "points": [
           {
             "label": "시가",
-            "value": 54200.0
+            "value": 55980.0
           },
           {
             "label": "고가",
-            "value": 56920.0
+            "value": 56350.0
           },
           {
             "label": "저가",
-            "value": 53755.0
+            "value": 52250.0
           },
           {
             "label": "종가",
-            "value": 54310.0
+            "value": 55385.0
           }
         ],
         "levels": [
           {
             "label": "1차 지지",
-            "value": 53755
+            "value": 52250
           },
           {
             "label": "반등 기준",
-            "value": 54310
+            "value": 55385
           },
           {
             "label": "저항",
-            "value": 56920
+            "value": 56350
           }
         ],
         "interpretation": "전일 거래 범위와 종가를 기준으로 수급을 확인합니다.",
-        "asOf": "2026-12-23T15:30:00+09:00",
+        "asOf": "2026-12-24T15:30:00+09:00",
         "asOfLabel": "장전 기준"
       }
     ]
@@ -402,47 +390,47 @@
   "strategyLevels": [
     {
       "asset": "KOSPI",
-      "support": "5,177.49",
-      "pivot": "5,223.44",
-      "resistance": "5,312.77"
+      "support": "5,230.48",
+      "pivot": "5,246.43",
+      "resistance": "5,297.6"
     },
     {
       "asset": "KODEX 레버리지",
-      "support": "53,755",
-      "pivot": "54,310",
-      "resistance": "56,920"
+      "support": "52,250",
+      "pivot": "55,385",
+      "resistance": "56,350"
     }
   ],
   "events": [
     {
-      "time": "12/24 09:00 KST",
+      "time": "12/28 09:00 KST",
       "name": "한국 정규장 개장",
       "path": "삼성전자와 SK하이닉스 수급"
     },
     {
-      "time": "12/24 14:00 KST",
+      "time": "12/28 14:00 KST",
       "name": "오후 수급 점검",
       "path": "외국인·프로그램 매수 규모"
     },
     {
-      "time": "12/24 15:20 KST",
+      "time": "12/28 15:20 KST",
       "name": "종가 동시호가 진입",
       "path": "코스피와 외국인·프로그램 매매"
     },
     {
-      "time": "12/25 03:00 KST",
-      "name": "뉴욕증권거래소 조기 마감",
-      "path": "성탄절 전 거래시간 단축"
+      "time": "12/29 09:00 KST",
+      "name": "배당락",
+      "path": "12월 31일 배당 기준 종목"
     }
   ],
-  "snapshotId": "20261224-0801",
-  "generatedAt": "2026-12-24T08:01:40.097639+09:00",
-  "asOf": "2026-12-24T08:01:39.882850+09:00",
-  "asOfDisplay": "2026-12-24T08:01:39.882850+09:00",
+  "snapshotId": "20261228-0803",
+  "generatedAt": "2026-12-28T08:03:57.439017+09:00",
+  "asOf": "2026-12-28T08:03:57.236308+09:00",
+  "asOfDisplay": "2026-12-28T08:03:57.236308+09:00",
   "marketState": "한국 장전",
-  "sourceLabel": "미국 2026-12-23 정규장 · 한국 2026-12-24 장전",
+  "sourceLabel": "미국 2026-12-24 정규장 · 한국 2026-12-28 장전",
   "latestArticle": {
-    "title": "외국인이 돌아온 첫날, 코스피는 왜 5,300을 내줬나",
-    "href": "market-2026-12-24.html"
+    "title": "배당 막차 타는 날, 코스피 5,300을 넘길 매수세는 어디서 올까",
+    "href": "market-2026-12-28.html"
   }
 }
