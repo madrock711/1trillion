@@ -5,6 +5,7 @@ import datetime as dt
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 import urllib.request
 
@@ -82,6 +83,35 @@ def collect(urls, output):
     return manifest
 
 
+def collect_level_history(output):
+    # Non-critical, private input. Never part of the final quote pass.
+    # The ordinary 122630 response already covers the most recent ten sessions.
+    today = dt.date.fromisoformat(output.parent.parent.name)
+    for age in range(1, 8):
+        day = (today - dt.timedelta(days=age)).isoformat()
+        previous = output.parent.parent.parent / day / "review/closed-days.json"
+        if previous.exists() and len(json.loads(previous.read_bytes())["KODEX"]) >= 100:
+            return
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(lambda page: fetch_one((f"KODEX-{page}",
+            f"https://m.stock.naver.com/api/stock/122630/price?pageSize=50&page={page}"), output),
+            (1, 2, 3)))
+
+
+def review_before_writing(output, today):
+    from market_scenario_review import prepare, save_review
+    try:
+        review = prepare(Path(__file__).resolve().parents[1], output, today)
+        path = save_review(review, output)
+        return {"status": "ready" if review["preopen"]["n"] >= 10 else "insufficient",
+                "path": path.name, "sample": review["preopen"]["n"],
+                "baseFirst": review["brief"].get("baseFirst"),
+                "narrowBase": review["brief"].get("narrowBase"),
+                "next": "집필 전 brief 확인. 초안은 market_scenario_review.py --package로 점검."}
+    except (ValueError, KeyError, IndexError, TypeError, OSError, subprocess.SubprocessError) as exc:
+        return {"status": "unavailable", "reason": str(exc)[:240]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -101,10 +131,15 @@ def main():
             manifest = {"sources": {}, "failed": []}
             indicators = collect_indicators(output)
         else:
-            with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
                 indicator_task = pool.submit(collect_indicators, output)
+                level_task = pool.submit(collect_level_history, output)
                 manifest = collect(sources(), output)
                 indicators = indicator_task.result()
+                try:
+                    level_task.result()
+                except (KeyError, ValueError, OSError) as error:
+                    summary["levelHistoryWarning"] = str(error)[:200]
             from market_chip_quotes import krx_close
             ev = {key: json.loads((output / (key + ".json")).read_bytes())
                   for key in manifest["sources"] if key.startswith(("KIND-", "KRX-", "KOSPI-history"))}
@@ -119,6 +154,7 @@ def main():
                     summary["krxCloses"][code] = {"status": "verified", "row": quote}
                 except (KeyError, IndexError, TypeError, ValueError, OverflowError) as error:
                     summary["krxCloses"][code] = {"status": "unavailable", "error": str(error)}
+            summary["scenarioReview"] = review_before_writing(output, now.date().isoformat())
         manifest["finishedAt"] = dt.datetime.now(TZ).isoformat()
         summary["researchIndicators"] = {
             "path": FILENAME,

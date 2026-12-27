@@ -243,9 +243,30 @@ class Publisher:
             raise ValueError('시나리오 확률 합계 오류')
         from PIL import Image
         if Image.open(ROOT/self.p['image']).size != (1200,630): raise ValueError('썸네일 크기 오류')
-        for name in ['test_market_publication_pipeline.py','test_market_evidence_collection.py','test_market_run_gate.py','test_market_research_evaluation.py']:
+        for name in ['test_market_publication_pipeline.py','test_market_evidence_collection.py','test_market_run_gate.py','test_market_research_evaluation.py','test_market_scenario_review.py','test_market_level_review.py']:
             self.run([sys.executable,'-m','unittest','discover','-s','tests','-p',name])
         self.stage('validation', tests='publication pipeline + collection + run gate + evaluation')
+
+    def review_scenarios(self, forecast, dashboard):
+        """Freeze the private challenger at issuance, outside the publication file list."""
+        if forecast['evaluationBucket'] != 'preopen' or not self.p.get('researchIndicatorsPath'):
+            return
+        from market_scenario_review import draft_review
+        source = (ROOT/self.p['researchIndicatorsPath']).with_name('scenario-review.json')
+        if not source.is_file():
+            print('장전 사후분석 자료 없음. 확률 자동 보정 없음')
+            return
+        try:
+            trial = draft_review(self.p, dashboard, load(source))
+        except (KeyError, TypeError, ValueError, OSError) as exc:
+            print('내부 장전 후보 검증 제외:', str(exc)[:180])
+            return
+        trial.update(forecastId=forecast['forecastId'], contentHash=forecast['contentHash'],
+                     capturedAt=now())
+        path = ROOT/self.dir/'review'/(forecast['forecastId']+'.json')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open('x', encoding='utf8') as file:
+            json.dump(trial, file, ensure_ascii=False, indent=2)
 
     def final_query(self):
         output = ROOT/self.dir/'collections'/dt.datetime.now(TZ).strftime('final-%H%M%S-%f')
@@ -389,6 +410,7 @@ class Publisher:
         session_source = ev['KOSPI'] if any(x['localTradedAt'] == p['previousSessionDate'] for x in ev['KOSPI']['data']) else ev['KOSPI-history']
         sessions=load('research/evaluation/trading-sessions.json'); sessions['sessions']=sorted(set(sessions['sessions']+[date]));sessions.update(asOf=cutoff,source=session_source['url']+' (전일 확정 일봉 및 오늘 시장상태)',rawHash=session_source['rawHash']);dump('research/evaluation/trading-sessions.json',sessions)
         module.validate_forecast(forecast,ROOT/fp,ROOT)
+        self.review_scenarios(forecast, dash)
         write('STATE.md',p['stateText']+f'\n- 작성 {issued}, 데이터 최종 확인 {cutoff}, 한국 {label}.\n- reports/{date}.md · {sp} · {fp}.\n')
         self.s.update(sealed={'forecastId':fid,'forecastPath':fp,'snapshot':sp,'article':ap,'issuedAt':issued,'cutoff':cutoff,'newsSentimentChart':sentiment_chart},
                       files=public_files(p['files']+indicator_files+[rp,ap,sp,fp,'assets/data/market-dashboard-latest.json','research/evaluation/trading-sessions.json','STATE.md','index.html','articles/index.html','articles/market.html','sitemap.xml']))

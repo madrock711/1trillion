@@ -67,6 +67,13 @@ py -3 scripts/update_yield_spreads.py --output-dir charts
 
 ### 6. 보고서 작성
 
+장전에는 집필 전에 `docs/KOSPI_RESEARCH_EVALUATION.md`의 ‘장전 결정 절차’를 적용한다. 초기 수집의 `collection-status.json`에서 `scenarioReview`를 확인하고 같은 폴더의 `scenario-review.json` 중 `brief`를 읽는다. 자료가 부족하면 자동 보정 없이 확인 가능한 원천으로 판단한다.
+
+- 기본 50%를 먼저 두지 않는다. 당일 독립 재료로 상방·하방 경로를 먼저 세우고 갭과 장중 반응을 구분한다. 전일 고저가와 최근 20일 변동폭을 대조해 두 자산의 지지·저항을 각각 정한다.
+- 개장 전에는 기본 종가 구간 상단 위·구간 안·하단 아래에서 **출발할** 가능성을 먼저 판단한다. 검증한 야간 재료·환율·선물로 근거를 남길 수 있으면 로컬 package의 `openingPrior`에 bull/base/bear 소수 확률을 넣는다. 종가 확률과 별도다. 근거가 없거나 이미 개장했다면 생략한다. 실제 시가로 소급 입력하지 않는다.
+- 발행 전 초안을 `python scripts/market_scenario_review.py --before YYYY-MM-DD --collection <초기수집폴더> --package research/evidence/YYYY-MM-DD/package.json`으로 점검한다. 변동성에 비해 좁은 기본 구간에 확률이 몰린 경우, 유지 근거가 되는 당일 변동성 축소 요인이 있는지 재검토한다. 점검용 후보값을 정답처럼 복사하거나 적중률을 위해 범위를 넓히지 않는다.
+- 가설별 반증 기준, 확률 배분 근거, 경고에 대한 조치와 최초안·최종안의 차이는 `research/evidence/YYYY-MM-DD/review/decision.md`에만 남긴다. 내부 평가·통계·시세 원본은 공개 원고와 Git에 넣지 않는다.
+
 - `RESEARCH_SPEC.md`의 보고서 구조와 필수 영역을 따른다.
 - 첫 부분에 기준 시각, 시장 상태, 데이터 지연 가능성을 쓴다.
 - `밤사이 시장을 지배한 이슈`에서 중요도 상위 사건과 KOSPI 전달 경로를 먼저 설명한다.
@@ -125,7 +132,7 @@ py -3 scripts/update_yield_spreads.py --output-dir charts
 - 이슈 레이더 상위 사건과 제외한 고득점 후보의 제외 이유를 한 줄씩 남긴다.
 - `scripts/evaluate_market_research.py`를 실행해 `research/evaluation/generated/latest.json`과 `latest.md`를 갱신한다.
 - 공개 판본이면 push와 배포 확인 뒤 `research/evaluation/publications/`에 `pushed`, `deploy_verified` 이벤트 JSON을 빠짐없이 각각 새로 추가한다. 둘 중 하나라도 없으면 평가기는 공개 전망을 정산하지 않는다. 내부 판본에는 publication 이벤트를 만들지 않으며 기존 이벤트나 전망 원본에 시각을 사후 덧쓰지 않는다.
-- 실행 중 계속 갱신되는 `research/evidence/YYYY-MM-DD/run-status.json`과 `live-check.json`은 로컬 실행 상태로 유지하고 새 파일은 Git에 추가하지 않는다. 평가용 발행 이벤트와 원천 증거는 별도로 보존·커밋한다. 과거에 이미 추적된 상태 파일은 무시 규칙이 소급 적용되지 않으므로 수정 여부를 확인하고 실제 변경을 보존한다.
+- `research/evidence/` 전체와 시세 원본은 로컬 전용이다. 평가용 발행 이벤트만 원천과 분리해 커밋한다.
 - 종료 전 `git status --short`로 이번 실행이 만든 추적 파일 변경을 확인한다. 발행 후 작성한 평가 이벤트 등 필요한 변경은 선별 커밋·푸시하고 해당 최종 커밋의 배포와 라이브 자산을 다시 확인한다. 최종 검증 결과는 로컬 상태 파일과 자동화 메모리에 기록하여 확인 직후 새 추적 변경이 반복되지 않게 한다.
 - 스크립트나 설정을 바꿨으면 `docs/현재작업중.md`를 갱신한다.
 - `scripts/check_worklog_guard.sh`와 스킬 검증기를 실행한다.
