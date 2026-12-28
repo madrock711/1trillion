@@ -126,6 +126,7 @@ def main():
         manifest = collect(sources(final=True), output)
     else:
         from market_research_indicators import FILENAME, collect_indicators
+        from market_investor_flows import collect_investor_flows
 
         if args.indicators_only:
             manifest = {"sources": {}, "failed": []}
@@ -135,11 +136,13 @@ def main():
                 indicator_task = pool.submit(collect_indicators, output)
                 level_task = pool.submit(collect_level_history, output)
                 manifest = collect(sources(), output)
+                flow_task = pool.submit(collect_investor_flows, output, now.date().isoformat())
                 indicators = indicator_task.result()
                 try:
                     level_task.result()
                 except (KeyError, ValueError, OSError) as error:
                     summary["levelHistoryWarning"] = str(error)[:200]
+                summary["investorFlows"] = flow_task.result()
             from market_chip_quotes import krx_close
             ev = {key: json.loads((output / (key + ".json")).read_bytes())
                   for key in manifest["sources"] if key.startswith(("KIND-", "KRX-", "KOSPI-history"))}

@@ -17,6 +17,7 @@ import urllib.request
 
 from collect_market_evidence import collect, sources, TZ, CHIPS
 from market_chip_quotes import krx_close, validate_copy
+from market_investor_flows import validate_tax_flow_review
 from market_news_sentiment_chart import (
     news_sentiment_figure,
     news_market_comparison,
@@ -221,13 +222,15 @@ class Publisher:
         if staged: raise ValueError('기존 스테이징 변경 보존: 발행 시작 전 별도 처리 필요')
         for key in ['bodyPath','reportTemplate','dashboardPath','image','notesPath']:
             if not (ROOT/self.p[key]).is_file(): raise ValueError('필수 입력 없음: '+key)
-        for key in ('bodyPath', 'reportTemplate'):
-            text = read(self.p[key])
+        drafts = {key: read(self.p[key]) for key in ('bodyPath', 'reportTemplate')}
+        for key, text in drafts.items():
             if text.count('{{fastTable}}') != 1:
                 raise ValueError(key+'에 {{fastTable}} 한 개 필요')
             validate_copy(text)
         for field in ('title', 'summary'):
             validate_copy(self.p[field])
+        validate_tax_flow_review(ROOT/self.dir, self.p['previousSessionDate'],
+                                 '\n'.join([self.p['title'], self.p['summary'], *drafts.values()]))
         def check_fields(value):
             if isinstance(value, str):
                 validate_copy(value)
@@ -243,7 +246,7 @@ class Publisher:
             raise ValueError('시나리오 확률 합계 오류')
         from PIL import Image
         if Image.open(ROOT/self.p['image']).size != (1200,630): raise ValueError('썸네일 크기 오류')
-        for name in ['test_market_publication_pipeline.py','test_market_evidence_collection.py','test_market_run_gate.py','test_market_research_evaluation.py','test_market_scenario_review.py','test_market_level_review.py']:
+        for name in ['test_market_publication_pipeline.py','test_market_evidence_collection.py','test_market_investor_flows.py','test_market_run_gate.py','test_market_research_evaluation.py','test_market_scenario_review.py','test_market_level_review.py']:
             self.run([sys.executable,'-m','unittest','discover','-s','tests','-p',name])
         self.stage('validation', tests='publication pipeline + collection + run gate + evaluation')
 

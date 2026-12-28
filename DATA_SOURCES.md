@@ -36,6 +36,8 @@
 | 영역 | 1차·공식 소스 | 보조 소스 | 확인 항목 |
 |---|---|---|---|
 | KOSPI·KOSPI200·종목 | [KRX](https://data.krx.co.kr/), KRX 기반 국내 시세 | [네이버 금융](https://finance.naver.com/) | 현재가, OHLC, 시장 폭, 투자자·프로그램 수급 |
+| 배당·결제 일정 | [거래소 시장안내](https://kind.krx.co.kr/), [DART](https://dart.fss.or.kr/), 기업 IR | 한국예탁결제원·증권사 일정 | 휴장·결제일, 배당부 최종일·배당락일·배당기준일, 주총 의결권과의 차이 |
+| 세금 관련 매매 | [국세청](https://www.nts.go.kr/), [국가법령정보센터](https://www.law.go.kr/) | KRX 투자자별 거래실적·증권사 집계 | 해당 귀속연도, 고배당기업 분리과세 요건·신청, 대주주 보유액·지분율 판정, 매도·재매수 가능 시점 |
 | KODEX 레버리지 | [삼성자산운용](https://www.samsungfund.com/), KRX | 네이버 금융 | 현재가, NAV, 거래량, 투자자 수급 |
 | TQQQ | [ProShares](https://www.proshares.com/), Nasdaq | Yahoo Finance 차트 응답 | 미국 정규장 일봉, 거래량, 이동평균 계산 입력 |
 | USD/KRW | [한국은행 ECOS](https://ecos.bok.or.kr/), 서울외환시장 | [Investing.com USD/KRW](https://www.investing.com/currencies/usd-krw) | 현재가·종가·범위·확인 시각 |
@@ -99,6 +101,8 @@
 - 최종값을 복구할 수 없는 과거 거래일은 추정하거나 다음 보고서에서 역산하지 않고 `미정산`으로 남긴다.
 
 ## 교차 검증 체크리스트
+
+- 초기 수집의 `investor-flows.json`은 삼성전자·SK하이닉스의 네이버 `integration.dealTrendInfos`에서 가져온 최근 두 거래일 순매수 수량(주)이다. 거래시장 미지정 자료이므로 방향을 찾는 용도로만 쓴다. 공개 수치는 출처와 집계 시점이 명확한 자료로 교차 확인한다. 종가를 곱해 금액을 만들거나 장 직후 종목 순매매를 사후 지수 집계로 나눠 비중을 추정하지 않는다.
 
 - 지수 등락률과 전일 종가가 산술적으로 일치하는가
 - 종목 가격의 시가·고가·저가 범위 안에 현재가가 있는가

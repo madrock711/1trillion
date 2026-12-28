@@ -4,3 +4,4 @@
 - 작성 2026-12-29T08:02:31.996950+09:00, 데이터 최종 확인 2026-12-29T08:02:31.826208+09:00, 한국 장전.
 - reports/2026-12-29.md · assets/data/market-dashboard-20261229-0802.json · research/evaluation/forecasts/2026-12-29-080231-same-close.json.
 - 최초 공개 2026-12-29T08:03:51.029000+09:00 · 콘텐츠 2bb3d0c05c60a33ac273bdcf0106b37fb448dab1 · Amplify 885.
+- 2026-12-29T08:28:22+09:00 수급 해설 보완. 삼성전자 배당락과 SK하이닉스 의결권 기준일 구분. 다음 거래일에 두 종목 개인 순매수 전환·기관 매도 흡수 여부 대조. reports/2026-12-29-0828.md · assets/data/market-dashboard-20261229-0828.json. 장전 전망 유지.
