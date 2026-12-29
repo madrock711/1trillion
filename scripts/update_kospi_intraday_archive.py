@@ -296,6 +296,7 @@ def main() -> int:
     if not isinstance(existing, dict) or existing.get("schemaVersion") != 1 or existing.get("symbol") != "KOSPI":
         raise ValueError("existing KOSPI intraday index is invalid")
     by_date = {str(row["date"]): row for row in existing.get("days", []) if isinstance(row, dict) and row.get("date")}
+    failed = []
     written: list[str] = []
     for date in dates:
         output = args.output_dir / f"{date}.json"
@@ -303,10 +304,11 @@ def main() -> int:
             continue
         try:
             day = build_day(date, collected_at)
-        except ValueError as error:
-            if args.date:
+        except (ValueError, OSError, RuntimeError, OverflowError) as error:
+            if len(args.date) == 1 or date in replacements:
                 raise
-            print(f"Skip {date}: {error}")
+            failed.append(date)
+            print(f"::warning::KOSPI skip {date}: {type(error).__name__} {error}")
             continue
         entry = {
             "date": date,
@@ -321,6 +323,8 @@ def main() -> int:
             write_atomic(output, day)
         by_date[date] = entry
         written.append(date)
+    if not written and failed:
+        raise ValueError(f"No new KOSPI session succeeded: {failed}")
     if not written:
         print("No new completed KOSPI sessions.")
         return 0

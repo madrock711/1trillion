@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -74,6 +75,31 @@ class KodexVolumePressureTests(unittest.TestCase):
             rows.append(bar(self.date, f"{hour:02d}{minute_of_hour:02d}", second_close, 10))
         rows.append(bar(self.date, "1530", second_close, 100))
         return rows
+
+    def test_invalid_day_is_excluded_before_sigma_and_later_dates_still_run(self):
+        bars = self.complete_bars()
+        total = sum(b.volume for b in bars)
+        dates = {"2026-08-07": total - 1, "2026-08-06": total, self.date: total}
+        with patch.object(MODULE, "fetch_json", side_effect=[[], TimeoutError(), []]), \
+                patch.object(MODULE, "normalize_minute_bars", return_value=bars):
+            self.assertEqual(MODULE.collect_sessions(dates, [], 3), {self.date: bars})
+        with patch.object(MODULE, "fetch_json", return_value=[]), \
+                patch.object(MODULE, "normalize_minute_bars", return_value=bars):
+            with self.assertRaisesRegex(ValueError, "no completed"):
+                MODULE.collect_sessions(dates, [], 1)
+            with self.assertRaisesRegex(ValueError, "exceeds"):
+                MODULE.collect_sessions(dates, ["2026-08-07"], 1)
+
+    def test_saved_minutes_avoid_retroactive_adjustment(self):
+        bars = self.complete_bars()
+        total = sum(b.volume for b in bars)
+        day = MODULE.build_intraday_day(self.date, bars, total, 1.0, 300, self.collected_at)
+        with tempfile.TemporaryDirectory() as folder, patch.object(MODULE, "fetch_json") as fetch:
+            path = Path(folder) / f"{self.date}.json"
+            path.write_text(json.dumps(day), encoding="utf-8")
+            result = MODULE.collect_sessions({self.date: total}, [], 1, Path(folder))
+            self.assertEqual(result[self.date], bars)
+            fetch.assert_not_called()
 
     def test_rising_minutes_increase_estimated_buy_pressure(self):
         bars = self.complete_bars(second_close=110.0)

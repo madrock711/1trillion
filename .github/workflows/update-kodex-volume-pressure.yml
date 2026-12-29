@@ -41,9 +41,13 @@ jobs:
         run: python -m unittest discover -s tests -p "test_kospi_intraday_archive.py"
 
       - name: Accumulate completed sessions
+        id: kodex
+        continue-on-error: true
         run: python scripts/update_kodex_volume_pressure.py --recent 6
 
       - name: Archive completed KOSPI prices and investor flows
+        id: kospi
+        continue-on-error: true
         run: python scripts/update_kospi_intraday_archive.py --recent 6
 
       - name: Validate updated archive and browser merge
@@ -63,3 +67,7 @@ jobs:
           git add assets/data/kodex-volume-pressure.json assets/data/kodex-intraday-index.json assets/data/kodex-intraday/ assets/data/kospi-intraday-index.json assets/data/kospi-intraday/
           git commit -m "Update Korean intraday market archives"
           git push origin HEAD:main
+
+      - name: Report collection failures after preserving valid sessions
+        if: steps.kodex.outcome == 'failure' || steps.kospi.outcome == 'failure'
+        run: exit 1

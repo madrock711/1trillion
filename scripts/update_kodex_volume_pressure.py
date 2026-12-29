@@ -42,7 +42,7 @@ DAILY_URL = "https://m.stock.naver.com/api/stock/122630/price?pageSize=50&page=1
 MINUTE_URL = "https://api.stock.naver.com/chart/domestic/item/122630/minute"
 MINIMUM_BARS = 300
 MINIMUM_COVERAGE = 0.95
-MAXIMUM_COVERAGE = 1.005
+MAXIMUM_COVERAGE = 1.0
 
 
 @dataclass(frozen=True)
@@ -228,6 +228,21 @@ def estimate_minute_rows(bars: Sequence[MinuteBar], sigma: float) -> list[dict[s
     return rows
 
 
+def validated_volume(date: str, bars: Sequence[MinuteBar], daily_volume: int) -> tuple[int, float]:
+    if not is_complete_session(bars):
+        raise ValueError(f"{date}: session is incomplete")
+    minute_volume = sum(bar.volume for bar in bars)
+    if daily_volume <= 0 or minute_volume <= 0:
+        raise ValueError(f"{date}: volume is missing")
+    if minute_volume > daily_volume:
+        raise ValueError(f"{date}: minute volume {minute_volume} exceeds daily volume {daily_volume}")
+    coverage = minute_volume / daily_volume
+    if coverage < MINIMUM_COVERAGE or coverage > MAXIMUM_COVERAGE:
+        raise ValueError(f"{date}: minute coverage {coverage:.4f} is outside the accepted range")
+
+    return minute_volume, coverage
+
+
 def estimate_day(
     date: str,
     bars: Sequence[MinuteBar],
@@ -236,15 +251,7 @@ def estimate_day(
     sigma_sample_size: int,
     collected_at: datetime,
 ) -> dict[str, object]:
-    if not is_complete_session(bars):
-        raise ValueError(f"{date}: session is incomplete")
-    minute_volume = sum(bar.volume for bar in bars)
-    if daily_volume <= 0 or minute_volume <= 0:
-        raise ValueError(f"{date}: volume is missing")
-    coverage = minute_volume / daily_volume
-    if coverage < MINIMUM_COVERAGE or coverage > MAXIMUM_COVERAGE:
-        raise ValueError(f"{date}: minute coverage {coverage:.4f} is outside the accepted range")
-
+    minute_volume, coverage = validated_volume(date, bars, daily_volume)
     estimated_buy = 0.0
     estimated_sell = 0.0
     neutral_volume = 0
@@ -261,8 +268,6 @@ def estimate_day(
         estimated_sell += bar.volume * (1.0 - buy_share)
 
     uncovered_volume = daily_volume - minute_volume
-    if uncovered_volume < 0:
-        raise ValueError(f"{date}: minute volume exceeds daily volume")
     neutral_volume += uncovered_volume
     estimated_buy += uncovered_volume / 2.0
     estimated_sell += uncovered_volume / 2.0
@@ -300,12 +305,7 @@ def build_intraday_day(
     sigma_sample_size: int,
     collected_at: datetime,
 ) -> dict[str, object]:
-    if not is_complete_session(bars):
-        raise ValueError(f"{date}: session is incomplete")
-    minute_volume = sum(bar.volume for bar in bars)
-    coverage = minute_volume / daily_volume
-    if coverage < MINIMUM_COVERAGE or coverage > MAXIMUM_COVERAGE:
-        raise ValueError(f"{date}: minute coverage {coverage:.4f} is outside the accepted range")
+    minute_volume, coverage = validated_volume(date, bars, daily_volume)
     return {
         "schemaVersion": 1,
         "symbol": SYMBOL,
@@ -455,26 +455,54 @@ def write_atomic(path: Path, content: str) -> None:
         raise
 
 
+def archived_bars(path: Path, date: str) -> list[MinuteBar]:
+    # Avoid mixing retrospectively adjusted minute bars with original daily volumes.
+    day = json.loads(path.read_text(encoding="utf-8"))
+    if (day["symbol"], day["date"], day["interval"]) != (SYMBOL, date, "1m"):
+        raise ValueError("archive metadata mismatch")
+    rows = [
+        {"localDateTime": date.replace("-", "") + row["time"].replace(":", "") + "00",
+         "openPrice": row["open"], "highPrice": row["high"], "lowPrice": row["low"],
+         "currentPrice": row["close"], "accumulatedTradingVolume": row["volume"]}
+        for row in day["bars"]
+    ]
+    bars = normalize_minute_bars(rows, date)
+    minute_volume, _ = validated_volume(date, bars, day["dailyVolume"])
+    if len(bars) != day["minuteBars"] or minute_volume != day["minuteVolume"]:
+        raise ValueError("archive totals mismatch")
+    return bars
+
+
 def collect_sessions(
     daily_volumes: dict[str, int],
     requested_dates: Sequence[str],
     recent: int,
+    archive_dir: Path | None = None,
+    replacements: Sequence[str] = (),
 ) -> dict[str, list[MinuteBar]]:
     candidates = list(requested_dates) if requested_dates else sorted(daily_volumes, reverse=True)
     sessions: dict[str, list[MinuteBar]] = {}
+    now = datetime.now(SEOUL)
+    if not requested_dates and now.time() < krx_session_hours(now.date().isoformat()).close:
+        candidates = [d for d in candidates if d != now.date().isoformat()]
+    if not requested_dates:
+        candidates = candidates[:recent]
     for date in candidates:
-        if date not in daily_volumes:
-            if requested_dates:
-                raise ValueError(f"{date}: daily volume was not found")
-            continue
-        bars = normalize_minute_bars(fetch_json(minute_request_url(date)), date)
-        if not is_complete_session(bars):
-            if requested_dates:
-                raise ValueError(f"{date}: completed minute session was not found")
+        try:
+            if date not in daily_volumes:
+                raise ValueError("daily volume was not found")
+            cached = archive_dir / f"{date}.json" if archive_dir else None
+            if cached and cached.is_file() and date not in replacements:
+                bars = archived_bars(cached, date)
+            else:
+                bars = normalize_minute_bars(fetch_json(minute_request_url(date)), date)
+            validated_volume(date, bars, daily_volumes[date])
+        except (ValueError, OSError, RuntimeError, KeyError, TypeError, AttributeError, OverflowError) as error:
+            if len(requested_dates) == 1 or date in replacements:
+                raise
+            print(f"::warning::KODEX skip {date}: {type(error).__name__} {error}")
             continue
         sessions[date] = bars
-        if not requested_dates and len(sessions) >= recent:
-            break
     if not sessions:
         raise ValueError("no completed minute sessions were found")
 
@@ -504,7 +532,7 @@ def main() -> int:
     archive = load_archive(args.output)
     intraday_index = load_intraday_index(args.intraday_index)
     daily_volumes = normalize_daily_volumes(fetch_json(DAILY_URL))
-    sessions = collect_sessions(daily_volumes, args.date, args.recent)
+    sessions = collect_sessions(daily_volumes, args.date, args.recent, args.intraday_dir, args.replace_date)
     sigma, sample_size = estimate_sigma(sessions.values())
     estimates = [
         estimate_day(

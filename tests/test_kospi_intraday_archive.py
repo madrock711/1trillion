@@ -16,6 +16,16 @@ SPEC.loader.exec_module(MODULE)
 
 
 class KospiIntradayArchiveTests(unittest.TestCase):
+    def test_network_error_does_not_skip_following_date(self):
+        day = dict(date="2026-12-22", minuteBars=381, flowSnapshotCount=200,
+                   sourceLastAt="15:30", flowSourceLastAt="15:30", collectedAt="16:45")
+        with patch.object(sys, "argv", ["collect", "--dry-run", "--date", "2026-12-21",
+                                       "--date", "2026-12-22"]), \
+                patch.object(MODULE.Path, "exists", return_value=False), \
+                patch.object(MODULE, "build_day", side_effect=[TimeoutError(), day]) as build:
+            self.assertEqual(MODULE.main(), 0)
+            self.assertEqual(build.call_count, 2)
+
     def test_new_year_late_open_only(self):
         date = "2027-01-04"
         opening = datetime.fromisoformat(date + "T10:00:00")
