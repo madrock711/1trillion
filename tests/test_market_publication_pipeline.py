@@ -50,7 +50,16 @@ class PublicationTests(unittest.TestCase):
         }
         with patch.object(module, 'load', return_value=evidence):
             rows, files, comparison = publisher.research_indicators(cutoff)
-        self.assertEqual(['99.09'], [row['value'] for row in rows])
+        self.assertEqual([], rows)  # Missing days must not fall back to raw readings.
+        evidence['nsi']['observations'] = [
+            {'period': (dt.date(2026, 11, 15) - dt.timedelta(days=i)).isoformat(),
+             'value': 99.09 if i == 0 else 100}
+            for i in range(100)
+        ]
+        with patch.object(module, 'load', return_value=evidence):
+            rows, files, comparison = publisher.research_indicators(cutoff)
+        self.assertEqual(['99.99'], [row['value'] for row in rows])
+        self.assertIn('3개월 이동평균', rows[0]['label'])
         self.assertEqual([path.as_posix()], files)
         self.assertIsNone(comparison)
         publisher.p['researchIndicatorsPath'] = str(path).replace('2026-11-22', '2026-11-21')
@@ -91,10 +100,16 @@ class PublicationTests(unittest.TestCase):
         cutoff = dt.datetime.fromisoformat(captured)
         comparison = module.news_market_comparison(evidence, rows, cutoff)
         self.assertEqual(end, comparison['weeks'][-1])
-        self.assertAlmostEqual(changes[-1], comparison['weekly_lines']['nsi'][end])
+        def average(day):
+            start = day.replace(month=day.month - 3)
+            values = [row['value'] for row in daily(sentiment) if start.isoformat() < row['period'] <= day.isoformat()]
+            return sum(values) / len(values)
+
+        self.assertAlmostEqual(average(end), comparison['latest']['nsi'][1])
+        self.assertAlmostEqual(average(end) - average(end - week), comparison['weekly_lines']['nsi'][end])
         self.assertAlmostEqual(changes[-2], comparison['weekly_lines']['nasdaq'][end])
         self.assertAlmostEqual(changes[-1], comparison['weekly_lines']['kospi'][end])
-        self.assertAlmostEqual(1, comparison['weekly_correlations']['nsi', 'kospi'][end])
+        self.assertTrue(-1 < comparison['weekly_correlations']['nsi', 'kospi'][end] < 1)
         self.assertEqual([100, 100, 100], [round(points[0][1], 2) for points in comparison['lines'].values()])
         self.assertIsNone(module.news_market_comparison(evidence, [], cutoff))
         with Image.open(io.BytesIO(module.render_news_sentiment_chart(comparison))) as chart:

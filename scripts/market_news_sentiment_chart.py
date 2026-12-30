@@ -10,7 +10,7 @@ import textwrap
 
 from PIL import Image, ImageDraw
 
-from market_research_indicators import BOK_PAGE, BOK_SERIES, MARKET_INDEXES, TZ, market_history_url
+from market_research_indicators import BOK_PAGE, BOK_SERIES, MARKET_INDEXES, TZ, market_history_url, observations, rolling_nsi
 from update_yield_spreads import load_font
 
 
@@ -31,29 +31,10 @@ CORRELATION_PAIRS = (
 )
 
 
-def observations(record):
-    points = {}
-    try:
-        for row in record.get('observations', []):
-            day = dt.date.fromisoformat(row['period'])
-            value = row['value']
-            if day in points or isinstance(value, bool) or not math.isfinite(value) or value <= 0:
-                return {}
-            points[day] = value
-    except (AttributeError, KeyError, TypeError, ValueError):
-        return {}
-    return points
-
-
 def news_sentiment_points(evidence, indicator_rows):
     if not any(row['source'] == BOK_PAGE for row in indicator_rows):
         return {}
-    record = evidence['nsi']
-    points = observations(record)
-    if not points or record.get('seriesId') != BOK_SERIES:
-        return {}
-    latest = max(points)
-    return points if latest.isoformat() == record['period'] and points[latest] == record['value'] else {}
+    return rolling_nsi(evidence['nsi'])
 
 
 def market_closes(evidence, index, cutoff):
@@ -176,7 +157,7 @@ def render_news_sentiment_chart(comparison):
     ink, muted, grid, axis = '#152238', '#43556E', '#D6DFEB', '#8292AA'
     left, right = 82, 846
 
-    draw.text((left, 24), '일별 추이', fill=ink, font=title)
+    draw.text((left, 24), '일별 추이 · 뉴스심리 3개월 이동평균', fill=ink, font=title)
     draw.text((right, 30), f'{comparison["base"]:%m.%d} = 100', fill=muted, font=font, anchor='ra')
     for x, (name, color) in zip((left, 309, 589), STYLES.values()):
         draw.line((x, 93, x + 33, 93), fill=color, width=5)
@@ -270,7 +251,7 @@ def news_sentiment_figure(chart_path, comparison):
     correlations = comparison['weekly_correlations']
     columns = [(weekly[index], unit) for index, unit in (('nsi', 'p'), ('nasdaq', '%'), ('kospi', '%'))]
     columns.extend((correlations[first, second], '') for first, second, _, _ in CORRELATION_PAIRS)
-    headings = ('주 종료일', '뉴스심리 변화', '나스닥 수익률', '코스피 수익률',
+    headings = ('주 종료일', '뉴스심리 이동평균 변화', '나스닥 수익률', '코스피 수익률',
                 *(label for _, _, label, _ in CORRELATION_PAIRS))
     table_head = ''.join(f'<th scope="col">{label}</th>' for label in headings)
     table_rows = []
@@ -289,13 +270,13 @@ def news_sentiment_figure(chart_path, comparison):
         '<figure class="market-news-sentiment-figure" style="margin: 1rem 0 0">\n'
         f'    <img src="../{html.escape(chart_path)}" width="{WIDTH}" height="{HEIGHT}" '
         'style="display: block; width: 100%; height: auto" loading="lazy" decoding="async" '
-        'alt="뉴스심리·나스닥 종합·코스피의 일별 추이와 실제 날짜에 맞춘 주간 변화 및 상관계수.">\n'
+        'alt="뉴스심리 3개월 이동평균·나스닥 종합·코스피의 일별 추이와 실제 날짜에 맞춘 주간 변화 및 상관계수.">\n'
         '    <figcaption>'
         f'<p>세 지표는 {comparison["base"]:%Y.%m.%d} 기준으로 100에서 시작합니다. '
-        f'뉴스심리 최신 관측치는 {nsi_date:%m.%d} <strong>{nsi_value:.2f}</strong>입니다. '
+        f'뉴스심리지수 3개월 이동평균은 {nsi_date:%m.%d} <strong>{nsi_value:.2f}</strong>입니다. '
         f'최신 정규장 종가는 나스닥 종합 {nasdaq_date:%m.%d} {nasdaq_close:,.2f}, '
         f'코스피 {kospi_date:%m.%d} {kospi_close:,.2f}입니다.</p>'
-        '<p>한 주는 월요일부터 일요일까지입니다. 뉴스심리는 일요일 지수에서 전주 일요일 지수를 뺀 값, '
+        '<p>한 주는 월요일부터 일요일까지입니다. 뉴스심리는 일요일까지 최근 3개월의 일별 지수 평균에서 전주 일요일의 이동평균을 뺀 값, '
         '주가는 그 주 마지막 거래일 종가의 전주 대비 수익률을 씁니다.</p>'
         f'<p>각 날짜의 피어슨 상관계수는 그 주까지의 최근 {CORRELATION_WEEKS}주를 같은 주끼리 '
         f'짝지어 계산했습니다. 아래 표의 한 행에서 세 지표의 주간 변화와 세 쌍의 상관계수를 함께 읽을 수 있습니다.</p>'
@@ -315,7 +296,7 @@ def news_sentiment_figure(chart_path, comparison):
 def update_news_sentiment_panel(page, figure):
     panel = (
         '\n                <section class="market-dashboard-card" aria-labelledby="market-news-sentiment-title">\n'
-        '                    <h3 id="market-news-sentiment-title">뉴스심리·나스닥·코스피</h3>\n'
+        '                    <h3 id="market-news-sentiment-title">뉴스심리 3개월 이동평균·나스닥·코스피</h3>\n'
         f'{textwrap.indent(figure, " " * 20)}\n'
         '                </section>'
     ) if figure else ''

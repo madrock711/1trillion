@@ -207,6 +207,38 @@ def collect_indicators(output):
     return data
 
 
+def observations(record):
+    points = {}
+    try:
+        for row in record.get('observations', []):
+            day = dt.date.fromisoformat(row['period'])
+            value = row['value']
+            if day in points or isinstance(value, bool) or not math.isfinite(value) or value <= 0:
+                return {}
+            points[day] = value
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return {}
+    return points
+
+
+def rolling_nsi(record):
+    points = observations(record)
+    if not points or record.get('seriesId') != BOK_SERIES:
+        return {}
+    latest = max(points)
+    if latest.isoformat() != record.get('period') or points[latest] != record.get('value'):
+        return {}
+    # Exclude the same date three months earlier, clamping to month end.
+    result = {}
+    for day in points:
+        first = month_before(day, 3)
+        start = min(first + dt.timedelta(days=day.day), month_before(day, 2))
+        window = [points.get(d) for d in date_range(start, day + dt.timedelta(days=1))]
+        if None not in window:
+            result[day] = statistics.mean(window)
+    return result if latest in result else {}
+
+
 def indicator_rows(data, cutoff):
     """Return published observations from a traceable same-day collection."""
     if not isinstance(data, dict) or data.get("schemaVersion") != 1:
@@ -239,20 +271,16 @@ def indicator_rows(data, cutoff):
                 continue
         except (KeyError, ValueError, TypeError):
             continue
-        comparison = "7일 전보다" if key == "nsi" else "전월보다"
-        detail = f"{period} {'관측 · 주간 공표' if key == 'nsi' else '기준'}"
-        detail += describe_change(delta, precision, comparison)
+        if key == "nsi":
+            moving = rolling_nsi(record)
+            if date not in moving:
+                continue
+            label = "한국은행 뉴스심리지수 3개월 이동평균"
+            value = moving[date]
+            prior = moving.get(date - dt.timedelta(days=7))
+            delta = value - prior if prior is not None else None
+        detail = f"{period} 기준" + describe_change(delta, precision, "7일 전보다" if key == "nsi" else "전월보다")
         rows.append({"label": label, "value": f"{value:.{precision}f}", "detail": detail, "source": source})
-        if key == "nsi" and record.get("average3m") is not None:
-            average = record["average3m"]
-            average_period = record.get("average3mPeriod", "")
-            if isinstance(average, (float, int)) and math.isfinite(average) and re.fullmatch(r"\d{4}-\d{2}", average_period):
-                rows.append({
-                    "label": "뉴스심리지수 3개월 평균", "value": f"{average:.2f}",
-                    "detail": f"{average_period}까지 3개월 · 일별 지수의 월평균 사용"
-                    + describe_change(record.get("average3mChange"), 2, "한 달 전 3개월 평균보다"),
-                    "source": source,
-                })
     return rows
 
 
