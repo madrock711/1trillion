@@ -366,14 +366,14 @@ class Publisher:
             if cycle:
                 cycle_path = f'charts/korea_news_cycle_{date}.png'
                 self.artifact(cycle_path, render_cycle_chart(cycle))
-                sentiment_figure = cycle_figure(cycle_path, cycle)
+                sentiment_figure = cycle_figure(cycle_path, cycle, date, p.get('nextSessionDate'))
                 indicator_markdown += f'\n![뉴스심리 3개월 이동평균과 선행지수 순환변동치](../{cycle_path})\n\n{cycle[2]}\n'
                 indicator_files.append(cycle_path)
         if comparison and comparison['latest']['kospi'] == previous_close:
             sentiment_chart = f'charts/korea_news_sentiment_markets_{date}.png'
             self.artifact(sentiment_chart, render_news_sentiment_chart(comparison))
             sentiment_figure += news_sentiment_figure(sentiment_chart, comparison)
-            indicator_markdown += f'\n![뉴스심리·나스닥 종합·코스피 비교와 주간 상관](../{sentiment_chart})\n'
+            indicator_markdown += f'\n![뉴스심리·나스닥 종합·코스피 단기 추이](../{sentiment_chart})\n'
             indicator_files.append(sentiment_chart)
         if sentiment_figure:
             indicator_html += sentiment_figure + "\n"

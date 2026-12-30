@@ -36,6 +36,10 @@ class PublicationTests(unittest.TestCase):
         result = module.cycle_comparison(evidence, rows)
         self.assertIn('3개월 앞설 때', result[2])
         self.assertIn('1.00', result[2])
+        figure = module.cycle_figure('chart.png', result, '2026-12-30')
+        self.assertIn('2026.12.30', figure)
+        self.assertIn('2027.01.04', figure)
+        self.assertIn('2027.01.11', module.cycle_figure('chart.png', result, '2027-01-08'))
         self.assertTrue(module.render_cycle_chart(result).startswith(b'\x89PNG'))
         daily.pop()
         self.assertNotIn(months[-2], module.cycle_comparison(evidence, rows)[0])
@@ -143,9 +147,9 @@ class PublicationTests(unittest.TestCase):
         panel = '<!-- market-news-sentiment:start -->\n<!-- market-news-sentiment:end -->'
         rendered = module.update_news_sentiment_panel(panel, figure)
         self.assertIn(f'src="../{chart_path}"', rendered)
-        self.assertIn('최근 12주', rendered)
-        self.assertIn('날짜별 주간 변화와 상관계수', rendered)
-        self.assertIn(f'<th scope="row">{end:%Y.%m.%d}</th>', rendered)
+        self.assertNotIn('주간 변화', rendered)
+        self.assertNotIn('<details', rendered)
+        self.assertIn('height="476"', rendered)
         self.assertNotIn('시차', rendered)
         self.assertNotIn(chart_path, module.update_news_sentiment_panel(rendered, ''))
 
