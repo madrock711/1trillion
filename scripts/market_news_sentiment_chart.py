@@ -10,7 +10,8 @@ import textwrap
 
 from PIL import Image, ImageDraw
 
-from market_research_indicators import BOK_PAGE, BOK_SERIES, MARKET_INDEXES, TZ, market_history_url, observations, rolling_nsi
+from market_research_indicators import (BOK_PAGE, SOURCE_URL, MARKET_INDEXES, TZ,
+                                        market_history_url, month_before, observations, rolling_nsi)
 from update_yield_spreads import load_font
 
 
@@ -29,6 +30,100 @@ CORRELATION_PAIRS = (
     ('nsi', 'kospi', '뉴스심리·코스피', '#087E69'),
     ('nasdaq', 'kospi', '나스닥·코스피', '#6B50A0'),
 )
+
+
+def cycle_comparison(evidence, rows):
+    if not {BOK_PAGE, SOURCE_URL}.issubset(row['source'] for row in rows):
+        return None
+    record = evidence['leading']
+    if record.get('tableId') != 'DT_1C8015':
+        return None
+    try:
+        leading = {dt.date.fromisoformat(row['period'] + '-01'): row['value']
+                   for row in record['observations'] if math.isfinite(row['value']) and row['value'] > 0}
+        if (not leading or len(leading) != len(record['observations'])
+                or max(leading).strftime('%Y-%m') != record['period']
+                or leading[max(leading)] != record['value']):
+            return None
+    except (TypeError, KeyError, ValueError):
+        return None
+    daily = observations(evidence['nsi'])
+    monthly = {}
+    for day in sorted(daily):
+        if day.day != 1:
+            continue
+        following = month_before(day, -1)
+        window = [daily.get(day + dt.timedelta(days=i)) for i in range((following - day).days)]
+        if None not in window:
+            monthly[day] = statistics.mean(window)
+    news = {}
+    for day in monthly:
+        window = [monthly.get(month_before(day, i)) for i in range(3)]
+        if day.year >= 2008 and None not in window:
+            news[day] = statistics.mean(window)
+    leading = {d: v for d, v in leading.items() if d.year >= 2008}
+    # Hold the target months fixed across all lag estimates.
+    dates = sorted(d for d in leading if d.year >= 2015
+                   and all(month_before(d, lag) in news for lag in range(13)))
+    if len(dates) < 36:
+        return None
+    try:
+        scores = [statistics.correlation([news[month_before(d, lag)] for d in dates],
+                                         [leading[d] for d in dates]) for lag in range(13)]
+    except statistics.StatisticsError:
+        return None
+    lag = max(range(13), key=scores.__getitem__)
+    timing = f'뉴스심리가 {lag}개월 앞설 때' if lag else '같은 달에'
+    note = (f'{dates[0]:%Y.%m}~{dates[-1]:%Y.%m} 선행지수 기준 {len(dates)}개월을 비교했습니다. '
+            f'같은 달부터 12개월 전까지의 뉴스심리를 대조한 결과 {timing} 상관계수가 가장 높았습니다'
+            f'({scores[lag]:.2f}). 과거 두 지수의 관계이며 예측 시차는 달라질 수 있습니다.')
+    return news, leading, note
+
+
+def render_cycle_chart(comparison):
+    news, leading, _ = comparison
+    image = Image.new('RGB', (1100, 650), 'white')
+    draw = ImageDraw.Draw(image)
+    left, right, top, bottom = 86, 1014, 106, 570
+    red, blue = '#B91C25', '#183FA8'
+    font, strong = load_font(24), load_font(27, True)
+    draw.text((left, 38), '뉴스심리지수 3개월 이동평균 (왼쪽)', font=strong, fill=red)
+    draw.text((right, 38), '선행지수 순환변동치 (오른쪽)', font=strong, fill=blue, anchor='ra')
+    def number(day):
+        return day.year * 12 + day.month - 1
+    start, end = number(min(min(news), min(leading))), number(max(max(news), max(leading)))
+    step = (right - left) / (end - start)
+    for year in range(start // 12, end // 12 + 1, 2):
+        x = left + (year * 12 - start) * step
+        draw.text((x, bottom + 20), str(year), font=font, fill='#475569', anchor='mt')
+    for i in range(7):
+        y = bottom - i * (bottom - top) / 6
+        draw.line((left, y, right, y), fill='#E2E8F0', width=2)
+    for series, color, axis, offset, anchor, tick, floor in (
+            (news, red, left, -12, 'rm', 10, 60), (leading, blue, right, 12, 'lm', 2, 96)):
+        low = min(floor, math.floor(min(series.values()) / tick) * tick)
+        high = max(floor + (60 if series is news else 10), math.ceil(max(series.values()) / tick) * tick)
+        def y_pos(value):
+            return bottom - (bottom - top) * (value - low) / (high - low)
+        draw.line((axis, top, axis, bottom), fill='#94A3B8', width=2)
+        for value in range(low, high + 1, tick):
+            draw.text((axis + offset, y_pos(value)), str(value), font=font, fill=color, anchor=anchor)
+        points = [(left + (number(day) - start) * step, y_pos(value)) for day, value in sorted(series.items())]
+        draw_line(draw, points, color, max_gap=step * 1.1)
+    output = io.BytesIO()
+    image.save(output, format='PNG')
+    return output.getvalue()
+
+
+def cycle_figure(path, comparison):
+    news, leading, note = comparison
+    return (f'<figure><img src="../{path}" width="1100" height="650" style="width:100%;height:auto" '
+            'alt="뉴스심리지수 3개월 이동평균과 경기선행지수 순환변동치 장기 비교">'
+            f'<figcaption><p><a href="{BOK_PAGE}">한국은행</a> 뉴스심리 월평균의 3개월 이동평균'
+            f'({max(news):%Y.%m} 기준 {news[max(news)]:.2f})과 '
+            f'<a href="{SOURCE_URL}">KOSIS</a> 선행지수 순환변동치'
+            f'({max(leading):%Y.%m} 기준 {leading[max(leading)]:.1f})입니다.</p>'
+            f'<p>{note}</p></figcaption></figure>\n')
 
 
 def news_sentiment_points(evidence, indicator_rows):
@@ -296,7 +391,7 @@ def news_sentiment_figure(chart_path, comparison):
 def update_news_sentiment_panel(page, figure):
     panel = (
         '\n                <section class="market-dashboard-card" aria-labelledby="market-news-sentiment-title">\n'
-        '                    <h3 id="market-news-sentiment-title">뉴스심리 3개월 이동평균·나스닥·코스피</h3>\n'
+        '                    <h3 id="market-news-sentiment-title">뉴스심리 3개월 이동평균과 경기선행지수</h3>\n'
         f'{textwrap.indent(figure, " " * 20)}\n'
         '                </section>'
     ) if figure else ''

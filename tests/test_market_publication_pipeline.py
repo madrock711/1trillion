@@ -19,6 +19,29 @@ from market_news_sentiment_chart import CORRELATION_WEEKS, market_closes, rollin
 
 
 class PublicationTests(unittest.TestCase):
+    def test_cycle_uses_complete_months_and_fixed_lag_sample(self):
+        from market_research_indicators import BOK_PAGE, SOURCE_URL, month_before
+        rows = [{'source': BOK_PAGE}, {'source': SOURCE_URL}]
+        rng = random.Random(123)
+        months = [month_before(dt.date(2013, 1, 1), -i) for i in range(96)]
+        levels = [rng.uniform(85, 115) for _ in months]
+        daily, leading = [], []
+        for i, month in enumerate(months[:-1]):
+            daily.extend({'period': (month + dt.timedelta(days=j)).isoformat(), 'value': levels[i]}
+                         for j in range((months[i + 1] - month).days))
+            if i >= 5:
+                leading.append({'period': month.strftime('%Y-%m'), 'value': sum(levels[i-5:i-2]) / 3})
+        evidence = {'nsi': {'observations': daily},
+                    'leading': dict(leading[-1], tableId='DT_1C8015', observations=leading)}
+        result = module.cycle_comparison(evidence, rows)
+        self.assertIn('3개월 앞설 때', result[2])
+        self.assertIn('1.00', result[2])
+        self.assertTrue(module.render_cycle_chart(result).startswith(b'\x89PNG'))
+        daily.pop()
+        self.assertNotIn(months[-2], module.cycle_comparison(evidence, rows)[0])
+        self.assertIsNone(module.cycle_comparison(evidence, rows[:1]))
+
+
     def test_private_evidence_never_staged(self):
         self.assertEqual(module.public_files([
             'research/evidence/day/collections/final/yahoo-NQF.json',

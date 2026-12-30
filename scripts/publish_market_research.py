@@ -19,6 +19,7 @@ from collect_market_evidence import collect, sources, TZ, CHIPS
 from market_chip_quotes import krx_close, validate_copy
 from market_investor_flows import validate_tax_flow_review
 from market_news_sentiment_chart import (
+    cycle_comparison, cycle_figure, render_cycle_chart,
     news_sentiment_figure,
     news_market_comparison,
     render_news_sentiment_chart,
@@ -359,14 +360,23 @@ class Publisher:
             cutoff, verified_kospi_close=previous_close
         )
         indicator_html, indicator_markdown = render_indicator_block(indicators)
-        sentiment_chart, sentiment_figure = None, None
+        sentiment_chart, sentiment_figure, cycle_path = None, '', None
+        if indicators and indicator_files:
+            cycle = cycle_comparison(load(ROOT / indicator_files[0]), indicators)
+            if cycle:
+                cycle_path = f'charts/korea_news_cycle_{date}.png'
+                self.artifact(cycle_path, render_cycle_chart(cycle))
+                sentiment_figure = cycle_figure(cycle_path, cycle)
+                indicator_markdown += f'\n![뉴스심리 3개월 이동평균과 선행지수 순환변동치](../{cycle_path})\n\n{cycle[2]}\n'
+                indicator_files.append(cycle_path)
         if comparison and comparison['latest']['kospi'] == previous_close:
             sentiment_chart = f'charts/korea_news_sentiment_markets_{date}.png'
             self.artifact(sentiment_chart, render_news_sentiment_chart(comparison))
-            sentiment_figure = news_sentiment_figure(sentiment_chart, comparison)
-            indicator_html += sentiment_figure + '\n'
-            indicator_markdown += f'\n![뉴스심리·나스닥 종합·코스피 비교와 시차별 상관](../{sentiment_chart})\n'
+            sentiment_figure += news_sentiment_figure(sentiment_chart, comparison)
+            indicator_markdown += f'\n![뉴스심리·나스닥 종합·코스피 비교와 주간 상관](../{sentiment_chart})\n'
             indicator_files.append(sentiment_chart)
+        if sentiment_figure:
+            indicator_html += sentiment_figure + "\n"
         report = read(p['reportTemplate']).replace('{{issuedAt}}',issued).replace('{{cutoff}}',cutoff).replace('{{marketLabel}}',label).replace('{{fastTable}}',markdown)
         if indicators:
             report = (report.rstrip() + indicator_markdown).rstrip() + '\n'
@@ -415,7 +425,7 @@ class Publisher:
         module.validate_forecast(forecast,ROOT/fp,ROOT)
         self.review_scenarios(forecast, dash)
         write('STATE.md',p['stateText']+f'\n- 작성 {issued}, 데이터 최종 확인 {cutoff}, 한국 {label}.\n- reports/{date}.md · {sp} · {fp}.\n')
-        self.s.update(sealed={'forecastId':fid,'forecastPath':fp,'snapshot':sp,'article':ap,'issuedAt':issued,'cutoff':cutoff,'newsSentimentChart':sentiment_chart},
+        self.s.update(sealed={'forecastId':fid,'forecastPath':fp,'snapshot':sp,'article':ap,'issuedAt':issued,'cutoff':cutoff,'newsSentimentChart':sentiment_chart,'cycleChart':cycle_path},
                       files=public_files(p['files']+indicator_files+[rp,ap,sp,fp,'assets/data/market-dashboard-latest.json','research/evaluation/trading-sessions.json','STATE.md','index.html','articles/index.html','articles/market.html','sitemap.xml']))
         self.stage('sealed', forecastId=fid)
 
@@ -513,6 +523,8 @@ class Publisher:
         paths=[self.s['sealed']['article'],self.p['image'],self.s['sealed']['snapshot'],'assets/data/market-dashboard-latest.json','index.html','articles/index.html','articles/market.html']+self.p['charts']
         if sentiment_chart := self.s['sealed'].get('newsSentimentChart'):
             paths.append(sentiment_chart)
+        if cycle_path := self.s['sealed'].get('cycleChart'):
+            paths.append(cycle_path)
         expected={p:subprocess.check_output(['git','show',sha+':'+p],cwd=ROOT) for p in paths}
         def check(pair):
             base,path=pair;url=base+'/'+path+'?verify='+sha+'-'+str(time.time_ns())

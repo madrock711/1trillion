@@ -101,7 +101,7 @@ def summarize_nsi(points, as_of):
         months.append(statistics.mean(rows) if all(value is not None for value in rows) else None)
     moving = statistics.mean(months[1:]) if None not in months[1:] else None
     prior = statistics.mean(months[:3]) if None not in months[:3] else None
-    history_start = min(month_before(end, 4), latest - dt.timedelta(days=MARKET_HISTORY_DAYS))
+    history_start = dt.date(2007, 11, 1)
     return {
         "period": latest.isoformat(),
         "value": points[latest],
@@ -145,7 +145,7 @@ def fetch_leading(as_of):
         raise ValueError("KOSIS months are stale, invalid or nonconsecutive")
     return dict(
         latest, change=round(latest["value"] - previous["value"], 1),
-        observations=observations, tableId=response["tableId"],
+        observations=response["observations"], tableId=response["tableId"],
         rawHash=response["rawHash"], dataUrl=DETAIL_URL,
     )
 
